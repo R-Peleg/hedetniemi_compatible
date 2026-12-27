@@ -10,6 +10,12 @@ project asks which finite graphs `G` never take part in a counterexample.
 | Only `H` with `χ(H) = χ(G)` matter | `compatible_iff_forall_chromaticNumber_eq` | likely folklore |
 | `χ(G) ≤ 4` is sufficient | `compatible_of_chromaticNumber_le_four` | El-Zahar–Sauer 1985 |
 | Clique/component condition is sufficient | `compatible_of_components` | not found in the literature |
+| Any two disjoint edges joined by an edge | `compatible_of_turzik` | Turzík 1983 |
+| `R ∨ K_j` with `χ(R) = 4` | `compatible_join_complete` | not found in the literature |
+| Clique of size `χ - 4` with non-3-colourable common neighbourhood | `compatible_of_clique_neighbors` | not found in the literature |
+| Joins of connected graphs with `χ ≤ 3` | `Robust.join`, `Robust.compatible` | not found in the literature |
+| Hubs of odd wheels are frozen | `frozen_hubVertices` | not found in the literature |
+| Recursive sufficient condition | `sectional_of_components` | not found in the literature |
 | Wide colourings are excluded when `χ ≥ 5` | `Compatible.not_isWide` | from Tardif 2023 |
 | Odd girth at most `4⌈log₂ N⌉ + 1` when `χ ≥ 5` | `Compatible.exists_closed_walk` | corollary |
 
@@ -45,5 +51,6 @@ a stacked branch contains its base.
 | `feat/clique-rigidity` | Product colourings are constant over `n`-cliques | `feat/categorical-product` |
 | `feat/el-zahar-sauer` | `K_3` is multiplicative, section form | `feat/categorical-product`, `feat/periodic-walks` |
 | `feat/wide-colorings` | Tardif's theorem | `feat/exponential-graph` |
+| `feat/touching-families` | Touching families, Turzík's theorem | `feat/exponential-graph` |
 
 `hedetniemi` merges all of them for use here.

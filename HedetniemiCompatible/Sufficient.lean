@@ -27,8 +27,13 @@ It contains both classical one-sided theorems:
   "every vertex in an `n`-clique" (`compatible_of_forall_mem_clique`);
 * `n = 3`, `T = Q = ∅`: M. El-Zahar, N. Sauer (1985), `χ(G) = 4`.
 
-We have not found the combined statement in the literature. The human-readable proof is in
-`docs/theorems.md`.
+Two consequences are essentially due to I. Broere, M. D. V. Matsoha, *Applications of Hajós-type
+constructions to the Hedetniemi conjecture*, J. Graph Theory 85 (2017) 585–594:
+`colorable_of_hom` is their main theorem (Theorem 4), and `compatible_of_bipartite_compl` slightly
+extends their Theorem 3.
+
+We have not found the combined statement in the literature. It is strengthened in
+`Recursive.lean`. The human-readable proofs are in `docs/theorems.md`.
 -/
 
 namespace HedetniemiCompatible
@@ -171,7 +176,8 @@ theorem colorable_of_product_colorable (hG : ¬ G.Colorable n) {T : Set V}
   exact hs ((G.induce Tᶜ).connectedComponentMk ⟨x, hx⟩) (x := ⟨⟨x, hx⟩, rfl⟩)
     (y := ⟨⟨y, hy⟩, ConnectedComponent.sound hadj.symm.reachable⟩) hadj
 
-/-- A pairwise criterion: if the part of `G` outside its `n`-cliques maps to `H`, then `(G, H)` is
+/-- **Broere–Matsoha 2017, Theorem 4** (stated there for `χ(G) = χ(H) = n + 1`):
+if the part of `G` outside its `n`-cliques maps to `H`, then `(G, H)` is
 not a counterexample for `n` colours. -/
 theorem colorable_of_hom (hG : ¬ G.Colorable n) (hH : H.Connected)
     (f : G.induce (cliqueVertices G n)ᶜ →g H) (h : (product G H).Colorable n) :
@@ -213,7 +219,8 @@ theorem compatible_of_components (hG : G.chromaticNumber = (n + 1 : ℕ)) (T : S
     colorable_of_product_colorable (chromaticNumber_eq_succ_iff.1 hG).2 hT hC h
 
 /-- If `χ(G) = n + 1` and the vertices lying in no `n`-clique induce a bipartite graph, then `G` is
-compatible. -/
+compatible. Broere–Matsoha (2017, Theorem 3) prove this when some `(n + 1)`-colouring of `G` uses
+only two colours on those vertices. -/
 theorem compatible_of_bipartite_compl (hG : G.chromaticNumber = (n + 1 : ℕ))
     (h : (G.induce (cliqueVertices G n)ᶜ).Colorable 2) : Compatible G :=
   compatible_of_components hG _ subset_rfl fun C ↦ Or.inl (h.of_hom C.toSimpleGraph_hom)

@@ -2,5 +2,8 @@ import HedetniemiCompatible.Audit
 import HedetniemiCompatible.Characterization
 import HedetniemiCompatible.Defs
 import HedetniemiCompatible.Necessary
+import HedetniemiCompatible.Recursive
+import HedetniemiCompatible.Rigidity
+import HedetniemiCompatible.Robust
 import HedetniemiCompatible.SmallChromatic
 import HedetniemiCompatible.Sufficient
