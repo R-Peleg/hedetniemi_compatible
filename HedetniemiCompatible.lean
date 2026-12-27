@@ -1,1 +1,3 @@
+import HedetniemiCompatible.Characterization
 import HedetniemiCompatible.Defs
+import HedetniemiCompatible.SmallChromatic
