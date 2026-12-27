@@ -1,3 +1,6 @@
+import HedetniemiCompatible.Audit
 import HedetniemiCompatible.Characterization
 import HedetniemiCompatible.Defs
+import HedetniemiCompatible.Necessary
 import HedetniemiCompatible.SmallChromatic
+import HedetniemiCompatible.Sufficient
