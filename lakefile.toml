@@ -16,3 +16,8 @@ rev = "v4.33.1" # same pin as GraphCity master
 
 [[lean_lib]]
 name = "HedetniemiCompatible"
+
+# Generic graph theory lives in GraphCity (git submodule).
+[[require]]
+name = "GraphCity"
+path = "graph_city"
