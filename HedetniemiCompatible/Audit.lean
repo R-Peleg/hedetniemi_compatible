@@ -11,6 +11,7 @@ import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
 import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
+import HedetniemiCompatible.ExplicitIncompatible
 import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible
 import HedetniemiCompatible.Kneser
@@ -383,14 +384,14 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.CliqueJoin.exists_clique_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.CliqueJoin.exists_clique_join
 
-/-- info: 'HedetniemiCompatible.compatible_of_cube_card_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_cube_card_sub_le
+/-- info: 'HedetniemiCompatible.compatible_of_sq_card_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_sub_le
 
 /-- info: 'HedetniemiCompatible.compatible_of_card_le_add_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms compatible_of_card_le_add_two
 
-/-- info: 'HedetniemiCompatible.compatible_of_cube_card_edgeFinset_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_cube_card_edgeFinset_sub_le
+/-- info: 'HedetniemiCompatible.compatible_of_sq_card_edgeFinset_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_edgeFinset_sub_le
 
 /-- info: 'HedetniemiCompatible.compatible_of_card_edgeFinset_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms compatible_of_card_edgeFinset_lt
@@ -401,8 +402,8 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.exists_not_compatible_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_cube_card_compl_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_cube_card_compl_le
+/-- info: 'HedetniemiCompatible.compatible_of_sq_card_compl_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_compl_le
 
 /-- info: 'HedetniemiCompatible.compatible_of_card_turanGraph_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms compatible_of_card_turanGraph_lt
@@ -412,3 +413,45 @@ open HedetniemiCompatible
 
 /-- info: 'HedetniemiCompatible.Conjectures.LinearExcessStatement.edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.LinearExcessStatement.edges
+
+/-- info: 'GraphCity.RandomOrder.exists_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.RandomOrder.exists_cover
+
+/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_order
+
+/-- info: 'GraphCity.Kneser.not_colorable_stableKneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.not_colorable_stableKneser
+
+/-- info: 'GraphCity.Kneser.exists_isWide_not_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.exists_isWide_not_colorable
+
+/-- info: 'GraphCity.WideFactor.chromaticNumber_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.WideFactor.chromaticNumber_factor
+
+/-- info: 'GraphCity.WideFactor.product_factor_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.WideFactor.product_factor_colorable
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_of_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_order
+
+/-- info: 'HedetniemiCompatible.compatible_of_clique_join_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_clique_join_order
+
+/-- info: 'HedetniemiCompatible.not_compatible_join_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_compatible_join_factor
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_of_le
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_explicit
+
+/-- info: 'HedetniemiCompatible.not_compatible_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_compatible_sum
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_eq
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_card_edgeFinset_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_edgeFinset_eq

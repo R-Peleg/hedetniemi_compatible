@@ -269,7 +269,7 @@ Lemma 3.4), a `k`-critical subgraph of `G` is `K_k`, `K_{k-3} ∨ C_5`, or `K_{k
 4-critical on 7 vertices. In the first two every vertex lies in a `(k-1)`-clique. The third is
 8.4. Use 2.4. ∎
 
-For `|V(G)| ≤ χ(G) + 2` a formalized proof is in 24.4, with consequences for the number of edges.
+For `|V(G)| ≤ χ(G) + 2` a formalized proof is in 24.5, with consequences for the number of edges.
 
 Theorem 3.2 of that paper says that, for `k ≥ 6`, all `G`, `H` with `min(χ(G), χ(H)) = k`,
 `|V(G)| ≤ k + 3` and `|V(H)| ≤ k + 4` satisfy `χ(G × H) = k` iff
@@ -886,8 +886,7 @@ with value `y` at `x`. Two polynomials agree in at most two points. So for given
 (c) Let `m` be minimal with `N ≤ m³`. Then `m ≥ 4|V|`. By Bertrand's postulate there is a prime `p` with
 `m < p ≤ 2m`. We have `(|V| - 1) p² ≤ 4(|V| - 1) m² ≤ (m - 4) m² ≤ (m - 1)³ + 1 - n ≤ N - n = j`. ∎
 
-*Remark.* A random family has `|𝒜| = O(n² log N)`, so `j ≥ C n² |V| log |V|` is enough (not formalized). By 20.2,
-`j ≥ χ(K_n^G) - n` is necessary.
+*Remark.* By 24.4 `j ≥ C |V|² log |V|` is enough too. By 20.2, `j ≥ χ(K_n^G) - n` is necessary.
 
 **22.4 Corollary (not found).** Let `Q` be a clique in a finite graph `G` which is completely joined to a set
 `W`, with `|Q| ≥ 64 |W|³`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible.
@@ -1062,58 +1061,147 @@ colour of its partner in `Q`. This is a proper colouring of `G`. The other inequ
 *Proof.* Take `U` minimal. Each `u ∈ U` has at least `n` neighbours in `U`, since otherwise an `n`-colouring of `G[U ∖ {u}]` extends
 to `u`. Sum the degrees. ∎
 
-**24.4 Theorem, few vertices (not found).** Let `χ(G) = k`.
-1. If `1730 (|V(G)| - k)^3 ≤ k`, then `G` is compatible.
+**24.4 Theorem, a better bound for the cones (not found).** Let `χ(G) = n + 1`, `w = |V(G)|` and `n + j < 2^L`. If `w(w + n)L ≤ j`,
+then `G ∨ K_j` is compatible.
+
+This improves 22.3 from `w³` to about `w² log w`. The proof is in [GraphCity](../graph_city/GraphCity/Coloring/ConeOrder.lean).
+
+*Proof.* We use codes as in 22.1. So let `f : V → S` with `|S| = n`, `S ⊆ [N]`, `N = n + j`. For a vertex `u` let `B(u)` be the set of the colours
+in `S` which `f` does not use on the neighbours of `u`. A vertex `u` and a linear order `σ` of `[N]` *serve* `(f, S)` if `f(u)` is
+`σ`-larger than all elements of `B(u)`.
+
+(a) *If `f`, `g` are co-proper, `f, g : V → S ∩ T`, then no `(u, σ)` serves `(f, S)` and `(g, T)`.* The colour `g(u)` is in `S`, and `f` does not use
+it on the neighbours of `u`. So `g(u) ∈ B(u)`, and `g(u) < f(u)`. By symmetry `f(u) < g(u)`.
+
+(b) *There is a nonempty set `D ⊆ V` such that `|B(u)| < |D|` and `f(u) ∉ B(u)` for all `u ∈ D`.* Let `V₀` be the set of the vertices with a neighbour of
+the same colour. If the sets `B(u)`, `u ∈ V₀`, satisfied Hall's condition, we could give the vertices in `V₀` distinct new colours from
+these sets. The result would be a proper colouring of `G` with colours in `S`. So Hall's condition fails for some `D ⊆ V₀`.
+
+(c) *A random pair `(u, σ)` serves `(f, S)` with probability at least `1/w`.* The vertex `u` is in `D` with probability `|D|/w`. In this case `f(u)`
+is the largest element of `B(u) ∪ {f(u)}` with probability at least `1/|D|`.
+
+(d) There are less than `2^{(w+n)L}` pairs `(f, S)`. We choose pairs `(u, σ)` one after the other, such that each serves at least the fraction
+`1/w` of the `(f, S)` which are not yet served. After `w` steps at most half of them are left. So `w(w + n)L ≤ j` pairs serve all
+`(f, S)`. These are the codes. ∎
+
+**24.5 Theorem, few vertices (not found).** Let `χ(G) = k ≤ 2^L`.
+1. If `17 (|V(G)| - k)² L ≤ k`, then `G` is compatible. So `|V(G)| ≤ k + √(k / (17⌈log₂ k⌉))` is sufficient.
 2. If `|V(G)| ≤ k + 2`, then `G` is compatible, for every `k`.
 
-*Proof.* Let `p = |V(G)| - k`, and take `Q`, `W` from 24.2. By 22.4 `G` is compatible if `64 |W|^3 ≤ |Q|`. This holds if
-`1728 p^3 ≤ k - 2p`, which gives 1. For 2 we may assume `k ≥ 5`, by 3.1. Now `χ(G[W]) = k - |Q| ≤ 4`. Move `4 - χ(G[W])` vertices from `Q` to
-`W`. Then `χ(G[W]) = 4`, and `G[W] ∨ K_{k-4}` is a subgraph of `G` with chromatic number `k`. It is compatible by 8.4. Use 2.4. ∎
+*Proof.* Let `p = |V(G)| - k`, and take `Q`, `W` from 24.2. Then `G[W] ∨ K_{|Q|}` is a subgraph of `G` with chromatic number `k`. By 2.4 it is
+enough that it is compatible. We have `|W| ≤ 3p` and `χ(G[W]) = k - |Q| ≤ 2p`. By 24.4 it is compatible if
+`3p(3p + 2p)L ≤ |Q|`, and this holds if `15p²L ≤ k - 2p`. This gives 1. For 2 we may assume `k ≥ 5`, by 3.1. Now `χ(G[W]) ≤ 4`. Move
+`4 - χ(G[W])` vertices from `Q` to `W`. Then `χ(G[W]) = 4`, and `G[W] ∨ K_{k-4}` is compatible by 8.4. ∎
 
 Part 2 is weaker than 9.1, but it does not use the classification of small critical graphs, and it is formalized.
 
-**24.5 Theorem, few edges (not found).** Let `χ(G) = n + 1`.
-1. If `1730 (2|E(G)| - n(n+1))^3 ≤ (n+1) n^3`, then `G` is compatible. In particular `|E(G)| ≤ n(n+1)/2 + n^{4/3}/25` is sufficient.
+**24.6 Theorem, few edges (not found).** Let `χ(G) = n + 1 ≤ 2^L`.
+1. If `17 (2|E(G)| - n(n+1))² L ≤ (n+1) n²`, then `G` is compatible. So
+   `|E(G)| ≤ n(n+1)/2 + n √((n+1) / (68⌈log₂(n+1)⌉))` is sufficient.
 2. If `2|E(G)| < n(n+4)`, then `G` is compatible, for every `n`.
 
 *Proof.* Let `2|E(G)| < n(n + p + 2)`. By 24.3 there is `U` with `χ(G[U]) = n + 1` and `|U| ≤ n + 1 + p`. By 2.4 it is enough that `G[U]` is
-compatible. Apply 24.4, with `p = ⌊(2|E(G)| - n(n+1))/n⌋` for 1, and `p = 2` for 2. ∎
+compatible. Apply 24.5, with `p = ⌊(2|E(G)| - n(n+1))/n⌋` for 1, and `p = 2` for 2. ∎
 
 There is no condition on the number of vertices here: `G` may be large and sparse.
 
-**24.6 Remark (not formalized).** For `k`-critical graphs with `k + p` vertices, `2 ≤ p ≤ k - 1`, Gallai (1963) proved
+**24.7 Remark (not formalized).** For `k`-critical graphs with `k + p` vertices, `2 ≤ p ≤ k - 1`, Gallai (1963) proved
 `|E| ≥ k(k-1)/2 + pk - p(p+1)/2 - 1`. We know this bound only from later papers which quote it. It increases with `p`. Together with 9.1 it gives:
 if `χ(G) = k ≥ 5` and `|E(G)| < k(k-1)/2 + 4k - 11`, then `G` is compatible. For example every `5`-chromatic graph with at most `18` edges
 is compatible. (A critical subgraph with `p ≤ 3` is compatible by 9.1. For `4 ≤ p ≤ k - 1` it has at least
 `k(k-1)/2 + 4k - 11` edges by Gallai's bound, and for `p ≥ k` at least `(k-1)(k+p)/2 ≥ k(k-1)`, which is more.) The same bound
-improves the constant in 24.5 by a factor of about `2`.
+improves the constant in 24.6 by a factor of about `2`.
 
-**24.7 Theorem (upper bounds; the graphs are those of the note, 5.5).** There is `C` such that for all large `n` some incompatible `G` has
-`χ(G) = n + 1`, `|V(G)| ≤ C n` and `|E(G)| ≤ C n^2`.
+**24.8 Theorem (Schrijver 1978; wide colourings: Simonyi–Tardos 2006, Gyárfás–Jensen–Stiebitz 2004).** For all `t ≥ 2` and odd `ℓ` there is a
+finite graph `G` with `χ(G) ≥ t` and a colouring with `t` colours such that no walk of length `ℓ` joins two vertices of the same colour.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Families/StableKneser.lean)). Let `m = t(2a + 1)` and `k = ta + 1`. The vertices of `G` are the `k`-subsets of `[m]` without two
+consecutive elements, adjacent if disjoint. We have `χ(G) ≥ m - 2k + 2 = t` (Schrijver's theorem; the proof is Matoušek's proof for Kneser graphs, with the
+length of the longest alternating subsequence in place of the number of nonzero signs). Divide `[m]` into `t` intervals with `2a + 1` elements. Each
+vertex has at least `a + 1` elements in some interval, and then it contains exactly the elements at the places `1, 3, …, 2a + 1` of it. Take the number of this
+interval as colour. Two sets of the same colour have at least `a + 1` common elements. But the ends of a walk of odd length `ℓ` have at most
+`ℓ(m - 2k) = ℓ(t - 2)` common elements. Take `a ≥ ℓ(t - 2)`. ∎
+
+**24.9 Theorem (Wrochna 2020, Theorem 3.1, after Tardif).** Let `k + 1 ≤ n` and `n + k + 1 ≤ c`. There is a graph `H = H(n, k, c)` with
+`χ(H) = c + 1` and `c + 1 + 2n(k + 1)` vertices such that `χ(G × H) ≤ c` for all graphs `G` with a colouring with `nk` colours in which no walk of
+length 5 joins two vertices of the same colour.
+
+*Definition.* Let `J` be the set of the colours `n + 1, …, n + k + 1`, and let `X_i ⊆ [n] ∖ {i}` with `|X_i| = k`. The vertices of `H` are a clique `z_1, …, z_c`, and
+`r`, `s_{ij}`, `t_{ij}` for `i ∈ [n]`, `j ∈ J`. The other edges are
+* `r z_a` for `a ∉ [n]`; `s_{ij} z_a` for `a ∉ {i, j}`; `t_{ij} z_a` for `a ∉ X_i ∪ {j}`;
+* `r s_{ij}`, `s_{ij} t_{ij}`, and `t_{ij} t_{ij'}` for `j ≠ j'`.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Constructions/WideFactor.lean)). *`H` is not `c`-colourable.* We may assume that `z_a` has colour `a`. Then `r` has a colour `i ∈ [n]`. So `s_{ij}` has
+the colour `j`, and `t_{ij}` has a colour in `X_i`. But the `k + 1` vertices `t_{ij}`, `j ∈ J`, form a clique, and `|X_i| = k`.
+
+*`H` is `(c+1)`-colourable.* Give `r` a new colour, `s_{ij}` the colour `i` and `t_{ij}` the colour `j`.
+
+*`G × H` is `c`-colourable.* Let `γ = (α, β) : V(G) → [n] × [k]` be the colouring of `G`, and `X_i = {x_{i1}, …, x_{ik}}`. Colour `(v, z_a)` with `a`, and `(v, r)` with `α(v)`. Colour `(v, s_{ij})`
+with `j` if `v` has a neighbour `u` with `α(u) = i`, and with `i` otherwise. Colour `(v, t_{ij})` with `x_{ib}` if a walk of length two leads from `v` to a vertex with
+`γ = (i, b)`, where we choose one such `b = b(v, i)`, and with `j` if there is none. The edges between `(v, t_{ij})` and `(v', t_{ij'})` are the only ones where
+wideness is needed: if both have the colour `x_{ib}`, there is a walk of length `2 + 1 + 2` between two vertices of colour `(i, b)`. ∎
+
+**24.10 Theorem (general numbers which are not sufficient).** Formalized in
+[`ExplicitIncompatible.lean`](../HedetniemiCompatible/ExplicitIncompatible.lean).
+1. Let `k + 1 ≤ n`, `n + k + 1 ≤ c` and `c + 1 + j ≤ nk`. Then `H(n, k, c) ∨ K_j` is incompatible. It has chromatic number `χ = c + 1 + j` and
+   `χ + 2n(k + 1)` vertices.
+2. For `2m + 3 ≤ χ ≤ m(m + 1)` there is an incompatible graph with chromatic number `χ`, exactly `χ + 2(m + 1)²` vertices, and
+   at most `χ²/2 + 2χ(m + 1)² + (m + 1)³` edges.
+3. For every `χ ≥ 9` there is an incompatible graph with chromatic number `χ`, at most `χ + 2(√χ + 2)²` vertices and at most
+   `(5/2)χ² + 11χ(√χ + 2)` edges. (Here `√χ` can be replaced by `⌊√χ⌋`.)
+4. For every `χ ≥ 9`, every `N ≥ χ + 2(√χ + 2)²` and every `E ≥ (5/2)χ² + 11χ(√χ + 2)` there are incompatible graphs with chromatic number `χ`
+   and exactly `N` vertices, and with chromatic number `χ` and exactly `E` edges.
+
+*Proof.* 1. Take `G` from 24.8 with `t = nk` and `ℓ = 5`. By 24.9 `χ(G × H) ≤ c`. With one new colour for each cone vertex we get
+`χ(G × (H ∨ K_j)) ≤ c + j`. But `χ(G) ≥ nk ≥ c + j + 1 = χ(H ∨ K_j)`.
+
+2. Take `n = m + 1`, `k = m`, `c = 2m + 2` and count the edges: at most `C(c, 2) + c + n(k + 1)(2c + k + 3)` in `H`, and
+`j|V(H)| + C(j, 2)` more in the cone.
+
+3. Take `m = ⌊√χ⌋ + 1` in 2. (For `χ = 9, 10` take `m = 3`.)
+
+4. If `G` is incompatible and `R → G`, then the disjoint union `G ⊔ R` is incompatible with the same chromatic number, by 2.4 for
+`G ⊔ R → G`. Take `R` without edges, or a star. ∎
+
+So the extremal graphs are about `3χ` vertices and `(5/2)χ²` edges large, and beyond these numbers no count of vertices or of edges is
+sufficient.
+
+**24.11 Theorem (from the note, 5.5).** There is `C` such that for all large `n` some critical graph with `χ(G) = n + 1` and at most `C n` vertices is
+incompatible, even in the pinned sense of Section 13.
 
 *Proof.* The graph in 13.3 is a subgraph of `F[K_q]` with a fixed graph `F` and `q = ⌊n/5⌋ + 1 ≤ n`. So it has at most `|V(F)| n` vertices. ∎
 
-So let `e(k)` be the largest number such that all graphs with `χ(G) = k` and at most `e(k)` edges are compatible, and define
-`v(k)` in the same way for vertices. For large `k`
+For incompatibility alone 24.10 is stronger.
 
-`k + c k^{1/3} ≤ v(k) ≤ C k` and `k(k-1)/2 + c k^{4/3} ≤ e(k) ≤ C k^2`
+**24.12 The gap.** Let `e(k)` be the largest number such that all graphs with `χ(G) = k` and at most `e(k)` edges are compatible, and define
+`v(k)` in the same way for vertices. By 24.10 these numbers exist for
+all `k ≥ 9`. For large `k`
 
-with constants `c, C > 0`. The bound for `e` has the right order, but the excess over `k(k-1)/2` is not known. The exponent `1/3` comes from the
-cubic bound in 22.3. See
-[`Conjectures/EdgeCount.lean`](../HedetniemiCompatible/Conjectures/EdgeCount.lean).
+`k + √(k / (17⌈log₂ k⌉)) - 1 ≤ v(k) ≤ (3 + o(1)) k` and `k²/2 + c k^{3/2} / √(log k) ≤ e(k) ≤ (5/2 + o(1)) k²`
 
-**24.8 Theorem, few missing edges (not found).** If `m` pairs of vertices of `G` are not adjacent and `514 m^3 ≤ |V(G)|`, then `G` is
-compatible.
+with a constant `c > 0`. So the bound for `e` has the right order, and the factor is between `1/2` and `5/2`. The excess over the trivial bounds `k` and
+`k(k-1)/2` is not known. See [`Conjectures/EdgeCount.lean`](../HedetniemiCompatible/Conjectures/EdgeCount.lean).
+
+*Remark (not formalized).* The upper bound `w(w + n)L` in 24.4 has two factors. The fractional chromatic number of the graph on all pairs
+`(f, S)` is at most `w`, by (a) and (c). The factor `(w + n)L` is lost in the greedy step. If it could be replaced by a constant, the excess
+could be linear in `k`. On the other side, the graphs in 24.10 need two vertices `s_{ij}`, `t_{ij}` for each class `(i, b)` of the wide colouring, up to lower
+order terms. To get excess `o(k)` in this way, vertices would have to work for many values of `i` at the same time. The
+cliques `{t_{ij} : j ∈ J}` do not allow this: `K_{k+1} × K_k` has only one `k`-colouring up to a permutation of the colours, the one from the second factor.
+So the colours near the class `(i, b)` are determined, and for `k ≥ 2` a vertex which belongs to the cliques of `i` and of `i'` would need two
+different colours at some vertex of `G` which is near a class of `i` and a class of `i'`.
+
+**24.13 Theorem, few missing edges (not found).** If `m` pairs of vertices of `G` are not adjacent, `|V(G)| ≤ 2^L` and `10m²L ≤ |V(G)|`, then `G`
+is compatible.
 
 *Proof.* Let `W` be the set of the vertices with a nonneighbour, so `|W| ≤ 2m`. The other vertices form a clique `Q` which is completely joined to `W`, and
-`64 |W|^3 ≤ 512 m^3 ≤ |V(G)| - 2m ≤ |Q|`. Use 22.4. ∎
+`χ(G[W]) ≤ |W|`. So `|W| · 2|W| · L ≤ 8m²L ≤ |V(G)| - 2m ≤ |Q|`. Use 24.4 for `G[W] ∨ K_{|Q|} → G`, and 2.4. ∎
 
-**24.9 Theorem, many edges (a direct consequence of Turán 1941).** If `χ(G) = n + 1` and `G` has more edges than the Turán graph
+**24.14 Theorem, many edges (a direct consequence of Turán 1941).** If `χ(G) = n + 1` and `G` has more edges than the Turán graph
 `T_n(N)`, `N = |V(G)|`, then `G` is compatible. In particular `2n |E(G)| > (n-1) N^2` is sufficient.
 
 *Proof.* By Turán's theorem `G` contains `K_{n+1}`. ∎
 
-**24.10 Remark (not formalized).** Brouwer (1981) showed that a `K_{n+1}`-free graph with `N ≥ 2n + 1` vertices and at least
+**24.15 Remark (not formalized).** Brouwer (1981) showed that a `K_{n+1}`-free graph with `N ≥ 2n + 1` vertices and at least
 `|E(T_n(N))| - ⌊N/n⌋ + 2` edges is `n`-colourable. So this number of edges is sufficient too. For fixed `n` for which there is an incompatible `F` with
 `χ(F) = n + 1`, the term `⌊N/n⌋` has the right order: the disjoint union of `F` and `T_n(N - |V(F)|)` is incompatible, has
 chromatic number `n + 1`, and has at least `|E(T_n(N))| - |V(F)| N` edges.
@@ -1134,6 +1222,9 @@ chromatic number `n + 1`, and has at least `|E(T_n(N))| - |V(F)| N` edges.
   `n`-colourable. So if `G` is compatible, `χ(G) ≥ 5` and `G → F[K_q]`, where `F` has odd girth at
   least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
   pinning.
+* Raanes (arXiv:2608.07818, a preprint of August 2026 which we did not check): for every `n` there are graphs with chromatic numbers
+  larger than `n` whose product has chromatic number at most 4. The preprint gives no numbers of vertices, so it does not
+  change the bounds in 24.12.
 
 ## 26. Open here
 
@@ -1169,15 +1260,20 @@ characterization.
   Halle-Wittenberg 10 (1961) 116–117.
 * C. C. Harner, R. C. Entringer, *Arc colorings of digraphs*, J. Combin. Theory Ser. B 13 (1972)
   219–225.
+* A. Gyárfás, T. Jensen, M. Stiebitz, *On graphs with strongly independent color-classes*, J. Graph Theory 46 (2004)
+  1–14.
 * W. H. Kautz, R. C. Singleton, *Nonrandom binary superimposed codes*, IEEE Trans. Inform. Theory 10 (1964)
   363–377.
 * D. Kőnig, *Gráfok és mátrixok*, Mat. Fiz. Lapok 38 (1931) 116–119.
 * L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
   319–324.
 * J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.
+* S. Raanes, *Counterexamples to the weak Hedetniemi Conjecture*, arXiv:2608.07818 (2026).
 * N. W. Sauer, X. Zhu, *An approach to Hedetniemi's conjecture*, J. Graph Theory 16 (1992) 423–436.
 * A. Schrijver, *Vertex-critical subgraphs of Kneser-graphs*, Nieuw Arch. Wisk. 26 (1978) 454–461.
 * Y. Shitov, *Counterexamples to Hedetniemi's conjecture*, Ann. of Math. 190 (2019) 663–667.
+* G. Simonyi, G. Tardos, *Local chromatic number, Ky Fan's theorem, and circular colorings*, Combinatorica 26 (2006)
+  587–626.
 * C. Tardif, M. Wrochna, *Hedetniemi's conjecture and strongly multiplicative graphs*, SIAM J.
   Discrete Math. 33 (2019) 2218–2250, arXiv:1808.04778.
 * C. Tardif, *The chromatic number of the product of 5-chromatic graphs can be 4*,

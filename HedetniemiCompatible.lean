@@ -10,6 +10,7 @@ import HedetniemiCompatible.Defs
 import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.Expansion
+import HedetniemiCompatible.ExplicitIncompatible
 import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible
 import HedetniemiCompatible.Kneser

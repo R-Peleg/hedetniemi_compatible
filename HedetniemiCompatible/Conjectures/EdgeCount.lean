@@ -8,10 +8,10 @@ import HedetniemiCompatible.EdgeCount
 /-!
 # How many vertices and edges can be allowed?
 
-Let `χ(G) = k`. If `|V(G)| ≤ k + c k ^ (1 / 3)`, then `G` is compatible
-(`compatible_of_cube_card_sub_le`). On the other hand there are incompatible graphs with
-`|V(G)| ≤ C k` for all large `k` (`exists_not_compatible_card_le`). We do not know the right order
-of magnitude.
+Let `χ(G) = k`. If `|V(G)| ≤ k + c √(k / log k)`, then `G` is compatible
+(`compatible_of_sq_card_sub_le`). On the other hand, for each `k ≥ 9` there is an incompatible graph
+with at most `k + 2 (√k + 2) ^ 2` vertices (`exists_not_compatible_explicit`). This is about `3 k`.
+We do not know the right order of magnitude of the excess `|V(G)| - k`.
 
 * `LinearExcessStatement`: there is `C` such that `C (|V(G)| - χ(G)) ≤ χ(G)` implies compatibility.
   This is an open question. We have no strong reason to believe it.

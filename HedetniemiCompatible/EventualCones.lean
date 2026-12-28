@@ -5,6 +5,7 @@ Authors: Reuven Peleg
 -/
 import GraphCity.Coloring.ConeBounds
 import GraphCity.Coloring.ConeCodeFour
+import GraphCity.Coloring.ConeOrder
 import GraphCity.Coloring.SelectorSweep
 import HedetniemiCompatible.Repair
 import HedetniemiCompatible.SharedHub
@@ -16,8 +17,12 @@ import HedetniemiCompatible.Threshold
 
 * `compatible_join_top_of_cubic_le`: for every finite graph `G`, the join `G ∨ K_j` is compatible
   for all `j ≥ 64 |V(G)| ^ 3`. So every graph becomes compatible if we add enough cone vertices.
+* `compatible_join_top_of_order`: a better bound. If `χ(G) = n + 1`, then
+  `j ≥ |V(G)| (|V(G)| + n) L` is enough, where `n + j < 2 ^ L`. This is about `|V(G)| ^ 2 log
+  |V(G)|`.
 * `compatible_of_clique_join`: the same for a clique `Q` which is completely joined to a set `W`
-  with `64 |W| ^ 3 ≤ |Q|`, in any graph of chromatic number at most `χ(G[W]) + |Q|`.
+  with `64 |W| ^ 3 ≤ |Q|`, in any graph of chromatic number at most `χ(G[W]) + |Q|`. See
+  `compatible_of_clique_join_order` for the better bound.
 * `exists_forall_compatible_join_top`: if `G` is compatible, then `G ∨ K_j` is compatible for all
   `j ≥ J`, where `J` depends only on `χ(G)`. So only a bounded number of cones is open in the
   conjecture that cones over compatible graphs are compatible.
@@ -64,11 +69,26 @@ theorem compatible_join_top_of_cubic_le [Fintype V] (G : SimpleGraph V)
     exact compatible_of_colorGraph (chromaticNumber_join_top hn j)
       (colorGraph_join_top_colorable_of_cubic_le (chromaticNumber_eq_succ_iff.1 hn).2 hj)
 
-/-- **Cliques joined to small sets.** Let `Q` be a clique which is completely joined to `W`, with
-`64 |W| ^ 3 ≤ |Q|`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible. -/
-theorem compatible_of_clique_join {Q W : Finset V} (hQ : G.IsClique Q)
-    (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q) (hcard : 64 * W.card ^ 3 ≤ Q.card)
-    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Compatible G := by
+/-- **Quadratically many cone vertices, up to a logarithm.** If `χ(G) = n + 1` and
+`|V(G)| (|V(G)| + n) L ≤ j`, where `n + j < 2 ^ L`, then `G ∨ K_j` is compatible. -/
+theorem compatible_join_top_of_order [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ)) {L : ℕ}
+    (hL : n + j < 2 ^ L) (hj : Fintype.card V * ((Fintype.card V + n) * L) ≤ j) :
+    Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+  have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact hG0 (.of_isEmpty n)
+  exact compatible_of_colorGraph (chromaticNumber_join_top hG j)
+    (colorGraph_join_top_colorable_of_order hG0 hL hj)
+
+/-- If a clique `Q` is completely joined to `W` and `χ(G) ≤ χ(G[W]) + |Q|`, it is enough to consider
+the iterated cone `G[W] ∨ K_{|Q|}`. -/
+theorem compatible_of_compatible_join_top {Q W : Finset V} (hQ : G.IsClique Q)
+    (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q)
+    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card)
+    (h : Compatible (join (G.induce (W : Set V)) (⊤ : SimpleGraph (Fin Q.card)))) :
+    Compatible G := by
   classical
   let e := Q.equivFin.symm
   have hφ : ∀ x y, (join (G.induce (W : Set V)) (⊤ : SimpleGraph (Fin Q.card))).Adj x y →
@@ -79,9 +99,40 @@ theorem compatible_of_clique_join {Q W : Finset V} (hQ : G.IsClique Q)
     · exact hQW v v.2 _ (e i').2
     · exact (hQW w w.2 _ (e i).2).symm
     · exact hQ (e i).2 (e i').2 fun he ↦ join_adj_inr.1 h (e.injective (Subtype.ext he))
-  refine (compatible_join_top_of_cubic_le (G.induce (W : Set V)) (j := Q.card)
-    (by simpa using hcard)).of_hom ⟨_, fun {x y} h ↦ hφ x y h⟩ ?_
+  refine h.of_hom ⟨_, fun {x y} h ↦ hφ x y h⟩ ?_
   rwa [chromaticNumber_join, chromaticNumber_top, Fintype.card_fin]
+
+/-- **Cliques joined to small sets**, with the better bound. Let `χ(G[W]) ≤ m`, let `Q` be a clique
+which is completely joined to `W`, and let `|W| (|W| + m) L ≤ |Q|`, where `m + |Q| ≤ 2 ^ L`. If
+`χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible. -/
+theorem compatible_of_clique_join_order {Q W : Finset V} (hQ : G.IsClique Q)
+    (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q) {m L : ℕ}
+    (hm : (G.induce (W : Set V)).chromaticNumber ≤ m) (hL : m + Q.card ≤ 2 ^ L)
+    (hcard : W.card * ((W.card + m) * L) ≤ Q.card)
+    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Compatible G := by
+  classical
+  rcases W.eq_empty_or_nonempty with rfl | hW
+  · refine compatible_of_isClique hQ (hχ.trans_eq ?_)
+    have : IsEmpty ((∅ : Finset V) : Set V) := by simp
+    rw [chromaticNumber_eq_zero_of_isEmpty, zero_add]
+  · have : Nonempty (W : Set V) := hW.to_subtype
+    obtain ⟨n, hn⟩ := exists_chromaticNumber_eq_succ (G.induce (W : Set V))
+    have hnm : n + 1 ≤ m := by
+      rw [hn] at hm
+      exact_mod_cast hm
+    refine compatible_of_compatible_join_top hQ hQW hχ
+      (compatible_join_top_of_order hn (by omega : n + Q.card < 2 ^ L) ?_)
+    have h1 : Fintype.card (W : Set V) = W.card := by simp
+    rw [h1]
+    exact (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))).trans hcard
+
+/-- **Cliques joined to small sets.** Let `Q` be a clique which is completely joined to `W`, with
+`64 |W| ^ 3 ≤ |Q|`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible. -/
+theorem compatible_of_clique_join {Q W : Finset V} (hQ : G.IsClique Q)
+    (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q) (hcard : 64 * W.card ^ 3 ≤ Q.card)
+    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Compatible G :=
+  compatible_of_compatible_join_top hQ hQW hχ
+    (compatible_join_top_of_cubic_le (G.induce (W : Set V)) (j := Q.card) (by simpa using hcard))
 
 /-- **Compatible graphs have compatible iterated cones, with boundedly many exceptions.** The bound
 depends only on the chromatic number. -/

@@ -71,11 +71,11 @@ case is: does some incompatible `5`-critical graph contain `K_4`?
 
 ## The number of vertices and edges: [EdgeCount.lean](EdgeCount.lean)
 
-If `χ(G) = k` and `|V(G)| ≤ k + c k^{1/3}`, then `G` is compatible (24.4), and there are incompatible graphs with
-`|V(G)| ≤ C k` for all large `k` (24.7). For edges the bounds are `k(k-1)/2 + c k^{4/3}` and `C k^2`. The right order of the
-excess is open in both cases. We have no strong reason to believe `LinearExcessStatement`. It would give the
-right order for edges too (`LinearExcessStatement.edges`). To get beyond the exponent `1/3` one needs a better
-bound than the cubic one in 22.3 for the number of cones which make a small graph compatible.
+If `χ(G) = k` and `|V(G)| ≤ k + √(k / (17⌈log₂ k⌉))`, then `G` is compatible (24.5), and for all `k ≥ 9` there are incompatible
+graphs with at most `k + 2(√k + 2)²` vertices, which is about `3k` (24.10). For edges the bounds are about
+`k²/2 + c k^{3/2} / √(log k)` and `5k²/2`. The right order of the excess over `k` and `k(k-1)/2` is open. We have no strong reason to
+believe `LinearExcessStatement`. It would give the right order for edges too (`LinearExcessStatement.edges`). To get beyond
+the exponent `1/2` one needs a better bound than the one in 24.4 for the number of cones which make a small graph compatible.
 
 ## Not formalized
 

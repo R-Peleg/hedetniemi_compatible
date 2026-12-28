@@ -40,13 +40,14 @@ project asks which finite graphs `G` never take part in a counterexample.
 | The same graphs: if `G` is compatible, so are its iterated cones | `Compatible.join_top_of_hasHub` | not found in the literature |
 | Graphs of large chromatic number without selectors, even with extra colours | `GraphCity.Selector.exists_not_hasSelector` | not found in the literature |
 | **Every graph:** `G ∨ K_j` is compatible for all `j ≥ 64 \|V(G)\|^3` | `compatible_join_top_of_cubic_le` | not found in the literature |
+| The same for `j ≥ w(w + n)L`, where `w = \|V(G)\|`, `χ(G) = n + 1`, `n + j < 2^L`: about `w^2 log w` cones | `compatible_join_top_of_order` | not found in the literature |
 | `G` compatible ⇒ `G ∨ K_j` compatible for all `j ≥ J(χ(G))` | `exists_forall_compatible_join_top` | not found in the literature |
 | `χ(G) = 5`: `G ∨ K_j` is compatible for `j ≥ χ(K_4^G) + 5`, and for `j ≥ 8` if `G` is compatible | `compatible_join_top_of_five`, `Compatible.join_top_of_five` | not found in the literature |
 | `χ(G) = 5`, `G` compatible, any four vertices of some odd cycle have a common neighbour ⇒ all `G ∨ K_j` compatible | `Compatible.join_top_of_hasSharedHub` | not found in the literature |
-| Few vertices: `1730 (\|V(G)\| - χ)^3 ≤ χ`, or `\|V(G)\| ≤ χ + 2` | `compatible_of_cube_card_sub_le`, `compatible_of_card_le_add_two` | not found in the literature |
-| **Few edges**, `χ = n + 1`: `\|E(G)\| ≤ n(n+1)/2 + n^{4/3}/25`, or `2\|E(G)\| < n(n+4)` | `compatible_of_cube_card_edgeFinset_sub_le`, `compatible_of_card_edgeFinset_lt` | not found in the literature |
-| Incompatible graphs with at most `C n` vertices and `C n^2` edges, `χ = n + 1`, `n` large | `exists_not_compatible_card_le` | from the note |
-| Few missing edges: `m` nonadjacent pairs, `514 m^3 ≤ \|V(G)\|` | `compatible_of_cube_card_compl_le` | not found in the literature |
+| Few vertices, `χ ≤ 2^L`: `17 (\|V(G)\| - χ)^2 L ≤ χ`, or `\|V(G)\| ≤ χ + 2` | `compatible_of_sq_card_sub_le`, `compatible_of_card_le_add_two` | not found in the literature |
+| **Few edges**, `χ = n + 1 ≤ 2^L`: `\|E(G)\| ≤ n(n+1)/2 + n √((n+1)/(68L))`, or `2\|E(G)\| < n(n+4)` | `compatible_of_sq_card_edgeFinset_sub_le`, `compatible_of_card_edgeFinset_lt` | not found in the literature |
+| **Not sufficient:** for each `χ ≥ 9`, incompatible graphs with exactly `N` vertices for all `N ≥ χ + 2(√χ + 2)^2`, and with exactly `E` edges for all `E ≥ (5/2)χ^2 + 11χ(√χ + 2)` | `exists_not_compatible_card_eq`, `exists_not_compatible_card_edgeFinset_eq` | construction of Wrochna 2020 with cones |
+| Few missing edges: `m` nonadjacent pairs, `10 m^2 L ≤ \|V(G)\| ≤ 2^L` | `compatible_of_sq_card_compl_le` | not found in the literature |
 | Many edges: more than the Turán graph with `χ - 1` parts | `compatible_of_card_turanGraph_lt` | from Turán 1941 |
 | Compatible graphs need not have selectors | `exists_compatible_not_hasSelector` | not found in the literature |
 

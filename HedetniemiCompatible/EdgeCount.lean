@@ -12,29 +12,31 @@ import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 /-!
 # Conditions on the number of vertices and edges
 
-*Few vertices.* Let `χ(G) = k`.
-* `compatible_of_cube_card_sub_le`: if `1730 (|V(G)| - k) ^ 3 ≤ k`, then `G` is compatible.
+*Few vertices.* Let `χ(G) = k ≤ 2 ^ L`.
+* `compatible_of_sq_card_sub_le`: if `17 (|V(G)| - k) ^ 2 L ≤ k`, then `G` is compatible. So
+  `|V(G)| ≤ k + √(k / (17 ⌈log₂ k⌉))` is sufficient.
 * `compatible_of_card_le_add_two`: if `|V(G)| ≤ k + 2`, then `G` is compatible, for all `k`.
 
-*Few edges.* A graph with `χ(G) = n + 1` has at least `n (n + 1) / 2` edges.
-* `compatible_of_cube_card_edgeFinset_sub_le`: if `1730 (2 |E(G)| - n (n + 1)) ^ 3 ≤ (n + 1) n ^ 3`,
-  then `G` is compatible. So `|E(G)| ≤ n (n + 1) / 2 + n ^ (4 / 3) / 25` is sufficient.
+*Few edges.* A graph with `χ(G) = n + 1` has at least `n (n + 1) / 2` edges. Let `n + 1 ≤ 2 ^ L`.
+* `compatible_of_sq_card_edgeFinset_sub_le`: if
+  `17 (2 |E(G)| - n (n + 1)) ^ 2 L ≤ (n + 1) n ^ 2`, then `G` is compatible. So at most
+  `n (n + 1) / 2 + n √((n + 1) / (68 L))` edges are sufficient.
 * `compatible_of_card_edgeFinset_lt`: if `2 |E(G)| < n (n + 4)`, then `G` is compatible, for all
   `n`.
 * `exists_not_compatible_card_le`: there is a constant `C` such that for all large `n` some
-  incompatible graph has `χ(G) = n + 1`, at most `C n` vertices and at most `C n ^ 2` edges. So a
-  bound for the number of edges which only depends on `χ(G)`, and which implies compatibility, is at
-  most quadratic.
+  incompatible graph has `χ(G) = n + 1`, at most `C n` vertices and at most `C n ^ 2` edges. For
+  explicit numbers see `ExplicitIncompatible.lean`: for each `χ ≥ 9` there is an incompatible graph
+  with about `3 χ` vertices and `(5 / 2) χ ^ 2` edges, and all larger numbers occur too.
 
 *Many edges.*
-* `compatible_of_cube_card_compl_le`: if `m` pairs of vertices are not adjacent, and
-  `514 m ^ 3 ≤ |V(G)|`, then `G` is compatible.
+* `compatible_of_sq_card_compl_le`: if `m` pairs of vertices are not adjacent, `|V(G)| ≤ 2 ^ L` and
+  `10 m ^ 2 L ≤ |V(G)|`, then `G` is compatible.
 * `compatible_of_card_turanGraph_lt`: if `χ(G) = n + 1` and `G` has more edges than the Turán graph
   with `n` parts, then `G` is compatible, since it contains `K_{n + 1}`.
 
 For the first two parts, `G` is up to few vertices a clique which is completely joined to a small
 set (`GraphCity.CliqueJoin.exists_clique_join`), and cones with many cone vertices are compatible
-(`compatible_of_clique_join`). We did not find these statements in the literature, except that
+(`compatible_of_clique_join_order`). We did not find these statements in the literature, except that
 graphs with few vertices are considered by Fukasaku, Furuya and Higashitani (arXiv:1911.09799). The
 human-readable proofs are in `docs/theorems.md`.
 -/
@@ -48,20 +50,33 @@ universe u
 variable {V : Type u} {G : SimpleGraph V} {k n p : ℕ}
 
 /-- **Few vertices**, with a parameter. -/
-theorem compatible_of_card_le_add [Fintype V] (hk : G.chromaticNumber = k)
-    (hp : Fintype.card V ≤ k + p) (h : 1728 * p ^ 3 + 2 * p ≤ k) : Compatible G := by
+theorem compatible_of_card_le_add [Fintype V] {L : ℕ} (hk : G.chromaticNumber = k)
+    (hp : Fintype.card V ≤ k + p) (hL : k ≤ 2 ^ L) (h : 15 * p ^ 2 * L + 2 * p ≤ k) :
+    Compatible G := by
   obtain ⟨Q, W, hQ, hQW, hW, hQk, hχ⟩ := exists_clique_join hk hp
-  refine compatible_of_clique_join hQ hQW ?_ (by rw [hk]; exact hχ.ge)
-  have h1 := Nat.pow_le_pow_left hW 3
-  have h2 : (3 * p) ^ 3 = 27 * p ^ 3 := by ring
-  rw [h2] at h1
-  omega
+  obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (chromaticNumber_ne_top_iff_exists.2
+    ⟨_, (G.induce (W : Set V)).colorable_of_fintype⟩)
+  have hmk : m + Q.card = k := by
+    rw [← hm] at hχ
+    exact_mod_cast hχ
+  refine compatible_of_clique_join_order hQ hQW hm.ge (hmk.trans_le hL) ?_ (by rw [hk]; exact hχ.ge)
+  calc W.card * ((W.card + m) * L) ≤ 3 * p * ((3 * p + 2 * p) * L) :=
+        Nat.mul_le_mul hW (Nat.mul_le_mul_right _ (by omega))
+    _ = 15 * p ^ 2 * L := by ring
+    _ ≤ Q.card := by omega
 
-/-- **Few vertices.** If `χ(G) = k` and `1730 (|V(G)| - k) ^ 3 ≤ k`, then `G` is compatible. -/
-theorem compatible_of_cube_card_sub_le [Fintype V] (hk : G.chromaticNumber = k)
-    (h : 1730 * (Fintype.card V - k) ^ 3 ≤ k) : Compatible G := by
-  refine compatible_of_card_le_add (p := Fintype.card V - k) hk (by omega) ?_
-  have := Nat.le_self_pow (n := 3) (by norm_num) (Fintype.card V - k)
+/-- **Few vertices.** If `χ(G) = k ≤ 2 ^ L` and `17 (|V(G)| - k) ^ 2 L ≤ k`, then `G` is compatible.
+-/
+theorem compatible_of_sq_card_sub_le [Fintype V] {L : ℕ} (hk : G.chromaticNumber = k)
+    (hL : k ≤ 2 ^ L) (h : 17 * (Fintype.card V - k) ^ 2 * L ≤ k) : Compatible G := by
+  rcases Nat.eq_zero_or_pos L with rfl | hL0
+  · exact compatible_of_chromaticNumber_le_four (by
+      rw [hk]
+      exact_mod_cast hL.trans (by norm_num))
+  refine compatible_of_card_le_add (p := Fintype.card V - k) hk (by omega) hL ?_
+  set p := Fintype.card V - k
+  have h1 : p ≤ p ^ 2 * L := (Nat.le_self_pow (by norm_num) p).trans (Nat.le_mul_of_pos_right _ hL0)
+  have h2 : 17 * p ^ 2 * L = 15 * p ^ 2 * L + 2 * (p ^ 2 * L) := by ring
   omega
 
 /-- **Two more vertices than colours.** If `|V(G)| ≤ χ(G) + 2`, then `G` is compatible. -/
@@ -130,31 +145,39 @@ theorem compatible_of_forall_induce [Fintype V] [DecidableRel G.Adj] {N : ℕ}
   omega
 
 /-- **Few edges**, with a parameter. -/
-theorem compatible_of_card_edgeFinset_lt_add [Fintype V] [DecidableRel G.Adj]
+theorem compatible_of_card_edgeFinset_lt_add [Fintype V] [DecidableRel G.Adj] {L : ℕ}
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hE : 2 * G.edgeFinset.card < n * (n + p + 2))
-    (h : 1728 * p ^ 3 + 2 * p ≤ n + 1) : Compatible G :=
+    (hL : n + 1 ≤ 2 ^ L) (h : 15 * p ^ 2 * L + 2 * p ≤ n + 1) : Compatible G :=
   compatible_of_forall_induce (N := n + 1 + p) hG (hE.trans_eq (by ring)) fun U hU hχ ↦
-    compatible_of_card_le_add hχ (by simpa using hU) h
+    compatible_of_card_le_add hχ (by simpa using hU) hL h
 
-/-- **Few edges.** If `χ(G) = n + 1` and `2 |E(G)| - n (n + 1)` is at most `n ((n + 1) / 1730) ^
-(1/3)`, then `G` is compatible. -/
-theorem compatible_of_cube_card_edgeFinset_sub_le [Fintype V] [DecidableRel G.Adj]
-    (hG : G.chromaticNumber = (n + 1 : ℕ))
-    (h : 1730 * (2 * G.edgeFinset.card - n * (n + 1)) ^ 3 ≤ (n + 1) * n ^ 3) : Compatible G := by
+/-- **Few edges.** Let `χ(G) = n + 1 ≤ 2 ^ L`. If `2 |E(G)| - n (n + 1)` is at most
+`n √((n + 1) / (17 L))`, then `G` is compatible. -/
+theorem compatible_of_sq_card_edgeFinset_sub_le [Fintype V] [DecidableRel G.Adj] {L : ℕ}
+    (hG : G.chromaticNumber = (n + 1 : ℕ)) (hL : n + 1 ≤ 2 ^ L)
+    (h : 17 * (2 * G.edgeFinset.card - n * (n + 1)) ^ 2 * L ≤ (n + 1) * n ^ 2) :
+    Compatible G := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact compatible_of_chromaticNumber_le_four (by rw [hG]; exact_mod_cast (by norm_num))
+  have hL0 : 0 < L := by
+    by_contra hL0
+    obtain rfl : L = 0 := by omega
+    omega
   let x := 2 * G.edgeFinset.card - n * (n + 1)
   have h1 : x < n * (x / n + 1) := Nat.lt_mul_div_succ x hn
   have h2 : x / n * n ≤ x := Nat.div_mul_le_self x n
-  refine compatible_of_card_edgeFinset_lt_add (p := x / n) hG ?_ ?_
+  refine compatible_of_card_edgeFinset_lt_add (p := x / n) hG ?_ hL ?_
   · have h3 : n * (n + x / n + 2) = n * (n + 1) + n * (x / n + 1) := by ring
     omega
-  · have h3 : 1730 * (x / n) ^ 3 ≤ n + 1 := by
-      refine Nat.le_of_mul_le_mul_right ?_ (pow_pos hn 3)
-      calc 1730 * (x / n) ^ 3 * n ^ 3 = 1730 * (x / n * n) ^ 3 := by ring
-        _ ≤ 1730 * x ^ 3 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h2 3)
+  · have h3 : 17 * (x / n) ^ 2 * L ≤ n + 1 := by
+      refine Nat.le_of_mul_le_mul_right ?_ (pow_pos hn 2)
+      calc 17 * (x / n) ^ 2 * L * n ^ 2 = 17 * (x / n * n) ^ 2 * L := by ring
+        _ ≤ 17 * x ^ 2 * L :=
+          Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h2 2))
         _ ≤ _ := h
-    have := Nat.le_self_pow (n := 3) (by norm_num) (x / n)
+    have h4 : x / n ≤ (x / n) ^ 2 * L :=
+      (Nat.le_self_pow (by norm_num) _).trans (Nat.le_mul_of_pos_right _ hL0)
+    have h5 : 17 * (x / n) ^ 2 * L = 15 * (x / n) ^ 2 * L + 2 * ((x / n) ^ 2 * L) := by ring
     omega
 
 /-- **Few edges, for all chromatic numbers.** If `χ(G) = n + 1` and `2 |E(G)| < n (n + 4)`, then `G`
@@ -187,10 +210,14 @@ theorem exists_not_compatible_card_le : ∃ C n₀ : ℕ, ∀ n ≥ n₀, ∃ (V
       _ = C ^ 2 * n ^ 2 := by ring
       _ ≤ _ := Nat.mul_le_mul_right _ (Nat.le_add_right _ _)
 
-/-- **Few missing edges.** If `m` pairs of vertices of `G` are not adjacent, and
-`514 m ^ 3 ≤ |V(G)|`, then `G` is compatible. -/
-theorem compatible_of_cube_card_compl_le [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
-    (h : 514 * (Gᶜ).edgeFinset.card ^ 3 ≤ Fintype.card V) : Compatible G := by
+/-- **Few missing edges.** If `m` pairs of vertices of `G` are not adjacent, `|V(G)| ≤ 2 ^ L`, and
+`10 m ^ 2 L ≤ |V(G)|`, then `G` is compatible. -/
+theorem compatible_of_sq_card_compl_le [Fintype V] [DecidableEq V] [DecidableRel G.Adj] {L : ℕ}
+    (hL : Fintype.card V ≤ 2 ^ L)
+    (h : 10 * (Gᶜ).edgeFinset.card ^ 2 * L ≤ Fintype.card V) : Compatible G := by
+  rcases Nat.eq_zero_or_pos L with rfl | hL0
+  · exact compatible_of_chromaticNumber_le_four
+      ((G.colorable_of_fintype.mono (hL.trans (by norm_num))).chromaticNumber_le)
   let W := Finset.univ.filter fun v ↦ 0 < (Gᶜ).degree v
   have hW : W.card ≤ 2 * (Gᶜ).edgeFinset.card := by
     rw [← (Gᶜ).sum_degrees_eq_twice_card_edges, Finset.card_eq_sum_ones]
@@ -202,13 +229,21 @@ theorem compatible_of_cube_card_compl_le [Fintype V] [DecidableEq V] [DecidableR
     refine Finset.mem_compl.1 hq (Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩)
     rw [degree_pos_iff_exists_adj]
     exact ⟨v, (compl_adj _ _ _).2 ⟨hv.symm, fun h ↦ hadj h.symm⟩⟩
-  refine compatible_of_clique_join (Q := Wᶜ) (W := W) (fun a _ b hb hab ↦ hQ b hb a hab)
-    (fun w hw q hq ↦ hQ q hq w fun he ↦ Finset.mem_compl.1 hq (he ▸ hw)) ?_ ?_
-  · have h1 := Nat.pow_le_pow_left hW 3
-    have h2 : (2 * (Gᶜ).edgeFinset.card) ^ 3 = 8 * (Gᶜ).edgeFinset.card ^ 3 := by ring
-    have h3 := Nat.le_self_pow (n := 3) (by norm_num) (Gᶜ).edgeFinset.card
-    have h4 := Finset.card_compl W
-    rw [h2] at h1
+  have hWc := Finset.card_compl W
+  have hWV : W.card ≤ Fintype.card V := Finset.card_le_univ W
+  have hWχ : (G.induce (W : Set V)).chromaticNumber ≤ W.card := by
+    have := (G.induce (W : Set V)).colorable_of_fintype.chromaticNumber_le
+    simpa using this
+  refine compatible_of_clique_join_order (Q := Wᶜ) (W := W) (L := L)
+    (fun a _ b hb hab ↦ hQ b hb a hab)
+    (fun w hw q hq ↦ hQ q hq w fun he ↦ Finset.mem_compl.1 hq (he ▸ hw)) hWχ (by omega) ?_ ?_
+  · set m := (Gᶜ).edgeFinset.card
+    have h1 : W.card * ((W.card + W.card) * L) ≤ 2 * m * ((2 * m + 2 * m) * L) :=
+      Nat.mul_le_mul hW (Nat.mul_le_mul_right _ (Nat.add_le_add hW hW))
+    have h2 : 2 * m * ((2 * m + 2 * m) * L) = 8 * (m ^ 2 * L) := by ring
+    have h3 : m ≤ m ^ 2 * L :=
+      (Nat.le_self_pow (by norm_num) m).trans (Nat.le_mul_of_pos_right _ hL0)
+    have h4 : 10 * m ^ 2 * L = 10 * (m ^ 2 * L) := by ring
     omega
   · obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (chromaticNumber_ne_top_iff_exists.2
       ⟨_, (G.induce (W : Set V)).colorable_of_fintype⟩)
