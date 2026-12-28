@@ -95,51 +95,61 @@ theorem sectional_of_colorGraph (hG : ¬ G.Colorable n) (h : (colorGraph n G).Co
     Sectional G n := fun W H φ _ h2 h3 ↦
   absurd ((colorGraph_colorable_iff hG).1 h W H (Categorical.colorable_iff.2 ⟨φ, h3⟩)) h2
 
+/-- A condition on a component `C` of `G - T` which gives a section over `C`: some `Q ⊆ T` with
+`χ(G[Q]) ≥ j` is completely joined to `C`, and `C` is sectional for `n - j` colours. -/
+def SectionalComponent (G : SimpleGraph V) (n : ℕ) (T : Set V)
+    (C : (G.induce Tᶜ).ConnectedComponent) : Prop :=
+  ∃ (j : ℕ) (Q : Set V), Q ⊆ T ∧ (∀ y : (Tᶜ : Set V), y ∈ C.supp → ∀ q ∈ Q, G.Adj y q) ∧
+    (j : ℕ∞) ≤ (G.induce Q).chromaticNumber ∧ Sectional C.toSimpleGraph (n - j)
+
+theorem SectionalComponent.exists_section {T : Set V} {C : (G.induce Tᶜ).ConnectedComponent}
+    (hC : SectionalComponent G n T C) {W : Type u} {H : SimpleGraph W} {φ : V → W → Fin n}
+    (h1 : H.Preconnected) (h2 : ¬ H.Colorable n) (h3 : IsProper G H φ)
+    (hTc : ∀ x ∈ T, ∀ w w', φ x w = φ x w') :
+    ∃ s : C → W, ∀ ⦃x y⦄, C.toSimpleGraph.Adj x y → φ x.1 (s x) ≠ φ y.1 (s y) := by
+  classical
+  have ⟨w₀⟩ := nonempty_of_not_colorable h2
+  obtain ⟨j, Q, hQT, hQ, hj, hCs⟩ := hC
+  have ⟨x₀⟩ := C.connected_toSimpleGraph.nonempty
+  have hnb := exists_adj_of_product φ x₀.1.1 h1 h2
+  obtain ⟨w₁, hw₁⟩ := hnb w₀
+  -- the colours used on `Q`; there are at least `j` of them
+  let S : Finset (Fin n) := Finset.univ.filter fun c ↦ ∃ q ∈ Q, φ q w₀ = c
+  have hQS : (G.induce Q).Colorable S.card := by
+    have c : (G.induce Q).Coloring S := Coloring.mk
+      (fun q ↦ ⟨φ q w₀, by simpa [S] using ⟨q.1, q.2, rfl⟩⟩) fun {q r} h he ↦ by
+        have h4 : φ q w₀ = φ r w₀ := congrArg Subtype.val he
+        rw [hTc r (hQT r.2) w₀ w₁] at h4
+        exact h3 h hw₁ h4
+    simpa using c.colorable
+  have hjS : j ≤ S.card := by exact_mod_cast hj.trans hQS.chromaticNumber_le
+  have hcard : Fintype.card (Sᶜ : Finset (Fin n)) ≤ Fintype.card (Fin (n - j)) := by
+    rw [Fintype.card_coe, Finset.card_compl, Fintype.card_fin, Fintype.card_fin]
+    omega
+  obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
+  have hmem : ∀ (y : C) (w : W), φ y.1 w ∈ (Sᶜ : Finset (Fin n)) := by
+    intro y w
+    simp only [S, Finset.mem_compl, Finset.mem_filter, Finset.mem_univ, true_and, not_exists,
+      not_and]
+    intro q hq he
+    obtain ⟨w', hw'⟩ := hnb w
+    rw [hTc q (hQT hq) w₀ w'] at he
+    exact h3 (hQ y.1 y.2 q hq) hw' he.symm
+  obtain ⟨s, hs⟩ := hCs H (fun y w ↦ e ⟨φ y.1 w, hmem y w⟩) h1
+    (fun h ↦ h2 (h.mono (Nat.sub_le _ _)))
+    fun _ _ hx _ _ hw he ↦ h3 hx hw (congrArg Subtype.val (e.injective he))
+  exact ⟨s, fun x y h he ↦ hs h (congrArg e (Subtype.ext he))⟩
+
 /-- **Recursive theorem.** Let `T` be frozen. If each component `C` of `G - T` is completely joined
 to some `Q ⊆ T` with `χ(G[Q]) ≥ j` and is sectional for `n - j` colours, then `G` is sectional for
 `n` colours. The choice `j = 0`, `Q = ∅` is allowed. -/
 theorem sectional_of_components {T : Set V} (hT : Frozen G n T)
-    (hC : ∀ C : (G.induce Tᶜ).ConnectedComponent, ∃ (j : ℕ) (Q : Set V), Q ⊆ T ∧
-      (∀ y : (Tᶜ : Set V), y ∈ C.supp → ∀ q ∈ Q, G.Adj y q) ∧
-      (j : ℕ∞) ≤ (G.induce Q).chromaticNumber ∧ Sectional C.toSimpleGraph (n - j)) :
-    Sectional G n := by
+    (hC : ∀ C, SectionalComponent G n T C) : Sectional G n := by
   classical
   intro W H φ h1 h2 h3
   have ⟨w₀⟩ := nonempty_of_not_colorable h2
   have hTc := hT H φ h1 h2 h3
-  have hsec : ∀ C : (G.induce Tᶜ).ConnectedComponent,
-      ∃ s : C → W, ∀ ⦃x y⦄, C.toSimpleGraph.Adj x y → φ x.1 (s x) ≠ φ y.1 (s y) := by
-    intro C
-    obtain ⟨j, Q, hQT, hQ, hj, hCs⟩ := hC C
-    have ⟨x₀⟩ := C.connected_toSimpleGraph.nonempty
-    have hnb := exists_adj_of_product φ x₀.1.1 h1 h2
-    obtain ⟨w₁, hw₁⟩ := hnb w₀
-    -- the colours used on `Q`; there are at least `j` of them
-    let S : Finset (Fin n) := Finset.univ.filter fun c ↦ ∃ q ∈ Q, φ q w₀ = c
-    have hQS : (G.induce Q).Colorable S.card := by
-      have c : (G.induce Q).Coloring S := Coloring.mk
-        (fun q ↦ ⟨φ q w₀, by simpa [S] using ⟨q.1, q.2, rfl⟩⟩) fun {q r} h he ↦ by
-          have h4 : φ q w₀ = φ r w₀ := congrArg Subtype.val he
-          rw [hTc r (hQT r.2) w₀ w₁] at h4
-          exact h3 h hw₁ h4
-      simpa using c.colorable
-    have hjS : j ≤ S.card := by exact_mod_cast hj.trans hQS.chromaticNumber_le
-    have hcard : Fintype.card (Sᶜ : Finset (Fin n)) ≤ Fintype.card (Fin (n - j)) := by
-      rw [Fintype.card_coe, Finset.card_compl, Fintype.card_fin, Fintype.card_fin]
-      omega
-    obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
-    have hmem : ∀ (y : C) (w : W), φ y.1 w ∈ (Sᶜ : Finset (Fin n)) := by
-      intro y w
-      simp only [S, Finset.mem_compl, Finset.mem_filter, Finset.mem_univ, true_and, not_exists,
-        not_and]
-      intro q hq he
-      obtain ⟨w', hw'⟩ := hnb w
-      rw [hTc q (hQT hq) w₀ w'] at he
-      exact h3 (hQ y.1 y.2 q hq) hw' he.symm
-    obtain ⟨s, hs⟩ := hCs H (fun y w ↦ e ⟨φ y.1 w, hmem y w⟩) h1
-      (fun h ↦ h2 (h.mono (Nat.sub_le _ _)))
-      fun _ _ hx _ _ hw he ↦ h3 hx hw (congrArg Subtype.val (e.injective he))
-    exact ⟨s, fun x y h he ↦ hs h (congrArg e (Subtype.ext he))⟩
+  have hsec := fun C ↦ (hC C).exists_section h1 h2 h3 hTc
   choose s hs using hsec
   let t : V → W := fun x ↦ if hx : x ∈ Tᶜ then
     s ((G.induce Tᶜ).connectedComponentMk ⟨x, hx⟩) ⟨⟨x, hx⟩, rfl⟩ else w₀

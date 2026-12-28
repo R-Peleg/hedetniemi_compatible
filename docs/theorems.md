@@ -274,17 +274,211 @@ Theorem 3.2 of that paper says that, for `k ≥ 6`, all `G`, `H` with `min(χ(G)
 equality holds; 6.4 gives a second proof using the other factor. We do not know whether it was
 settled elsewhere.
 
-## 10. Known, not formalized
+## 10. Skeletons and components of low degree
+
+The results of Sections 10–14 marked [note] come from the note *Hedetniemi compatible graphs*, an
+earlier session of this project. The note calls them "derived here". We did not search the literature
+for them separately.
+
+Let `χ(G) = n + 1`. A **skeleton** is a vertex set obtained from the set of all vertices in
+`n`-cliques by repeatedly adding a vertex `v` whose neighbours in the current set `W` show at least
+`n - 1` colours in every proper `n`-colouring of `G[W]`. By 4.1 and 7.2 skeletons are frozen.
+
+**10.1 Skeleton theorem [note, 3.4].** Let `W` be a skeleton of `G`. If every component of `G - W` is
+bipartite, or has only vertices of degree at most `n` in `G`, then `G` is compatible.
+
+The Lean version `compatible_of_frozen_components` is more general. `W` may be any frozen set, and
+"bipartite" may be replaced by the condition of 8.2.
+
+*Proof.* As in 4.2, we need a proper colouring of each component `D` that uses for `u ∈ D` a colour
+from the list `L(u) = [n] \ φ(N(u) ∩ W)`. Bipartite `D` are treated in 4.2. If the degrees are at
+most `n`, then `|L(u)| ≥ n - |N(u) ∩ W| ≥ deg_D(u)`, and the layers of `φ` colour `D × H` from the
+lists. Suppose `D` has no colouring from the lists. By the theorem of Borodin and of
+Erdős–Rubin–Taylor, `D` is a Gallai tree: each block `B` is a complete graph or an odd cycle, and
+has a set `R_B` of colours, as many as the degree in `B`, such that `L(u)` is the disjoint union of
+the `R_B` with `B ∋ u`.
+
+Claim: for no Gallai tree is there a proper colouring `f` of `D × H` from the lists. For a single
+block this is `χ(K_{r+1} × H) = r + 1`, or that `D × H` is not bipartite when `D` is an odd cycle.
+Otherwise let `B` be a leaf block with cut vertex `x`. The set `B - x` is coloured from `R_B`. If `B`
+is complete, 4.1 shows that `f` is constant over `B - x` in the second variable. If `B` is an odd
+cycle, `B - x` is a path with an even number of vertices, its layers are its two 2-colourings, and
+again there is no dependence on `h`, as `H` is connected and not bipartite. In both cases the
+neighbours of `x` in `B` show all of `R_B`. So `f(x, ·)` avoids `R_B`, and `f` is a colouring of
+`(D - (B - x)) × H` from the lists of a smaller Gallai tree. Use induction. ∎
+
+**10.2 Corollary [note, 3.5].** If every vertex of degree at least `χ(G)` lies in a clique of size
+`χ(G) - 1`, then `G` is compatible.
+
+## 11. Expansion
+
+**11.1 Expansion theorem [note, 3.7].** Let `χ(G) = n + 1`, `n ≥ 1`. Suppose there is a probability
+weight `μ` on `V(G)` such that any two sets of weight at least `1/n`, possibly overlapping, are joined
+by an edge. Then `G` is compatible.
+
+*Proof.* Apply 6.2 to the sets of weight at least `1/n`: every `f : V(G) → [n]` is constant on one of
+them, by averaging. ∎
+
+**11.2 Spectral condition [note, 3.8].** Let `G` be `d`-regular and let all eigenvalues except one
+copy of `d` have absolute value at most `λ`, where `λ > 0`. If `χ(G) < 2 + d/λ`, then `G` is
+compatible.
+
+*Proof.* Let `A`, `B` have densities `α ≤ β` and no edge between them. The expander mixing lemma
+gives `d αβ ≤ λ √(α(1-α)β(1-β))`, so `α ≤ λ/(d+λ) < 1/n`. Use 11.1 with uniform `μ`. ∎
+
+**11.3 Compatible graphs of large girth [note, 3.9].** For all `k ≥ 2` and `g` there is a compatible
+graph with chromatic number `k` and girth greater than `g`.
+
+*Proof.* Let `a = k - 1`, let `t` be large, and take `k` parts of `m = a²t` vertices. Choose a sequence
+of `K = Ct` pairs of vertices in different parts, uniformly and independently, with `C = C(k)`. For
+`t`-sets `S`, `T` in different parts and a set `I` of at most `r` places, the probability that all
+pairs joining `S` and `T` are at places in `I` is at most `(1 - δ)^{K - r}`, with `δ = δ(k) > 0`. A
+union bound over at most `4^{km} K^r` choices gives a total below `1/2`. The expected number of
+cycles of length at most `g` is at most `r/2`, for some `r = r(k, g)`. So for large `t` some sequence
+has at most `r` short cycles, and any such `S`, `T` are joined by a pair outside any `r` places.
+Remove one pair from each short cycle.
+
+Let `|A|, |B| ≥ km/a`. Any part contains at most `m` vertices of `A`, and `km/a - m = m/a = at`. So
+`A` has at least `t` vertices in some part other than any given one, and likewise `B`. Hence `A` and
+`B` are joined by an edge. With `A = B` a colour class, this shows `χ > a`. Use 11.1. ∎
+
+The note also gives such graphs with girth at least `γ log |V|`, so that 5.3 is sharp up to a
+constant factor. This rate is not formalized.
+
+**11.4 No finite basis [note, 3.10].** Let `n ≥ 3`. No finite set `𝓑` of `n`-chromatic graphs has the
+property that an `n`-chromatic `G` is compatible iff some `B ∈ 𝓑` maps to `G`.
+
+*Proof.* Take `G` from 11.3 with girth larger than all `|V(B)|`. The image of `B` in `G` would be a
+forest, so `χ(B) ≤ 2`. ∎
+
+## 12. Kneser graphs
+
+`K(m, k)` has the `k`-subsets of `[m]` as vertices, with disjoint sets adjacent. The formalization
+includes a proof of Lovász's theorem `χ(K(m, k)) = m - 2k + 2` (known; Matoušek's combinatorial proof
+from the octahedral Tucker lemma).
+
+**12.1 [note, 4.4].** Let `d` be odd, `w = dr`, and let `N` be a power of 2 with `w² < N ≤ 2k + r`. Then
+`K(2k + r, k)` has a colouring with `2N` colours which is wide at `d`.
+
+*Proof.* Write a set `A` as a vector `x_A ∈ {±1}^{2k+r}`. If `A ∩ A' = ∅`, then `x_{A'} = -x_A` except
+at `r` places. So along a walk of length `d`, `x' = -x` except at `w` places. Let `z_1, …, z_N` be the
+rows of a Hadamard matrix, on the first `N` coordinates. By Parseval, `Σ_j ⟨x, z_j⟩² = N²`, so
+`|⟨x, z_j⟩| ≥ √N > w` for some `j`. Colour `x` by such a `j` and the sign of `⟨x, z_j⟩`. If `x`, `x'`
+had the same colour, then `|⟨x, z_j⟩ + ⟨x', z_j⟩| > 2w`, but this sum is at most `2w`. ∎
+
+**12.2 [note, 4.5].** For each `r ≥ 3`, `K(2k + r, k)` is incompatible for all large `k`. So is every
+finite graph with chromatic number at least 5 which maps to it.
+
+*Proof.* Take `d = 4j + 1` and `2N = 2^j ≥ 4w²`, and use 5.2. ∎
+
+The general form applies to Schrijver graphs, whose chromatic number is also `r + 2` (Schrijver 1978;
+known, not formalized).
+
+**12.3 [note, 4.6].** `K(2k + 3, k)`, with chromatic number 5, is incompatible for all `k ≥ 32767`.
+
+*Proof.* `j = 17`, `d = 69`, `w = 207`, `w² = 42849 < N = 2^16 ≤ 2k + 3`. ∎
+
+## 13. Pinned incompatibility and Hajós sums
+
+`G` is **pinned-incompatible** at `x` (for `n`) if for each colour `α` the subgraph of `K_n^G` on the
+maps with `f(x) = α` is not `n`-colourable.
+
+**13.1 Pinned Shitov theorem [note, 5.2].** Let `F` have `N` vertices and no closed walk of length 5. Let
+`F[K_q]` be its blowup by cliques of size `q`, and let `n ≥ 4q + 2N + 2`. Then `F[K_q]` is
+pinned-incompatible at every vertex.
+
+*Proof.* Suppose `Ψ` colours the maps with `f(x₀) = α`. For `i ≠ α` let `e_i` be `α` at `x₀` and `i`
+elsewhere. These maps are pairwise adjacent, so we may assume `Ψ(e_i) = i`. Let `A` be the set of
+those `f` which avoid `α` on `N(x₀)`. Then `Ψ(f) ∈ Im f` for `f ∈ A`, since otherwise `f ~ e_{Ψ(f)}`.
+
+Fix disjoint `B₁, B₂ ⊆ [n] \ {α}` of size `q`, and `T₀ = [n] \ (B₁ ∪ B₂ ∪ {α})`. For an injection
+`φ : V(F) → T₀` let `f_φ(u, i) = φ(u)`, except that `f_φ(x₀) = α`. Two such maps with disjoint images
+are adjacent. So after removing at most `N` colours from `T₀` we get a set `T` such that
+`Ψ(f_φ) ∈ Im φ` for all `φ : V(F) → T`. For `v ∈ V(F)` let `R_v` be the set of `t = φ(v) = Ψ(f_φ)`.
+Some `v` has `|R_v| > |T| - N`, as otherwise we could choose all `φ(v) ∉ R_v` greedily.
+
+For `t ∈ R_v` let `μ_t(u, i)` be `b₁(i)` if `dist(u, v) ∈ {0, 2}`, `b₂(i)` if `dist(u, v) = 1`, and `t`
+otherwise, with `μ_t(x₀) = α`. As `F` has no closed walks of length 3 or 5, the `μ_t` are pairwise
+adjacent, and `μ_t ~ f_φ` if `φ` witnesses `t ∈ R_v`. So the colours `Ψ(μ_t)` are distinct, and lie in
+`B₁ ∪ B₂ ∪ {α}`. Hence `2q + 1 ≥ |R_v| > n - 2q - 1 - 2N ≥ 2q + 1`, a contradiction. ∎
+
+The Lean proof asks only for "no closed walk of length 5"; this also excludes triangles.
+
+**13.2 Hajós sums [note, 5.4].** Let `n ≥ 2` and let `F`, `R` be `(n + 1)`-critical. If `F` is
+pinned-incompatible at `x`, every Hajós sum of `F` and `R` which identifies `x` with a vertex of `R` is
+`(n + 1)`-critical and incompatible.
+
+*Proof.* Let `xy ∈ E(F)`, `ab ∈ E(R)` be the edges used, with `x = a`. Let `φ` be an `n`-colouring of
+`R - ab`. Then `φ(a) = φ(b) = α`, as `R` is not `n`-colourable. Extend each map `h` with `h(x) = α` by
+`φ` on `R`. This preserves adjacency. For the new edge `yb`, `h(y) ≠ h'(x) = α = φ(b)`. So an
+`n`-colouring of `K_n^S` for the sum `S` would colour the pinned graph of `F`. Criticality of Hajós
+sums is known (Hajós 1961). ∎
+
+*Correction.* The note does not state `n ≥ 2`. For `n = 1` the sum of two copies of `K_2` has an
+isolated vertex, so it is not critical.
+
+**13.3 [note, 5.5].** For all large `n`:
+1. some `(n + 1)`-critical graph is pinned-incompatible at a vertex;
+2. some `(n + 1)`-critical incompatible graph has clique number `n`;
+3. for every `(n + 1)`-critical `R` and every edge `ab`, some `(n + 1)`-critical incompatible graph
+   contains `R - ab`.
+
+*Proof.* 1. The construction of 11.3, with `k = 6`, gives `F` with girth greater than 5 and
+independence number less than `|F|/5`. Let `q = ⌊n/5⌋ + 1`. An `n`-colouring of `F[K_q]` would give `q|F| ≤ n α(F) < q|F|`. So
+`F[K_q]` has an `(n + 1)`-critical subgraph, and it inherits pinned incompatibility from 13.1.
+3 is 13.2. 2 is 3 with `R = K_{n+1}`: an incompatible graph contains no `K_{n+1}`. ∎
+
+## 14. Conditions that are not sufficient, and cones
+
+**14.1 [note, 6.1].** None of the following implies compatibility.
+* `G` is critical and `ω(G) = χ(G) - 1`, by 13.3.
+* `χ(G) = n`, for any fixed `n ≥ 5`, and odd girth larger than any prescribed bound: take the Kneser
+  graphs of 12.2, whose colourings of 12.1 exclude short odd closed walks.
+* Equality in Lovász's topological bound: it holds for Kneser graphs. (The bound itself is not
+  formalized.)
+
+The note also lists `χ_f(G) = χ(G)`. This part is not formalized.
+
+**14.2 Cones [note, 7.1].** Let `G ∨ K_1` be the cone over `G`, and `χ(G) = n + 1`.
+1. If `G` satisfies the hypothesis of 11.1 (`n ≥ 1`), so does `G ∨ K_1`.
+2. If `G` satisfies the hypothesis of 10.1 and `n ≥ 2`, so does `G ∨ K_1`.
+
+*Proof.* Let `z` be the new vertex. 1. Let `s` be the largest weight below `1/n` of a set. Give `z`
+the weight `w < 1/(n+1)` and scale `μ` by `1 - w`. As `w → 1/(n+1)`, `(1-w)s` tends to
+`ns/(n+1) < 1/(n+1)`. So for `w` close to `1/(n+1)`, a set `A ∌ z` of new weight at least `1/(n+1)`
+has `μ(A) ≥ 1/n`. Hence two such sets are joined by an edge. If `z ∈ A`, then `B` has weight more
+than `w`, so it contains a neighbour of `z`.
+
+2. First, `G` has an `n`-clique. Otherwise its only skeleton is `∅`, and some component is not
+`n`-colourable, so it has degrees at most `n`. By Brooks' theorem it is `K_{n+1}`, or `n = 2` and it
+has an edge. Both give an `n`-clique. So `z` lies in an `(n+1)`-clique, and if `W` is a skeleton of
+`G`, then `W ∪ {z}` is one of the cone: an added vertex sees `n - 1` colours on `W` and the colour of
+`z`. The remaining components are unchanged and degrees grow by one. ∎
+
+## 15. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
 * Duffus–Sands–Woodrow 1985, Welzl 1984 (two-sided): if `G`, `H` are connected, `(n+1)`-chromatic
   and both contain an `n`-clique, then `χ(G × H) = n + 1`.
 
-## 11. Open here
+* Sauer–Zhu 1992: graphs built from copies of `K_n` by Hajós sums, adding vertices and edges, and at
+  most one contraction of two non-adjacent vertices are compatible.
+* Wrochna (arXiv:2012.13558): if `m ≥ q + 1`, `n ≥ m + q + 1` and the graph `Γ_5(G)` (vertices joined
+  by walks of length 5) is `mq`-colourable, then `K_n^G` is not `n`-colourable. So for compatible `G`,
+  `χ(Γ_5(G)) > mq` whenever `m ≥ q + 1` and `m + q ≤ χ(G) - 2`.
+* Tardif (see Zhu 2025): if `χ(Γ_5(F)) ≤ m` and `n ≥ max(m + q + 1, 3q + 2)`, then `K_n^{F[K_q]}` is not
+  `n`-colourable. So if `G` is compatible, `χ(G) ≥ 5` and `G → F[K_q]`, where `F` has odd girth at
+  least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
+  pinning.
 
-* Is the join of a compatible graph with `K_1` compatible? By 8.4 it is when `χ = 4`, and by 6.4
-  when the graph is `(χ-1)`-robust.
+## 16. Open here
+
+* Is the join of a compatible graph with `K_1` compatible? By 8.4 it is when `χ = 4`, by 6.4 when
+  the graph is `(χ-1)`-robust, and by 14.2 when it satisfies the hypothesis of 10.1 or 11.1.
+* Does 13.3 hold for every `n ≥ 4`? This is Conjecture 5 of the note. Its other conjectures concern
+  random graphs, Kneser graphs with fixed `k`, graphs with `α(G) ≤ 2`, and a generation procedure
+  for the incompatible 5-chromatic graphs. We did not work on them.
 * Is `R ∨ S` compatible when `χ(R) = 4` and `S` is a `(χ-1)`-robust graph that is not complete, for
   example `C_5`?
 * The sufficient conditions and those of Section 5 do not meet: we have no structural
@@ -299,11 +493,22 @@ settled elsewhere.
   J. Graph Theory 9 (1985) 487–495.
 * M. El-Zahar, N. W. Sauer, *The chromatic number of the product of two 4-chromatic graphs is 4*,
   Combinatorica 5 (1985) 121–126.
+* O. V. Borodin, *Criterion of chromaticity of a degree prescription*, IV All-Union Conf. on
+  Theoretical Cybernetics, Novosibirsk (1977) 127–128.
+* P. Erdős, A. L. Rubin, H. Taylor, *Choosability in graphs*, Congr. Numer. 26 (1980) 125–157.
 * R. Fukasaku, M. Furuya, A. Higashitani, *An algebraic reduction of Hedetniemi's conjecture*,
   arXiv:1911.09799 (2019).
+* G. Hajós, *Über eine Konstruktion nicht n-färbbarer Graphen*, Wiss. Z. Martin-Luther-Univ.
+  Halle-Wittenberg 10 (1961) 116–117.
+* L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
+  319–324.
+* J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.
+* N. W. Sauer, X. Zhu, *An approach to Hedetniemi's conjecture*, J. Graph Theory 16 (1992) 423–436.
+* A. Schrijver, *Vertex-critical subgraphs of Kneser-graphs*, Nieuw Arch. Wisk. 26 (1978) 454–461.
 * Y. Shitov, *Counterexamples to Hedetniemi's conjecture*, Ann. of Math. 190 (2019) 663–667.
 * C. Tardif, *The chromatic number of the product of 5-chromatic graphs can be 4*,
   Combinatorica 43 (2023) 1067–1073.
+* M. Wrochna, *Smaller counterexamples to Hedetniemi's conjecture*, arXiv:2012.13558 (2020).
 * X. Zhu, *A survey on Hedetniemi's conjecture*, arXiv:2502.16078 (2025).
 * D. Turzík, *A note on chromatic number of direct product of graphs*,
   Comment. Math. Univ. Carolin. 24 (1983) 461–463.

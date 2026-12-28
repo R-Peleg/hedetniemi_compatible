@@ -1,9 +1,15 @@
 import HedetniemiCompatible.Audit
 import HedetniemiCompatible.Characterization
+import HedetniemiCompatible.Cone
 import HedetniemiCompatible.Defs
+import HedetniemiCompatible.Expansion
+import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Kneser
+import HedetniemiCompatible.LargeGirth
 import HedetniemiCompatible.Necessary
 import HedetniemiCompatible.Recursive
 import HedetniemiCompatible.Rigidity
 import HedetniemiCompatible.Robust
+import HedetniemiCompatible.Skeleton
 import HedetniemiCompatible.SmallChromatic
 import HedetniemiCompatible.Sufficient

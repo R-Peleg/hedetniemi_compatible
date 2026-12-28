@@ -3,6 +3,10 @@ Copyright (c) 2026 Reuven Peleg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Reuven Peleg
 -/
+import HedetniemiCompatible.Cone
+import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Kneser
+import HedetniemiCompatible.LargeGirth
 import HedetniemiCompatible.Necessary
 import HedetniemiCompatible.Recursive
 import HedetniemiCompatible.Sufficient
@@ -72,3 +76,66 @@ open HedetniemiCompatible
 
 /-- info: 'HedetniemiCompatible.compatible_of_turzik' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms compatible_of_turzik
+
+/-- info: 'HedetniemiCompatible.Compatible.product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.product
+
+/-- info: 'HedetniemiCompatible.compatible_of_frozen_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_frozen_components
+
+/-- info: 'HedetniemiCompatible.compatible_of_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_skeleton
+
+/-- info: 'HedetniemiCompatible.compatible_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_degree
+
+/-- info: 'HedetniemiCompatible.Expanding.compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Expanding.compatible
+
+/-- info: 'HedetniemiCompatible.compatible_of_spectralBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_spectralBound
+
+/-- info: 'HedetniemiCompatible.exists_compatible_large_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_compatible_large_girth
+
+/-- info: 'HedetniemiCompatible.no_finite_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms no_finite_basis
+
+/-- info: 'HedetniemiCompatible.Expanding.cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Expanding.cone
+
+/-- info: 'HedetniemiCompatible.SkeletonCondition.cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms SkeletonCondition.cone
+
+/-- info: 'HedetniemiCompatible.not_compatible_hajosSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_compatible_hajosSum
+
+/-- info: 'HedetniemiCompatible.exists_critical_pinnedIncompatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_critical_pinnedIncompatible
+
+/-- info: 'HedetniemiCompatible.exists_critical_not_compatible_containing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_critical_not_compatible_containing
+
+/-- info: 'HedetniemiCompatible.exists_critical_not_compatible_clique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_critical_not_compatible_clique
+
+/-- info: 'HedetniemiCompatible.not_compatible_of_hom_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_compatible_of_hom_kneser
+
+/-- info: 'HedetniemiCompatible.not_compatible_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_compatible_kneser
+
+/-- info: 'HedetniemiCompatible.not_compatible_kneser_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_compatible_kneser_three
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_large_odd_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_large_odd_girth
+
+/-- info: 'GraphCity.Pinned.pinnedIncompatible_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Pinned.pinnedIncompatible_blowup
+
+/-- info: 'GraphCity.Kneser.chromaticNumber_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.chromaticNumber_kneser
+
+/-- info: 'GraphCity.Tucker.octahedral_tucker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Tucker.octahedral_tucker

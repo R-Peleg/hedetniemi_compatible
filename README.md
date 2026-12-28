@@ -16,8 +16,20 @@ project asks which finite graphs `G` never take part in a counterexample.
 | Joins of connected graphs with `χ ≤ 3` | `Robust.join`, `Robust.compatible` | not found in the literature |
 | Hubs of odd wheels are frozen | `frozen_hubVertices` | not found in the literature |
 | Recursive sufficient condition | `sectional_of_components` | not found in the literature |
+| Skeleton theorem: components outside a clique skeleton are bipartite or of low degree | `compatible_of_skeleton` | note |
+| Vertices of degree `≥ χ` lie in `(χ-1)`-cliques | `compatible_of_degree` | note |
+| Sets of weight `≥ 1/(χ-1)` are joined by edges | `Expanding.compatible` | note |
+| `d`-regular with `χ < 2 + d/λ` | `compatible_of_spectralBound` | note |
+| Compatible graphs of any `χ` and large girth; no finite basis | `exists_compatible_large_girth`, `no_finite_basis` | note |
+| Both hypotheses above survive adding a cone vertex | `SkeletonCondition.cone`, `Expanding.cone` | note |
 | Wide colourings are excluded when `χ ≥ 5` | `Compatible.not_isWide` | from Tardif 2023 |
 | Odd girth at most `4⌈log₂ N⌉ + 1` when `χ ≥ 5` | `Compatible.exists_closed_walk` | corollary |
+| `K(2k + r, k)` is incompatible, `r ≥ 3`, `k` large; `r = 3`, `k ≥ 32767` | `not_compatible_kneser`, `not_compatible_kneser_three` | note |
+| Hajós sums at a pinned-incompatible vertex are incompatible | `not_compatible_hajosSum` | note |
+| Critical with `ω = χ - 1` is not sufficient | `exists_critical_not_compatible_clique` | note |
+| Large odd girth is never sufficient for `χ ≥ 5` | `exists_not_compatible_large_odd_girth` | note |
+
+"Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.
 
 Statements, human proofs and references: [docs/theorems.md](docs/theorems.md).
 
@@ -52,5 +64,14 @@ a stacked branch contains its base.
 | `feat/el-zahar-sauer` | `K_3` is multiplicative, section form | `feat/categorical-product`, `feat/periodic-walks` |
 | `feat/wide-colorings` | Tardif's theorem | `feat/exponential-graph` |
 | `feat/touching-families` | Touching families, Turzík's theorem | `feat/exponential-graph` |
+| `feat/expander-mixing` | Expander mixing lemma | `master` |
+| `feat/degree-choosability` | Brooks' theorem; Borodin and Erdős–Rubin–Taylor | `master` |
+| `feat/list-rigidity` | List colourings of products over Gallai trees | `feat/clique-rigidity`, `feat/degree-choosability` |
+| `feat/hajos-sum` | Hajós sums of critical graphs | `master` |
+| `feat/sparse-expanders` | `k`-colourable expanders of large girth | `master` |
+| `feat/pinned-shitov` | Pinned version of Shitov's counterexample | `feat/exponential-graph` |
+| `feat/octahedral-tucker` | Octahedral Tucker lemma | `master` |
+| `feat/kneser-graphs` | Kneser graphs, Lovász's theorem | `feat/octahedral-tucker` |
+| `feat/kneser-wide` | Wide colourings of Kneser graphs | `feat/wide-colorings`, `feat/kneser-graphs` |
 
 `hedetniemi` merges all of them for use here.
