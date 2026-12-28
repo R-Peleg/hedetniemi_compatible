@@ -73,7 +73,7 @@ project asks which finite graphs `G` never take part in a counterexample.
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.
 "[notes]" means the notes [`NOTES.md`](https://github.com/elazarg/fresh/blob/main/algebra/hedetniemi/NOTES.md) and
 [`CLASSIFICATION.md`](https://github.com/elazarg/fresh/blob/main/algebra/hedetniemi/CLASSIFICATION.md) in `elazarg/fresh`, which were
-written by a language model. See Section 27 of [docs/theorems.md](docs/theorems.md).
+written by GPT Astra. See Section 27 of [docs/theorems.md](docs/theorems.md).
 
 Statements, human proofs and references: [docs/theorems.md](docs/theorems.md).
 
