@@ -13,14 +13,14 @@ disproved by Y. Shitov, *Counterexamples to Hedetniemi's conjecture*, Ann. of Ma
 
 **Question.** Which finite graphs `G` never take part in a counterexample?
 
-"Never take part in a counterexample" can be read in two ways, and both are formalized:
+Two formulations are given:
 
 * `Compatible G`: `χ(G × H) = min (χ G) (χ H)` for *every* finite `H`.
-* `WeaklyCompatible G`: `χ(G × H) = χ G` for every finite `H` with `χ H > χ G`.
+* `WeaklyCompatible G`: `χ(G × H) = χ G` for every finite `H` with `χ H ≥ χ G`.
 
-`Compatible` implies `WeaklyCompatible` (`Compatible.weaklyCompatible`). In terms of the graph
-`K_n ^ G` of all `n`-colourings, with `n = χ(G) - 1`, the first says `χ(K_n ^ G) ≤ n` and the second
-says `χ(K_n ^ G) ≤ n + 1`; see `Characterization.lean`. We do not know whether they are equivalent.
+They are equivalent for finite `G`: see `weaklyCompatible_iff_compatible` in
+`Characterization.lean`. The second only looks at `H` of chromatic number at least `χ G`. Sauer and
+Zhu call this property *persistent*.
 
 Which graphs are compatible is raised as an open problem in Section 6 of X. Zhu, *A survey on
 Hedetniemi's conjecture*, arXiv:2502.16078 (2025).
@@ -37,12 +37,12 @@ def Compatible {V : Type u} (G : SimpleGraph V) : Prop :=
   ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
     (product G H).chromaticNumber = min G.chromaticNumber H.chromaticNumber
 
-/-- For every finite `H` of larger chromatic number, `χ(G × H) = χ G`. -/
+/-- For every finite `H` with `χ H ≥ χ G`, `χ(G × H) = χ G`. -/
 def WeaklyCompatible {V : Type u} (G : SimpleGraph V) : Prop :=
-  ∀ (W : Type u) [Finite W] (H : SimpleGraph W), G.chromaticNumber < H.chromaticNumber →
+  ∀ (W : Type u) [Finite W] (H : SimpleGraph W), G.chromaticNumber ≤ H.chromaticNumber →
     (product G H).chromaticNumber = G.chromaticNumber
 
 theorem Compatible.weaklyCompatible {V : Type u} {G : SimpleGraph V} (h : Compatible G) :
-    WeaklyCompatible G := fun W _ H hlt ↦ by rw [h W H, min_eq_left hlt.le]
+    WeaklyCompatible G := fun W _ H hle ↦ by rw [h W H, min_eq_left hle]
 
 end HedetniemiCompatible

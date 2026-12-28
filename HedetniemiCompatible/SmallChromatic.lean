@@ -41,7 +41,7 @@ theorem compatible_of_chromaticNumber_le_four (h : G.chromaticNumber ≤ 4) : Co
 theorem compatible_of_chromaticNumber_le_three (h : G.chromaticNumber ≤ 3) : Compatible G :=
   compatible_of_chromaticNumber_le_four (h.trans (by norm_num))
 
-/-- The literal form of the question: if `χ(G) ≤ 4` and `χ(H) > χ(G)`, then `χ(G × H) = χ(G)`. -/
+/-- In the other formulation: if `χ(G) ≤ 4` and `χ(H) ≥ χ(G)`, then `χ(G × H) = χ(G)`. -/
 theorem weaklyCompatible_of_chromaticNumber_le_four (h : G.chromaticNumber ≤ 4) :
     WeaklyCompatible G := (compatible_of_chromaticNumber_le_four h).weaklyCompatible
 

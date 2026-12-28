@@ -36,14 +36,12 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.compatible_iff_colorGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms compatible_iff_colorGraph
 
-/-- info: 'HedetniemiCompatible.weaklyCompatible_iff_colorGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms weaklyCompatible_iff_colorGraph
+/-- info: 'HedetniemiCompatible.weaklyCompatible_iff_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms weaklyCompatible_iff_compatible
 
 /-- info: 'HedetniemiCompatible.Compatible.exists_closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Compatible.exists_closed_walk
 
-/-- info: 'HedetniemiCompatible.WeaklyCompatible.exists_closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms WeaklyCompatible.exists_closed_walk
 
 /-- info: 'HedetniemiCompatible.sectional_of_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms sectional_of_components

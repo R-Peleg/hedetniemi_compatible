@@ -9,9 +9,9 @@ Sauer–Zhu 1992. So "not found" is weaker than a claim of novelty.
 ## 1. Definitions
 
 * `G` is **compatible** if `χ(G × H) = min(χ(G), χ(H))` for every finite `H`.
-* `G` is **weakly compatible** if `χ(G × H) = χ(G)` for every finite `H` with `χ(H) > χ(G)`.
+* `G` is **weakly compatible** if `χ(G × H) = χ(G)` for every finite `H` with `χ(H) ≥ χ(G)`.
 
-Compatible implies weakly compatible. We do not know whether the converse holds.
+The two are equivalent for finite `G`, by 2.2 (3 ⇒ 1). Sauer and Zhu call this property *persistent*.
 
 ## 2. Characterizations
 
@@ -34,7 +34,10 @@ The `n - k` joined vertices use up `n - k` colours, so `H` is `k`-colourable.
 3 ⇒ 2: if `H` is not `n`-colourable, the first `n + 1` classes of an optimal colouring of `H` induce
 a subgraph `H₀` with `χ(H₀) = n + 1`. By 3, `G × H₀` is not `n`-colourable, so neither is `G × H`. ∎
 
-**2.3.** `G` is weakly compatible iff `χ(K_n^G) ≤ n + 1`.
+**2.3 (closure under products).** If `G` and `G'` are compatible, so is `G × G'`.
+
+*Proof.* `χ((G × G') × H) = χ(G × (G' × H)) = min(χ(G), min(χ(G'), χ(H))) = min(χ(G × G'), χ(H))`.
+Here `G' × H` is finite when `G'` is. ∎
 
 **2.4 (monotonicity).** If `G → G'`, `χ(G) = χ(G')` and `G` is compatible, then `G'` is compatible.
 So it is enough to find a compatible subgraph of the same chromatic number.
@@ -138,14 +141,6 @@ closed walk of length `4⌈log₂ N⌉ + 1`. So its odd girth is at most `4⌈lo
 
 *Proof.* Give each vertex its own colour and take `k = ⌈log₂ N⌉`. If there is no closed walk of
 length `4k + 1`, this colouring is wide at `4k + 1`, contradicting 5.2. ∎
-
-**5.4 (adapts Theorem 5.1 of Zhu's survey).** 5.2 and 5.3 hold for *weakly* compatible graphs with
-`χ(G) ≥ 9`.
-
-*Proof.* Let `n = χ(G) - 1 ≥ 8` and suppose `K_n^G` has an `(n+1)`-colouring. Take disjoint 4-sets
-`A, B ⊂ [n]`. Maps into disjoint palettes are adjacent, so maps into `A`, maps into `B`, and the
-other `n - 8` constant maps use disjoint sets of colours. By 5.1 for four colours, `A` and `B` need
-at least 5 colours each. In total this is `5 + 5 + (n - 8) = n + 2` colours, a contradiction. ∎
 
 ## 6. Turzík's condition and robust graphs
 
@@ -288,8 +283,6 @@ settled elsewhere.
 
 ## 11. Open here
 
-* Is every weakly compatible graph compatible?
-* Do weakly compatible graphs with `5 ≤ χ(G) ≤ 8` satisfy 5.2?
 * Is the join of a compatible graph with `K_1` compatible? By 8.4 it is when `χ = 4`, and by 6.4
   when the graph is `(χ-1)`-robust.
 * Is `R ∨ S` compatible when `χ(R) = 4` and `S` is a `(χ-1)`-robust graph that is not complete, for

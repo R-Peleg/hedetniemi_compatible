@@ -19,7 +19,7 @@ Let `G` be a finite graph with `χ(G) = n + 1`.
   graph.
 * `compatible_iff_forall_chromaticNumber_eq`: only `H` with `χ(H) = χ(G)` matter.
 * `compatible_iff_colorGraph`: `G` is compatible iff `χ(K_n ^ G) ≤ n` (El-Zahar–Sauer 1985).
-* `weaklyCompatible_iff_colorGraph`: `G` is weakly compatible iff `χ(K_n ^ G) ≤ n + 1`.
+* `weaklyCompatible_iff_compatible`: it is enough to consider `H` with `χ(H) ≥ χ(G)`.
 * `Compatible.of_hom`: if `G → G'`, `χ(G) = χ(G')` and `G` is compatible, then so is `G'`.
 -/
 
@@ -148,29 +148,10 @@ theorem compatible_iff_colorGraph [Finite V] (hG : G.chromaticNumber = (n + 1 : 
   exact ⟨fun h ↦ h _ _ (product_colorGraph_colorable n G),
     fun h W _ H hGH ↦ (colorGraph_colorable_iff hG0).1 h W H hGH⟩
 
-/-- For `χ(G) = n + 1`, `G` is weakly compatible iff `K_n ^ G` is `(n + 1)`-colourable. -/
-theorem weaklyCompatible_iff_colorGraph [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ)) :
-    WeaklyCompatible G ↔ (colorGraph n G).Colorable (n + 1) := by
-  obtain ⟨-, hG0⟩ := chromaticNumber_eq_succ_iff.1 hG
-  constructor
-  · intro h
-    by_contra hne
-    rw [← chromaticNumber_le_iff_colorable, not_le, ← hG] at hne
-    have h1 := (product_colorGraph_colorable n G).chromaticNumber_le
-    rw [h _ _ hne, hG] at h1
-    exact absurd (by exact_mod_cast h1 : n + 1 ≤ n) (by omega)
-  · intro h W _ H hlt
-    refine le_antisymm (chromaticNumber_le_min.trans (min_le_left _ _)) ?_
-    by_contra hne
-    rw [not_le, hG] at hne
-    have h1 : (product G H).Colorable n := by
-      rw [← chromaticNumber_le_iff_colorable]
-      push_cast at hne
-      exact Order.le_of_lt_add_one hne
-    obtain ⟨ψ⟩ := (product_colorable_iff hG0).1 h1
-    have h2 := (h.of_hom ψ).chromaticNumber_le
-    rw [hG] at hlt
-    exact absurd hlt (not_lt.2 h2)
+/-- It is enough to consider `H` with `χ(H) ≥ χ(G)`: the two formulations of the question agree. -/
+theorem weaklyCompatible_iff_compatible [Finite V] : WeaklyCompatible G ↔ Compatible G :=
+  ⟨fun h ↦ compatible_iff_forall_chromaticNumber_eq.2 fun W _ H hH ↦ h W H hH.ge,
+    Compatible.weaklyCompatible⟩
 
 /-- **Monotonicity.** A graph of the same chromatic number above a compatible graph in the
 homomorphism order is compatible. In particular it suffices to find a compatible subgraph with the
@@ -188,5 +169,17 @@ iff its core is. -/
 theorem compatible_congr (f : G →g G') (g : G' →g G) : Compatible G ↔ Compatible G' :=
   ⟨fun h ↦ h.of_hom f (chromaticNumber_mono_of_hom g),
     fun h ↦ h.of_hom g (chromaticNumber_mono_of_hom f)⟩
+
+/-- The product of two finite compatible graphs is compatible. -/
+theorem Compatible.product [Finite V'] (h : Compatible G) (h' : Compatible G') :
+    Compatible (Categorical.product G G') := fun W _ H ↦ by
+  let e : Categorical.product (Categorical.product G G') H →g
+      Categorical.product G (Categorical.product G' H) :=
+    ⟨fun p ↦ (p.1.1, p.1.2, p.2), fun h ↦ ⟨h.1.1, h.1.2, h.2⟩⟩
+  let e' : Categorical.product G (Categorical.product G' H) →g
+      Categorical.product (Categorical.product G G') H :=
+    ⟨fun p ↦ ((p.1, p.2.1), p.2.2), fun h ↦ ⟨⟨h.1, h.2.1⟩, h.2.2⟩⟩
+  rw [le_antisymm (chromaticNumber_mono_of_hom e) (chromaticNumber_mono_of_hom e'),
+    h (V' × W) _, h' W H, h V' G', min_assoc]
 
 end HedetniemiCompatible
