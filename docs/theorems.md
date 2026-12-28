@@ -907,27 +907,56 @@ For `N ≤ p^{n+2}` and `p > n²(n + 1)` identify `[N]` with polynomials of degr
 of values suffice, and `|ℋ| = p^{n+1}`. With Bertrand's postulate `q p^{n+1} ≤ j` for all large `j`. ∎
 
 **22.6 Theorem (not found).** Let `χ(G) = 5` and `q = χ(K_4^G)`.
-1. `G ∨ K_j` is compatible for all `j ≥ q + 12`, and incompatible for all `j < q - 4`.
-2. `G ∨ K_j` is compatible for all `j ≥ 4 |V(G)| + 8`.
-3. If `G` is compatible, then `G ∨ K_j` is compatible for all `j ≥ 16`.
-4. If `G` is compatible, but some `G ∨ K_j` is not, then `j ≤ 15` and all neighbourhoods in `G` are bipartite.
+1. `G ∨ K_j` is compatible for all `j ≥ q + 5`, and incompatible for all `j < q - 4`.
+2. `G ∨ K_j` is compatible for all `j ≥ 4 |V(G)| + 1`.
+3. If `G` is compatible, then `G ∨ K_j` is compatible for all `j ≥ 8`.
 
-*Proof.* 1. The second part is 20.2. For the first part let `Ψ` be a selector for `G` at level `3` (16.1). The code of
-`(f, S)`, with `|S| = 4`, is as follows. Choose names for the elements of all small sets of colours.
-* If `f` has at most two values, take the value `Ψ(f)`.
-* If `f` has three values, let `u` be the fourth element of `S`. Take the name of `u` in `S` and the name of `Ψ(f)`
-  in `Im f`. These are `4 · 3` symbols.
-* If `f` has four values, take the colour of `f` in a `q`-colouring of `K_S^G`. These are `q` further symbols.
+*Proof.* The second part of 1 is 20.2. For the other parts let `Ψ` be a selector for `G` at level `3` (16.1). Let
+`f` have the image `T ⊆ S = {s_0 < s_1 < s_2 < s_3}`, and let `c = Ψ(f) ∈ T`. The code of `(f, S)` is the colour `c`, or
+one of the symbols `B_0, …, B_3`, or a symbol `A_x`, where `x = α(f, S)` is a name of the colour of `f` in a
+colouring of `K_S^G`.
 
-Let `f`, `g` be as in 22.1 with the same code. *At most two values:* `Ψ(f) = Ψ(g)` is a common value, so `f`, `g` have
-at most three values in total, a contradiction to the choice of `Ψ`. *Three values:* if `Im f = Im g`, then
-`Ψ(f) = Ψ(g)`, a contradiction. If not, `Im f ∪ Im g ⊆ S ∩ T` has at least four elements, so `S = T`. Then `u` is the
-same for both, and `Im f = S ∖ {u} = Im g`. *Four values:* `S = Im f ⊆ T`, so `S = T`, and the colours are different.
+| `T` | `c` | code |
+| --- | --- | --- |
+| `S` | any | `A_x` |
+| three elements | the middle one | `A_x` |
+| `s_0 s_1 s_2` or `s_1 s_2 s_3` | not the middle one | `c` |
+| `s_0 s_2 s_3` or `s_0 s_3` | `s_0`, `s_3` | `B_0`, `B_2` |
+| `s_0 s_1 s_3` | `s_0`, `s_3` | `B_1`, `B_3` |
+| `s_2 s_3` | `s_2` | `A_x` |
+| `s_0 s_1` | `s_1` | `A_x` |
+| all other cases | | `c` |
 
-2. `q ≤ 4(|V| - 1)` by 22.2. 3. `q = 4`. 4. This is 3 and 20.3. ∎
+Let `(f, S)`, `(g, S')` be as in 22.1 with the same code, `T = Im f`, `T' = Im g`, `c = Ψ(f)`, `d = Ψ(g)`. Then
+`T, T' ⊆ S ∩ S'`. If `|T ∪ T'| ≤ 3`, then `c ≠ d`. If `|T ∪ T'| = 4`, then `S = S' = T ∪ T'`.
 
-For example `K(2k + 3, k) ∨ K_j` is compatible for all `j ≥ 4 C(2k + 3, k) + 8`. This improves the
+*The code is a colour.* Then `c = d`, so `S = S' = T ∪ T'`. By the table, two sets with the code `c` do not cover `S`:
+for `c = s_0, s_1, s_2, s_3` they are all contained in `S ∖ {s_3}`, `S ∖ {s_0}`, `S ∖ {s_3}`, `S ∖ {s_0}`, respectively.
+
+*The code is `B_0` or `B_1`.* Then `c = min S` and `d = min S'`. As `c ∈ S'` and `d ∈ S`, `c = d`. So `S = S' = T ∪ T'`. But `T`
+and `T'` both miss `s_1`, or both miss `s_2`. For `B_2`, `B_3` use the maxima.
+
+*The code is `A_x`, and `S ≠ S'`.* Then `|T ∪ T'| ≤ 3` and `c ≠ d`. If `|T| = |T'| = 3`, then `T = T'`, and `c = d` is the middle
+element. Let `T` consist of the two largest elements of `S`. If `T'` consists of the two largest elements of `S'`, then
+`T = T'`, since `T, T' ⊆ S ∩ S'`. So `c = d`. If `|T'| = 3`, then `T ⊆ T' ⊆ S`, so `c` is the middle element of `T'`, and
+`c = d`. The same holds for the two smallest elements. It remains the case (*) that `T` consists of the two largest elements
+of `S` and `T'` of the two smallest ones of `S'`, or conversely.
+
+*The names.* If `q = 4`, choose the colouring of `K_S^G` by `S` such that constant maps get their value. Then every map gets
+one of its values. Let `α(f, S) ∈ {0, 1, 2, 3}` be the position of this value in `S`. If `S = S'`, then `α` is different for
+`f` and `g`. In case (*) one position is in `{2, 3}` and the other one in `{0, 1}`. These are `4 + 4` symbols. For general
+`q`, let `α(f, S)` be the colour in a `q`-colouring, but for `T = {s_0, s_1}` one new symbol. Then (*) is excluded. If
+`S = S'` and both maps have the new symbol, then `T = T'` and `c = d = s_1`, a contradiction. These are `q + 1 + 4` symbols.
+
+2. `q ≤ 4(|V| - 1)` by 22.2. ∎
+
+For example `K(2k + 3, k) ∨ K_j` is compatible for all `j ≥ 4 C(2k + 3, k) + 1`. This improves the
 exponential bound of 17.3.
+
+*Remark (computer search, not a formal proof).* The table was found by a SAT solver. No code with seven symbols
+depends only on the positions of `T`, `c` and `x` in `S`. Codes which depend on `S`, `T`, `c`, and on the colours of `f` in
+fixed `4`-colourings of all `K_{S'}^G` with `T ⊆ S'`, do not exist for `j = 1`. So this method does not
+prove the cone conjecture for `χ = 5`. For `2 ≤ j ≤ 7` we do not know whether there are such codes.
 
 **22.7 Corollary (not found).** There is a compatible finite graph `G` which has no selector at level `χ(G) - 1`.
 
@@ -936,7 +965,70 @@ exponential bound of 17.3.
 So selectors are sufficient but not necessary for compatibility, and the cone conjecture cannot be proved
 by showing that compatible graphs have selectors.
 
-## 23. Known, not formalized
+## 23. Four vertices with a common neighbour
+
+By 20.3, the cone conjecture holds for `5`-chromatic graphs with an odd wheel. The hub of the wheel need not be a single
+vertex.
+
+**23.1 Theorem (not found).** Let `n = m + 4`, and let `G` be finite with `χ(G) > n`. Suppose that `G` contains a clique `Q` of
+size `m` completely joined to a connected non-bipartite subgraph `R` with vertex set `U`, such that any four
+vertices of `U` have a common neighbour which is adjacent to all of `Q` (a *shared `m`-hub*). If `χ(K_n^G) ≤ n + j`,
+then `G` has a selector at level `n` with `j` extra colours.
+
+An `(m + 1)`-hub gives a shared `m`-hub: any vertex of the clique is the common neighbour. For `m = 0` the condition is that
+any four vertices of `U` have a common neighbour.
+
+*Proof.* Define safe colours and `Ψ` as in 20.1, with `S = f(V)` in case 3. We only need the following.
+
+*(a) If `f` has values in `S` with `|S| ≤ n` and has no safe colour, then some `c ∈ S ∖ (f(Q) ∪ f(U))` is seen by all vertices
+of `Q ∪ U`.* As in 20.1, `f` is injective on `Q` and `f(Q) ∩ f(U) = ∅`. So `|S ∖ f(Q)| ≤ 4`. Suppose that for each
+`c ∈ S ∖ f(Q)` there is `u_c ∈ U` such that no neighbour of `u_c` which is adjacent to all of `Q` has the colour `c`. Let `x` be
+a common neighbour of the at most four vertices `u_c`, adjacent to all of `Q`. Then `f(x)` is not in `S ∖ f(Q)`, so
+`f(x) = f(q)` with `q ∈ Q`. This colour is seen by `U` and `Q ∖ {q}` through `q`, and by `q` through `x`. So it is safe, a
+contradiction. Hence some `c ∈ S ∖ f(Q)` is seen by all of `U`, through vertices adjacent to all of `Q`, and so by all of `Q ∪ U`.
+As `c` is not safe, it is not in `f(U)`.
+
+*(b) If moreover `f|_U` has no lift, then `|S| = n`, and each colour of `S` is used on `Q ∪ U` or seen by all of `Q ∪ U`.* There
+are `m` colours in `f(Q)`, three in `f(U)`, and `c`.
+
+Let `f`, `g` be co-proper with values in `S`, `|S| ≤ n`. Let `f` have the safe colour `Ψ(f) = d`. Then `g` does not use `d` on
+`Q ∪ U`. In the cases 1 and 2 for `g`, `Ψ(g) ∈ g(Q ∪ U)`. In case 3, by (b) for `g`, `d` is seen in `g` by all of `Q ∪ U`. So `f` does not
+use `d` on `Q ∪ U`, a contradiction. Now let `f`, `g` have no safe colours, and let `c` be as in (a) for `f`. On `U`
+both maps avoid `f(Q) ∪ {c}`: for `g` this is co-properness. So on `U` they have values in a set of three colours. If
+`f|_U` has a lift, so has `g|_U`, and the medians differ. Otherwise `f(V) = g(V) = S` by (b), and the fixed colouring of
+`K_S^G` separates them. ∎
+
+**23.2 Corollary (not found).** Let `χ(G) = m + 5`, and let `G` have a shared `m`-hub. Then `G ∨ K_j` is compatible iff
+`χ(K_{m+4}^G) ≤ m + 4 + j`. If `G` is compatible, then so are all `G ∨ K_j` and the joins with robust graphs.
+
+**23.3 Example.** Let `D` be a `5`-cycle together with a new vertex `x_b` for each vertex `b` of the cycle, adjacent to the other
+four vertices of the cycle. Any four vertices of the cycle have a common neighbour. All neighbourhoods are bipartite: the
+one of `x_b` is a path, and in the one of a vertex of the cycle all edges join the cycle to the new vertices. So `D` has a
+shared `0`-hub, but contains no odd wheel. If `G` contains `D` as an induced subgraph, 23.2 applies with `m = 0`.
+
+The condition needs triangles: two adjacent vertices of `U` have a common neighbour. So 23.2 says nothing about triangle-free
+graphs.
+
+**23.4 Corollary (not found).** If a compatible graph `G` with `χ(G) = 5` has an incompatible cone `G ∨ K_j`, then `j ≤ 7`, and `G`
+contains no connected non-bipartite induced subgraph in which any four vertices have a common neighbour in `G`. In particular
+all neighbourhoods in `G` are bipartite.
+
+*Proof.* 22.6 and 23.2. If the neighbourhood of `x` is not bipartite, take a non-bipartite component of it. ∎
+
+**23.5 Theorem (not found).** Let `G` be compatible with `χ(G) = m + 5`, and `N = m + 4 + j`. Let `H` be finite with `χ(H) > N`, and
+let `φ : G ∨ K_j → K_N^H` be a homomorphism, so that `H` shows that `G ∨ K_j` is incompatible. Then the common neighbourhood in
+`K_N^H` of the images of the `j` cone vertices has no shared `m`-hub.
+
+*Proof.* Let `D` be the graph induced on this common neighbourhood. Restriction to `G` is a homomorphism
+`K_n^{G ⊔ D} → K_n^G`, where `n = m + 4`. So `χ(K_n^{G ⊔ D}) ≤ n`. If `D` has a shared `m`-hub, then so has `G ⊔ D`, and by 23.1 it
+has a selector at level `n`. By 15.3 `χ(K_N^{(G ⊔ D) ∨ K_j}) ≤ N`. But `φ` and the inclusion of `D` give a homomorphism
+`(G ⊔ D) ∨ K_j → K_N^H`, and so `H → K_N^{(G ⊔ D) ∨ K_j}`. So `χ(H) ≤ N`, a contradiction. ∎
+
+So for `χ(G) = 5` a counterexample to the cone conjecture gives a vertex `z` of some `K_5^H` with `χ(H) ≥ 6` whose
+neighbourhood contains an image of `G`, but no odd wheel. If a neighbourhood in `K_5^H` which is not `4`-colourable always
+contained an odd wheel, then the cone conjecture would hold for `χ = 5`. We do not know whether this is true.
+
+## 24. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
@@ -953,7 +1045,7 @@ by showing that compatible graphs have selectors.
   least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
   pinning.
 
-## 24. Open here
+## 25. Open here
 
 Conjectures with a Lean statement and partial results are in
 [`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,

@@ -41,7 +41,8 @@ project asks which finite graphs `G` never take part in a counterexample.
 | Graphs of large chromatic number without selectors, even with extra colours | `GraphCity.Selector.exists_not_hasSelector` | not found in the literature |
 | **Every graph:** `G ∨ K_j` is compatible for all `j ≥ 64 \|V(G)\|^3` | `compatible_join_top_of_cubic_le` | not found in the literature |
 | `G` compatible ⇒ `G ∨ K_j` compatible for all `j ≥ J(χ(G))` | `exists_forall_compatible_join_top` | not found in the literature |
-| `χ(G) = 5`: `G ∨ K_j` is compatible for `j ≥ χ(K_4^G) + 12`, so for `j ≥ 16` if `G` is compatible | `compatible_join_top_of_five`, `Compatible.join_top_of_five` | not found in the literature |
+| `χ(G) = 5`: `G ∨ K_j` is compatible for `j ≥ χ(K_4^G) + 5`, and for `j ≥ 8` if `G` is compatible | `compatible_join_top_of_five`, `Compatible.join_top_of_five` | not found in the literature |
+| `χ(G) = 5`, `G` compatible, any four vertices of some odd cycle have a common neighbour ⇒ all `G ∨ K_j` compatible | `Compatible.join_top_of_hasSharedHub` | not found in the literature |
 | Compatible graphs need not have selectors | `exists_compatible_not_hasSelector` | not found in the literature |
 
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.
@@ -101,9 +102,10 @@ a stacked branch contains its base.
 | `feat/shift-graphs` | Shift graphs of tuples and their chromatic number | `master` |
 | `feat/selector-hub` | Selectors from a clique joined to an odd cycle | `feat/selector-three` |
 | `feat/selector-sweep` | Sweeps, graphs without selectors at level four | `feat/color-selectors`, `feat/shift-graphs` |
+| `feat/selector-shared-hub` | Selectors from common neighbours of four vertices | `feat/selector-hub` |
 | `feat/polynomial-hash` | Separating families and hash functions from polynomials | `master` |
 | `feat/cone-codes` | Colouring `K_{n+j}^{G ∨ K_j}` by codes | `feat/exponential-graph`, `feat/graph-join` |
 | `feat/cone-bounds` | Explicit bounds for `j` | `feat/cone-codes`, `feat/polynomial-hash` |
-| `feat/cone-codes-four` | The case of graphs which are not `4`-colourable | `feat/selector-three`, `feat/cone-codes` |
+| `feat/cone-codes-four` | The case of graphs which are not `4`-colourable | `feat/selector-hub`, `feat/cone-codes` |
 
 `hedetniemi` merges all of them for use here.

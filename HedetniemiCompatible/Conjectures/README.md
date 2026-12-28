@@ -29,8 +29,13 @@ The cone conjecture holds for `G` if one of the following is true.
 * `G` satisfies the hypothesis of the skeleton theorem (14.2).
 
 *Only boundedly many cones are open.* If `G` is compatible, then `G ∨ K_j` is compatible for all
-`j ≥ J(χ(G))` (22.5). If `χ(G) = 5`, then `J = 16` is enough. So a compatible `5`-chromatic `G` with an
-incompatible `G ∨ K_j` has only bipartite neighbourhoods, and `j ≤ 15` (22.6).
+`j ≥ J(χ(G))` (22.5). If `χ(G) = 5`, then `J = 8` is enough (22.6). So a compatible `5`-chromatic `G` with an
+incompatible `G ∨ K_j` has `j ≤ 7` and only bipartite neighbourhoods. Moreover it has no odd cycle in which any
+four vertices have a common neighbour (23.4). This leaves in particular the triangle-free graphs.
+
+*Where a counterexample has to live.* If `χ(G) = 5` and `φ : G ∨ K_1 → K_5^H` with `χ(H) ≥ 6`, then the
+neighbourhood of `φ(z)` in `K_5^H`, for the cone vertex `z`, contains an image of `G` but no odd wheel (23.5). We
+do not know whether such neighbourhoods exist for any `H`. If not, the cone conjecture holds for `χ = 5`.
 
 Selectors cannot prove the conjecture: iterated cones over shift graphs are compatible without having a
 selector (22.7).
@@ -42,7 +47,7 @@ one has to choose on which side to read off the colour, and we do not know a con
 ## Answered: repair by cones
 
 We asked whether every finite graph has a compatible iterated cone. It does: `G ∨ K_j` is compatible for
-all `j ≥ 64 |V(G)|^3` (22.3). For `χ(G) = 5` the least such `j_0` satisfies `χ(K_4^G) - 4 ≤ j_0 ≤ χ(K_4^G) + 12`
+all `j ≥ 64 |V(G)|^3` (22.3). For `χ(G) = 5` the least such `j_0` satisfies `χ(K_4^G) - 4 ≤ j_0 ≤ χ(K_4^G) + 5`
 (22.6). The exact value is known if `G` contains an odd wheel, and then it is the lower bound (20.2).
 
 ## Kneser graphs with fixed `k`: [Kneser.lean](Kneser.lean)

@@ -18,6 +18,7 @@ import HedetniemiCompatible.Repair
 import HedetniemiCompatible.Rigidity
 import HedetniemiCompatible.Robust
 import HedetniemiCompatible.Selector
+import HedetniemiCompatible.SharedHub
 import HedetniemiCompatible.Skeleton
 import HedetniemiCompatible.SmallChromatic
 import HedetniemiCompatible.Sufficient

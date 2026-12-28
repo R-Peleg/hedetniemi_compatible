@@ -29,9 +29,10 @@ Partial results: the cone conjecture holds for `G` if one of the following is tr
   `SkeletonCondition.cone`).
 
 **Only boundedly many cones are open.** If `G` is compatible, then `G ∨ K_j` is compatible for all
-`j ≥ J(χ(G))` (`exists_forall_compatible_join_top`). For `χ(G) = 5` one can take `J = 16`, and the
-cone conjecture is open only if all neighbourhoods in `G` are bipartite
-(`Compatible.of_not_compatible_join_top`).
+`j ≥ J(χ(G))` (`exists_forall_compatible_join_top`). For `χ(G) = 5` one can take `J = 8`, and the
+cone conjecture is open only if all neighbourhoods in `G` are bipartite, and no odd cycle of `G` has
+the property that any four of its vertices have a common neighbour
+(`Compatible.of_not_compatible_join_top`). Triangle-free graphs are the main open case.
 
 The converse of the cone conjecture is false: `exists_compatible_cone_not_compatible`.
 

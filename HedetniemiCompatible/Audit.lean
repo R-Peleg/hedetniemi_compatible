@@ -17,6 +17,7 @@ import HedetniemiCompatible.Necessary
 import HedetniemiCompatible.Recursive
 import HedetniemiCompatible.Repair
 import HedetniemiCompatible.Selector
+import HedetniemiCompatible.SharedHub
 import HedetniemiCompatible.Sufficient
 import HedetniemiCompatible.Threshold
 
@@ -340,3 +341,30 @@ open HedetniemiCompatible
 
 /-- info: 'GraphCity.Hash.exists_hash' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Hash.exists_hash
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_iff_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_iff_of_hasSharedHub
+
+/-- info: 'HedetniemiCompatible.Compatible.join_top_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top_of_hasSharedHub
+
+/-- info: 'HedetniemiCompatible.Compatible.join_robust_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.join_robust_of_hasSharedHub
+
+/-- info: 'HedetniemiCompatible.Compatible.not_hasSharedHub_of_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.not_hasSharedHub_of_hom
+
+/-- info: 'GraphCity.ConeCode.colorGraph_four_join_top_colorable_of_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_four_join_top_colorable_of_colorable
+
+/-- info: 'GraphCity.Selector.HasSharedHub.hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.HasSharedHub.hasSelector
+
+/-- info: 'GraphCity.Selector.hasSelector_sum_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.hasSelector_sum_of_hasSharedHub
+
+/-- info: 'GraphCity.Selector.hasSharedHub_fiveCycleHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.hasSharedHub_fiveCycleHub
+
+/-- info: 'GraphCity.Selector.neighborSet_fiveCycleHub_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.neighborSet_fiveCycleHub_colorable
