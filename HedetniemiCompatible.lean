@@ -6,6 +6,7 @@ import HedetniemiCompatible.Conjectures.EdgeCount
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
+import HedetniemiCompatible.Conjectures.Treewidth
 import HedetniemiCompatible.Defs
 import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
@@ -16,6 +17,7 @@ import HedetniemiCompatible.Incompatible
 import HedetniemiCompatible.Kneser
 import HedetniemiCompatible.LargeGirth
 import HedetniemiCompatible.Necessary
+import HedetniemiCompatible.Parameters
 import HedetniemiCompatible.Recursive
 import HedetniemiCompatible.Repair
 import HedetniemiCompatible.Rigidity

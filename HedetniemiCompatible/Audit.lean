@@ -9,6 +9,7 @@ import HedetniemiCompatible.Conjectures.EdgeCount
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
+import HedetniemiCompatible.Conjectures.Treewidth
 import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.ExplicitIncompatible
@@ -17,6 +18,7 @@ import HedetniemiCompatible.Incompatible
 import HedetniemiCompatible.Kneser
 import HedetniemiCompatible.LargeGirth
 import HedetniemiCompatible.Necessary
+import HedetniemiCompatible.Parameters
 import HedetniemiCompatible.Recursive
 import HedetniemiCompatible.Repair
 import HedetniemiCompatible.Selector
@@ -455,3 +457,45 @@ open HedetniemiCompatible
 
 /-- info: 'HedetniemiCompatible.exists_not_compatible_card_edgeFinset_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_edgeFinset_eq
+
+/-- info: 'GraphCity.PairCayley.odd_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.PairCayley.odd_girth
+
+/-- info: 'GraphCity.Fractional.card_mul_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Fractional.card_mul_card_lt
+
+/-- info: 'GraphCity.Fractional.card_le_indepNum_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Fractional.card_le_indepNum_mul
+
+/-- info: 'GraphCity.Fractional.chromaticNumber_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Fractional.chromaticNumber_blowup
+
+/-- info: 'GraphCity.IsDegenerate.colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.IsDegenerate.colorable
+
+/-- info: 'GraphCity.Degenerate.exists_isDegenerate_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Degenerate.exists_isDegenerate_hom
+
+/-- info: 'GraphCity.WideFactor.eliminationWidthLE_join_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.WideFactor.eliminationWidthLE_join_factor
+
+/-- info: 'HedetniemiCompatible.compatible_of_lt_minDegree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_lt_minDegree
+
+/-- info: 'HedetniemiCompatible.compatible_of_forall_card_edges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_forall_card_edges_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_heawood' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_heawood
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_vertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_vertexTransitive
+
+/-- info: 'HedetniemiCompatible.exists_isDegenerate_not_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_isDegenerate_not_compatible
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_eliminationWidth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_eliminationWidth
+
+/-- info: 'HedetniemiCompatible.Conjectures.not_treewidthStatement_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.not_treewidthStatement_two

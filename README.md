@@ -49,6 +49,11 @@ project asks which finite graphs `G` never take part in a counterexample.
 | **Not sufficient:** for each `χ ≥ 9`, incompatible graphs with exactly `N` vertices for all `N ≥ χ + 2(√χ + 2)^2`, and with exactly `E` edges for all `E ≥ (5/2)χ^2 + 11χ(√χ + 2)` | `exists_not_compatible_card_eq`, `exists_not_compatible_card_edgeFinset_eq` | construction of Wrochna 2020 with cones |
 | Few missing edges: `m` nonadjacent pairs, `10 m^2 L ≤ \|V(G)\| ≤ 2^L` | `compatible_of_sq_card_compl_le` | not found in the literature |
 | Many edges: more than the Turán graph with `χ - 1` parts | `compatible_of_card_turanGraph_lt` | from Turán 1941 |
+| Minimum degree more than `(3n - 4)/(3n - 1) \|V(G)\|`, `χ = n + 1` | `compatible_of_lt_minDegree` | from Andrásfai–Erdős–Sós 1974 |
+| **Surfaces:** `χ(G) = h - q` with `h` the Heawood number and `60(q + 1)^2 L + 4(q + 1) ≤ χ(G) ≤ 2^L` | `compatible_of_heawood` | not found in the literature |
+| **Not sufficient:** vertex-transitive with `χ(G) = \|V(G)\|/α(G)`, so `χ` equals the fractional and the circular chromatic number | `exists_not_compatible_vertexTransitive` | not found in the literature |
+| **Not sufficient:** degeneracy `χ - 1`, the least possible value | `exists_isDegenerate_not_compatible` | not found in the literature |
+| **Not sufficient:** tree-width `χ + 1`; the least possible value is `χ - 1` | `exists_not_compatible_eliminationWidth` | not found in the literature |
 | Compatible graphs need not have selectors | `exists_compatible_not_hasSelector` | not found in the literature |
 
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.

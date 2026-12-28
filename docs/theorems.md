@@ -1206,7 +1206,117 @@ is compatible.
 `χ(F) = n + 1`, the term `⌊N/n⌋` has the right order: the disjoint union of `F` and `T_n(N - |V(F)|)` is incompatible, has
 chromatic number `n + 1`, and has at least `|E(T_n(N))| - |V(F)| N` edges.
 
-## 25. Known, not formalized
+## 25. Other graph parameters
+
+We compare compatibility with parameters which were not used above. The results are formalized in
+[`Parameters.lean`](../HedetniemiCompatible/Parameters.lean), except where we say otherwise. We did not find them in the literature.
+
+| Parameter | Sufficient | Not sufficient |
+|---|---|---|
+| minimum degree `δ`, with `N = \|V(G)\|` | `δ > (3n-4)/(3n-1) N`, `n = χ - 1` (25.1) | `δ ≥ (1 - 1/(χ - 2√χ - O(1))) N` (25.2) |
+| surface with Heawood number `h` | `χ ≥ h - c √(h / log h)` (25.4) | `χ ≥ h/√15 - o(h)` (25.5) |
+| maximum degree `Δ`, large | `χ ≥ Δ - c √(Δ / log Δ)` (25.6) | `χ ≥ Δ/3 - o(Δ)` (24.10) |
+| fractional, circular, local chromatic number | | equal to `χ` (25.9) |
+| vertex-transitivity | | (25.9) |
+| degeneracy | | equal to `χ - 1`, the least value (25.10) |
+| tree-width | open for `χ - 1` and `χ` | `χ + 1` (25.11) |
+
+**25.1 Theorem, minimum degree (a direct consequence of Andrásfai–Erdős–Sós 1974).** Let `χ(G) = n + 1` and `N = |V(G)|`. If
+`δ(G) > (3n - 4)/(3n - 1) · N`, then `G` is compatible.
+
+*Proof.* A `K_{n+1}`-free graph with this minimum degree is `n`-colourable. So `G` contains `K_{n+1}`. ∎
+
+**25.2 Remark (not formalized).** Put `ρ(G) = N/(N - δ(G))`. So `ρ > χ - 4/3` is sufficient. On the other hand, for each `χ ≥ 8` there are
+incompatible graphs with `ρ ≥ χ - 2√χ - C`. *Proof.* Let `G = H(n, k, c) ∨ K_j` as in 24.10, with `c = n + k + 1`. Replace each vertex by an independent set. The new
+graph maps to `G` and contains it, so it is incompatible with the same chromatic number, by 2.4. Take sets of size `x` for the vertices `z_a`, of
+size `nx` for the cone vertices, and of size `1` for the others. The number of vertices which are not adjacent to a given vertex is at most
+`nx + |V(G)|`, and `N ≥ cx + jnx`. For `x → ∞` we get `ρ → j + c/n > χ - n - k - 1`. We may take `n` and `k` close to `√χ`. ∎
+
+**25.3 Theorem, sparse subgraphs.** Let `χ(G) = n + 1 ≤ 2^L`. Suppose that `2|E(G[U])| ≤ a|U| + b` for each set `U` with more than `n` vertices. If
+`b < (n - a)(n + p + 2)` and `15p²L + 2p ≤ n + 1`, then `G` is compatible.
+
+*Proof.* There is a set `U` with `χ(G[U]) = n + 1` such that each vertex of `G[U]` has degree at least `n` (see 24.3). So `n|U| ≤ a|U| + b`, and
+`|U| ≤ n + 1 + p`. Now use 24.5 for `G[U]`, and 2.4. ∎
+
+**25.4 Theorem, graphs on surfaces.** Let `h` be the Heawood number of a surface, that is, the largest chromatic number which Heawood's bound allows. Let `G`
+be a graph on this surface, `χ(G) = h - q ≤ 2^L`. If `60(q + 1)²L + 4(q + 1) ≤ χ(G)`, then `G` is compatible.
+
+So for some constant `c > 0`, all graphs on the surface with `χ(G) ≥ h - c √(h / log h)` are compatible, if `h` is large. For `q = 0` this is clear: if the surface is not the
+sphere, a graph with `χ(G) = h` contains `K_h` (Dirac 1952, Albertson–Hutchinson 1979).
+
+*Proof.* Let `g` be the Euler genus. By Euler's formula a graph with `N ≥ 3` vertices on the surface has at most `3N + 3g - 6` edges. By the definition of
+`h` we have `6g < (h - 2)(h - 3)`. Use 25.3 with `a = 6`, `b = 6g - 12` and `p = 2q + 2`. With `n = h - q - 1` we have
+`b < (h - 6)(h + 1)` and `(n - 6)(n + p + 2) = (h - q - 7)(h + q + 3) ≥ (h - 6)(h + 1)`, since `h ≥ q² + 10q + 15`. ∎
+
+In Lean the surface is replaced by the inequality for the numbers of edges, which is the only property that we use. (Surfaces are not in Mathlib.)
+
+**25.5 Remark (not formalized).** A connected graph with `N` vertices and `E` edges is on a surface with Euler genus at most `E - N + 1`. So the graphs in
+24.10 are on surfaces with `g ≤ (5/2 + o(1))χ²`, and `h = (√6 + o(1))√g ≤ (√15 + o(1))χ`.
+
+**25.6 Theorem, maximum degree (from Molloy–Reed 2014; not formalized).** There is `Δ₀` such that the following holds for all `G` with maximum degree
+`Δ ≥ Δ₀`. If `χ(G) = k` and `17(Δ + 1 - k)²⌈log₂ k⌉ ≤ k`, then `G` is compatible.
+
+*Proof.* Let `r` be the largest integer with `(r + 1)(r + 2) ≤ Δ`. Molloy and Reed proved: if `Δ` is large, `c ≥ Δ - r + 1` and `χ(G) > c`, then there is a vertex
+`v` such that `v` and its neighbours induce a graph which is not `c`-colourable. Apply this with `c = k - 1`. The condition holds for large `Δ`, since
+`Δ + 1 - k ≤ √k/4`. So there is a set `U` with `χ(G[U]) = k` and `|U| ≤ Δ + 1`. Now use 24.5 for `G[U]`, and 2.4. ∎
+
+**25.7 Theorem (vertex-transitive graphs with the same odd girth).** Let `F` be a graph on a finite set `X`. Let `C(F)` be the graph on `(ℤ/2)^X` in which `f` and
+`f + e_u + e_v` are adjacent for all edges `uv` of `F`. Then `C(F)` is a Cayley graph, it contains `F`, and it has the same odd girth as `F`.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Families/PairCayley.lean)). The map `x ↦ e_x` embeds `F`. A closed walk of odd length `l` in `C(F)` gives edges `u_1v_1, …, u_lv_l` of `F` with
+`Σ(e_{u_i} + e_{v_i}) = 0`. So each vertex is in an even number of these edges, with multiplicity. Start at `u_1` and follow unused edges. We can stop only at `u_1`.
+So we get a closed walk in `F`, and the edges which are left have the same property. In this way all edges are divided into closed walks of `F`. One of them has odd length, at
+most `l`. ∎
+
+**25.8 Lemma (known).** Let `C` be a Cayley graph of a finite group `Γ`, and `α = α(C)`.
+1. (Albertson–Collins 1985) If `F → C` and each independent set in `F` has less than `|V(F)|/r` vertices, then `α < |Γ|/r`.
+2. `χ(C[K_{αm}]) = |Γ|m`, for each `m ≥ 1`.
+3. Each fractional colouring of a graph `G` has total weight at least `|V(G)|/α(G)`.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/Fractional.lean)). 1. Let `J` be independent in `C`. For each `t ∈ Γ` the `x` with `φ(x) + t ∈ J` form an independent set of `F`. Sum over `t`.
+2. Each colour is used at most `α` times, so at least `|Γ|αm/α` colours are needed. Let `A` be independent with `α` elements. Identify the vertices of `K_{αm}` with
+`A × [m]`, and give `(x, (a, s))` the colour `(-a + x, s)`. If `(y, (b, s))` has the same colour, then `x = a + z` and `y = b + z` for some `z`. So `x`, `y` are not adjacent, and
+`x = y` only if `a = b`. 3. Count the pairs `v ∈ I` by weight. ∎
+
+**25.9 Theorem (vertex-transitive incompatible graphs).** There are incompatible Cayley graphs `G` with arbitrarily large chromatic number for which
+`χ(G) = |V(G)|/α(G)`.
+
+*Proof.* Take a graph `F` without cycles of length at most 5 in which each independent set has less than `1/5` of the vertices (Erdős 1959). By 25.7 and 25.8 `C = C(F)` has no closed walk of
+length 5, and `5α < |Γ|`. Let `G = C[K_{αm}]`. So `χ(G) = |Γ|m = |V(G)|/α(G)`. For large `m` we have `|Γ|m - 1 ≥ 4αm + 2|Γ| + 2`. So `G` is incompatible by 13.1. ∎
+
+The fractional chromatic number `χ_f`, the circular chromatic number `χ_c` and the local chromatic number `ψ` satisfy `|V(G)|/α(G) ≤ χ_f ≤ χ_c ≤ χ` and `χ_f ≤ ψ ≤ χ` (for `ψ` see
+Körner–Pilotto–Simonyi 2005). So all of them are equal to `χ` for these graphs. Lean contains the statement for `χ_f`. For comparison: if
+`χ_f(G)` and `χ_f(H)` are both larger than `n`, then `χ(G × H) > n` (Zhu 2011). So for the graphs `G` in 25.9 every counterexample uses a graph `H` with
+`χ_f(H) ≤ χ(G) - 1 < χ(H)`.
+
+**25.10 Theorem, degeneracy.** Let `H` be a finite graph which is not `n`-colourable. Then there is a finite `n`-degenerate graph `G → H` which is not `n`-colourable. So if there is
+an incompatible graph with chromatic number `n + 1`, there is also an `n`-degenerate one.
+
+A graph is `n`-degenerate if each subgraph has a vertex of degree at most `n`. Every graph with chromatic number `n + 1` has degeneracy at least `n`. All subgraphs of `n`-degenerate graphs have average degree
+less than `2n`, and arboricity at most `n`.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/Degenerate.lean)). Let `π : G → H` be given, with `G` `n`-degenerate. For each vertex `h` of `H` and each set `S` of at most `n` vertices of `G` with
+`π(S) ⊆ N(h)` add a new vertex above `h` with the neighbourhood `S`. The new graph is `n`-degenerate.
+
+For an `n`-colouring of `G` let `L(h)` be the set of the colours above `h`, and `M(h)` the union of the `L(h')` with `h' ~ h`. If each `L(h)` had a colour `c(h) ∉ M(h)`, then `c` would be a
+proper `n`-colouring of `H`. So `L(h) ⊆ M(h)` for some `h`. Choose `S` above `N(h)` with each colour of `M(h)` once. In each extension of the colouring the new vertex for `S` and `h` has a colour
+which is not in `M(h)`. So `|L(h)|` increases. Hence the minimum of `Σ|L(h)|` over all `n`-colourings increases in each step. It is at most `n|V(H)|`. So after at most `n|V(H)| + 1`
+steps, starting with the empty graph, there is no `n`-colouring. The last statement follows from 2.4. ∎
+
+**25.11 Theorem, tree-width.** For each `χ ≥ 8` there is an incompatible graph with chromatic number `χ` and tree-width at most `χ + 1`.
+
+The tree-width of a graph is always at least `χ - 1`. Mathlib has no tree-width. In Lean we use the equivalent definition by elimination orders: there are an order of the
+vertices and a chordal supergraph such that each vertex has at most `w` later neighbours, and these form a clique.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Constructions/WideFactorWidth.lean)). Take `G = H(n, 2, c) ∨ K_p` as in 24.10, with `n = ⌈χ/2⌉`, `c = n + 3` and `p = χ - c - 1`. We use an elimination order. First
+eliminate the `s_{ij}`. The neighbours are `r`, `t_{ij}`, the cone vertices and the `z_a` with `a ∉ {i, j}`. These are `c + p = χ - 1` vertices. Then eliminate the `t_{ij}`, for each `i` in the order of `j ∈ J`. Now
+`t_{ij}` can have edges to `r`, the cone vertices, the later `t_{ij'}` and all `z_a`. But the first one is not adjacent to `z_a` for `a = min J`: the edges added by `s_{ij}`
+do not go to `z_j`. So there are at most `c + p + 2 = χ + 1` neighbours. The remaining `χ` vertices are eliminated in any order. ∎
+
+So the largest clique minor has at most `χ + 2` vertices in these graphs. We do not know whether tree-width `χ - 1` or `χ` is sufficient, see
+[`Conjectures/Treewidth.lean`](../HedetniemiCompatible/Conjectures/Treewidth.lean).
+
+## 26. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
@@ -1226,17 +1336,23 @@ chromatic number `n + 1`, and has at least `|E(T_n(N))| - |V(F)| N` edges.
   larger than `n` whose product has chromatic number at most 4. The preprint gives no numbers of vertices, so it does not
   change the bounds in 24.12.
 
-## 26. Open here
+## 27. Open here
 
 Conjectures with a Lean statement and partial results are in
 [`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,
-Kneser graphs with fixed `k`, independence number two, pinning, and the number of vertices and edges.
+Kneser graphs with fixed `k`, independence number two, pinning, the number of vertices and edges, and
+tree-width.
 
 The sufficient conditions and those of Section 5 do not meet: we have no structural
 characterization.
 
 ## References
 
+* M. O. Albertson, K. L. Collins, *Homomorphisms of 3-chromatic graphs*, Discrete Math. 54 (1985) 127–132.
+* M. O. Albertson, J. P. Hutchinson, *The three excluded cases of Dirac's map-color theorem*, Ann. New York Acad. Sci. 319 (1979)
+  7–17.
+* B. Andrásfai, P. Erdős, V. T. Sós, *On the connection between chromatic number, maximal clique and minimal degree of a graph*,
+  Discrete Math. 8 (1974) 205–218.
 * A. E. Brouwer, *Some lotto numbers from an extension of Turán's theorem*, Math. Centr. report ZW152, Amsterdam (1981);
   quoted from D. Korándi, A. Roberts, A. Scott, *Exact stability for Turán's theorem*, Adv. Comb. 2021:9, Theorem 1.1.
 * S. A. Burr, P. Erdős, L. Lovász, *On graphs of Ramsey type*, Ars Combin. 1 (1976) 167–190.
@@ -1244,12 +1360,14 @@ characterization.
   conjecture*, J. Graph Theory 85 (2017) 585–594.
 * G. A. Dirac, *A property of 4-chromatic graphs and some remarks on critical graphs*, J. London Math. Soc. 27 (1952)
   85–92.
+* G. A. Dirac, *Map colour theorems*, Canad. J. Math. 4 (1952) 480–490.
 * D. Duffus, B. Sands, R. E. Woodrow, *On the chromatic number of the product of graphs*,
   J. Graph Theory 9 (1985) 487–495.
 * M. El-Zahar, N. W. Sauer, *The chromatic number of the product of two 4-chromatic graphs is 4*,
   Combinatorica 5 (1985) 121–126.
 * O. V. Borodin, *Criterion of chromaticity of a degree prescription*, IV All-Union Conf. on
   Theoretical Cybernetics, Novosibirsk (1977) 127–128.
+* P. Erdős, *Graph theory and probability*, Canad. J. Math. 11 (1959) 34–38.
 * P. Erdős, A. Hajnal, *On chromatic number of infinite graphs*, Theory of Graphs (Proc. Colloq., Tihany,
   1966), Academic Press (1968) 83–98.
 * P. Erdős, A. L. Rubin, H. Taylor, *Choosability in graphs*, Congr. Numer. 26 (1980) 125–157.
@@ -1264,10 +1382,14 @@ characterization.
   1–14.
 * W. H. Kautz, R. C. Singleton, *Nonrandom binary superimposed codes*, IEEE Trans. Inform. Theory 10 (1964)
   363–377.
+* J. Körner, C. Pilotto, G. Simonyi, *Local chromatic number and Sperner capacity*, J. Combin. Theory Ser. B 95 (2005)
+  101–117.
 * D. Kőnig, *Gráfok és mátrixok*, Mat. Fiz. Lapok 38 (1931) 116–119.
 * L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
   319–324.
 * J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.
+* M. Molloy, B. Reed, *Colouring graphs when the number of colours is almost the maximum degree*, J. Combin. Theory Ser. B 109
+  (2014) 134–195; quoted from É. Bamas, L. Esperet, arXiv:1809.08140, Theorem 4.1.
 * S. Raanes, *Counterexamples to the weak Hedetniemi Conjecture*, arXiv:2608.07818 (2026).
 * N. W. Sauer, X. Zhu, *An approach to Hedetniemi's conjecture*, J. Graph Theory 16 (1992) 423–436.
 * A. Schrijver, *Vertex-critical subgraphs of Kneser-graphs*, Nieuw Arch. Wisk. 26 (1978) 454–461.
@@ -1279,6 +1401,7 @@ characterization.
 * C. Tardif, *The chromatic number of the product of 5-chromatic graphs can be 4*,
   Combinatorica 43 (2023) 1067–1073.
 * M. Wrochna, *Smaller counterexamples to Hedetniemi's conjecture*, arXiv:2012.13558 (2020).
+* X. Zhu, *The fractional version of Hedetniemi's conjecture is true*, European J. Combin. 32 (2011) 1168–1175.
 * X. Zhu, *A survey on Hedetniemi's conjecture*, arXiv:2502.16078 (2025).
 * P. Turán, *Egy gráfelméleti szélsőértékfeladatról*, Mat. Fiz. Lapok 48 (1941) 436–452.
 * D. Turzík, *A note on chromatic number of direct product of graphs*,

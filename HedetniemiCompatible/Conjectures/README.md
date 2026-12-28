@@ -17,6 +17,7 @@ are never assumed. Every theorem here is proved, and the partial results are lis
 | Pinned-incompatible `(n+1)`-critical graphs for all `n ≥ 4` (note, Conjecture 5) | `PinningConjecture` | open, true for large `n` |
 | Incompatible `(n+1)`-critical graphs with `K_n`, for all `n ≥ 4` | `CliqueConjecture` | equivalent to the previous one |
 | `\|V(G)\| ≤ (1 + ε) χ(G)` ⇒ compatible, for some fixed `ε > 0` | `LinearExcessStatement` | open question |
+| Tree-width at most `χ(G) - 1 + d` ⇒ compatible | `TreewidthStatement d` | open question for `d = 0, 1`; **false** for `d = 2` |
 
 ## Cones and joins: [Cone.lean](Cone.lean)
 
@@ -76,6 +77,13 @@ graphs with at most `k + 2(√k + 2)²` vertices, which is about `3k` (24.10). F
 `k²/2 + c k^{3/2} / √(log k)` and `5k²/2`. The right order of the excess over `k` and `k(k-1)/2` is open. We have no strong reason to
 believe `LinearExcessStatement`. It would give the right order for edges too (`LinearExcessStatement.edges`). To get beyond
 the exponent `1/2` one needs a better bound than the one in 24.4 for the number of cones which make a small graph compatible.
+
+## Tree-width: [Treewidth.lean](Treewidth.lean)
+
+The tree-width of a graph is at least `χ(G) - 1`. For each `χ ≥ 8` there is an incompatible graph with tree-width `χ + 1` (25.11). Is a
+graph compatible if its tree-width is `χ(G) - 1`, or `χ(G)`? For `χ(G) ≤ 4` this holds by El-Zahar–Sauer. An equivalent form for
+`χ(G) - 1 = n`: if `H` is not `n`-colourable, then the local consistency test with `n + 1` pebbles does not find out that
+`K_n^H` is not `n`-colourable.
 
 ## Not formalized
 
