@@ -4,12 +4,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Reuven Peleg
 -/
 import HedetniemiCompatible.Cone
+import HedetniemiCompatible.Conjectures.Cone
+import HedetniemiCompatible.Conjectures.IndependenceTwo
+import HedetniemiCompatible.Conjectures.Kneser
+import HedetniemiCompatible.Conjectures.Pinning
+import HedetniemiCompatible.Conjectures.Repair
+import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible
 import HedetniemiCompatible.Kneser
 import HedetniemiCompatible.LargeGirth
 import HedetniemiCompatible.Necessary
 import HedetniemiCompatible.Recursive
+import HedetniemiCompatible.Repair
+import HedetniemiCompatible.Selector
 import HedetniemiCompatible.Sufficient
+import HedetniemiCompatible.Threshold
 
 /-! Axiom audit. The build fails if a main theorem uses anything beyond Lean's three standard
 axioms (in particular `sorry`). -/
@@ -139,3 +148,156 @@ open HedetniemiCompatible
 
 /-- info: 'GraphCity.Tucker.octahedral_tucker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Tucker.octahedral_tucker
+
+/-- info: 'HedetniemiCompatible.Robust.hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Robust.hasSelector
+
+/-- info: 'HedetniemiCompatible.Expanding.hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Expanding.hasSelector
+
+/-- info: 'HedetniemiCompatible.hasSelector_of_edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms hasSelector_of_edges
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_of_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_hasSelector
+
+/-- info: 'HedetniemiCompatible.Compatible.join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top
+
+/-- info: 'HedetniemiCompatible.Compatible.join_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.join_robust
+
+/-- info: 'HedetniemiCompatible.compatible_join_of_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_of_four
+
+/-- info: 'HedetniemiCompatible.compatible_join_four_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_four_three
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_of_unseparated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_unseparated
+
+/-- info: 'HedetniemiCompatible.compatible_kneser_three_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_three_join_top
+
+/-- info: 'HedetniemiCompatible.exists_compatible_cone_not_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_compatible_cone_not_compatible
+
+/-- info: 'HedetniemiCompatible.compatible_kneser_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_two
+
+/-- info: 'HedetniemiCompatible.compatible_kneser_two_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_two_join
+
+/-- info: 'HedetniemiCompatible.pinnedIncompatible_iff_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms pinnedIncompatible_iff_of_frozen
+
+/-- info: 'HedetniemiCompatible.compatible_hajosSum_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_hajosSum_of_frozen
+
+/-- info: 'HedetniemiCompatible.compatible_hajosSum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_hajosSum_iff
+
+/-- info: 'HedetniemiCompatible.compatible_hajosSum_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_hajosSum_top_iff
+
+/-- info: 'HedetniemiCompatible.exists_pinned_iff_exists_clique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_pinned_iff_exists_clique
+
+/-- info: 'HedetniemiCompatible.Conjectures.JoinConjecture.coneConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.JoinConjecture.coneConjecture
+
+/-- info: 'HedetniemiCompatible.Conjectures.SelectorConjecture.coneConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.SelectorConjecture.coneConjecture
+
+/-- info: 'HedetniemiCompatible.Conjectures.compatible_cone_of_chromaticNumber_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_cone_of_chromaticNumber_le_four
+
+/-- info: 'HedetniemiCompatible.Conjectures.exists_compatible_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.exists_compatible_join_top
+
+/-- info: 'HedetniemiCompatible.Conjectures.KneserConjecture.exists_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.KneserConjecture.exists_join_top
+
+/-- info: 'HedetniemiCompatible.Conjectures.compatible_of_independence_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_of_independence_two
+
+/-- info: 'HedetniemiCompatible.Conjectures.pinningConjecture_iff_cliqueConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.pinningConjecture_iff_cliqueConjecture
+
+/-- info: 'GraphCity.BigFamily.exists_ultra_of_not_colorable_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.BigFamily.exists_ultra_of_not_colorable_four
+
+/-- info: 'GraphCity.Selector.HasSelector.join_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.HasSelector.join_robust
+
+/-- info: 'GraphCity.Selector.HasSelector.join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.HasSelector.join_top
+
+/-- info: 'GraphCity.Selector.hasSelector_of_isNClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.hasSelector_of_isNClique
+
+/-- info: 'GraphCity.Selector.hasSelector_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.hasSelector_three
+
+/-- info: 'GraphCity.Selector.hasSelector_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.hasSelector_four
+
+/-- info: 'GraphCity.Kneser.connected_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.connected_kneser
+
+/-- info: 'GraphCity.Kneser.colorable_two_or_of_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.colorable_two_or_of_separation
+
+/-- info: 'GraphCity.Kneser.hasSelector_kneser_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.hasSelector_kneser_two
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_iff_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_iff_of_hasHub
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_iff_product_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_iff_product_of_hasHub
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_hasHub
+
+/-- info: 'HedetniemiCompatible.Compatible.colorGraph_colorable_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.colorGraph_colorable_add
+
+/-- info: 'HedetniemiCompatible.Compatible.join_top_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top_of_hasHub
+
+/-- info: 'HedetniemiCompatible.Compatible.join_robust_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.join_robust_of_hasHub
+
+/-- info: 'HedetniemiCompatible.Compatible.cone_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.cone_of_hasHub
+
+/-- info: 'HedetniemiCompatible.Conjectures.exists_compatible_join_top_of_wheel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.exists_compatible_join_top_of_wheel
+
+/-- info: 'HedetniemiCompatible.Conjectures.exists_join_top_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.exists_join_top_not_hasSelector
+
+/-- info: 'HedetniemiCompatible.Conjectures.SelectorConjecture.not_repairStatement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.SelectorConjecture.not_repairStatement
+
+/-- info: 'GraphCity.Selector.HasHub.hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.HasHub.hasSelector
+
+/-- info: 'GraphCity.Selector.HasSelector.of_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.HasSelector.of_join_top
+
+/-- info: 'GraphCity.Selector.not_hasSelector_of_sweep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.not_hasSelector_of_sweep
+
+/-- info: 'GraphCity.Selector.isSweep_shiftGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.isSweep_shiftGraph
+
+/-- info: 'GraphCity.Selector.exists_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.exists_not_hasSelector
+
+/-- info: 'GraphCity.Shift.exists_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Shift.exists_shift
+
+/-- info: 'GraphCity.Shift.not_colorable_shiftGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Shift.not_colorable_shiftGraph

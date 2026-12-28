@@ -28,14 +28,29 @@ project asks which finite graphs `G` never take part in a counterexample.
 | Hajós sums at a pinned-incompatible vertex are incompatible | `not_compatible_hajosSum` | note |
 | Critical with `ω = χ - 1` is not sufficient | `exists_critical_not_compatible_clique` | note |
 | Large odd girth is never sufficient for `χ ≥ 5` | `exists_not_compatible_large_odd_girth` | note |
+| `4`-chromatic graphs have colour-symmetric selectors | `GraphCity.Selector.hasSelector_three` | strengthens El-Zahar–Sauer 1985 |
+| `R ∨ S` with `χ(R) = 4` and `S` robust, e.g. an odd cycle | `compatible_join_of_four`, `compatible_join_four_three` | not found in the literature |
+| Compatible with `ω ≥ χ - 1` ⇒ all iterated cones are compatible | `Compatible.join_top` | not found in the literature |
+| `5`-chromatic, no independent set separates two odd cycles ⇒ `G ∨ K_j` is compatible for large `j` | `compatible_join_top_of_unseparated` | not found in the literature |
+| `K(2k + 3, k) ∨ K_j` is compatible for large `j`; so a cone can be compatible over an incompatible graph | `compatible_kneser_three_join_top`, `exists_compatible_cone_not_compatible` | not found in the literature |
+| `K(m, 2)` is compatible for all `m` | `compatible_kneser_two` | not found; a case of a conjecture of the note |
+| A Hajós sum with `K_{n+1}` is compatible iff the other graph is not pinned-incompatible | `compatible_hajosSum_top_iff` | not found in the literature |
+| Pinned-incompatible critical graphs exist iff incompatible critical graphs with `ω = χ - 1` do | `exists_pinned_iff_exists_clique` | not found in the literature |
+| Clique of size `χ - 4` joined to an odd cycle, e.g. `χ = 5` with an odd wheel: `G ∨ K_j` is compatible iff `χ(K_n^G) ≤ n + j`, `n = χ(G) - 1` | `compatible_join_top_iff_of_hasHub` | not found in the literature |
+| The same graphs: if `G` is compatible, so are its iterated cones | `Compatible.join_top_of_hasHub` | not found in the literature |
+| Graphs of large chromatic number without selectors, even with extra colours | `GraphCity.Selector.exists_not_hasSelector` | not found in the literature |
+| Not both: compatible graphs have selectors; every graph has a compatible iterated cone | `Conjectures.SelectorConjecture.not_repairStatement` | not found in the literature |
 
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.
 
 Statements, human proofs and references: [docs/theorems.md](docs/theorems.md).
 
+Conjectures and partial results: [HedetniemiCompatible/Conjectures/](HedetniemiCompatible/Conjectures/README.md).
+
 ## Layout
 
 * `HedetniemiCompatible/`: results about compatibility. `Audit.lean` checks the axioms.
+* `HedetniemiCompatible/Conjectures/`: open statements with partial results.
 * `graph_city/`: submodule of [GraphCity](https://github.com/R-Peleg/graph_city), branch
   `hedetniemi`, holding the generic graph theory.
 
@@ -73,5 +88,15 @@ a stacked branch contains its base.
 | `feat/octahedral-tucker` | Octahedral Tucker lemma | `master` |
 | `feat/kneser-graphs` | Kneser graphs, Lovász's theorem | `feat/octahedral-tucker` |
 | `feat/kneser-wide` | Wide colourings of Kneser graphs | `feat/wide-colorings`, `feat/kneser-graphs` |
+| `feat/big-families` | Families of vertex sets that touch and decide every bipartition | `master` |
+| `feat/color-selectors` | Selectors, cones, touching families, large cliques | `feat/exponential-graph`, `feat/graph-join` |
+| `feat/selector-three` | Colour-symmetric El-Zahar–Sauer theorem | `feat/color-selectors`, `feat/big-families`, `feat/el-zahar-sauer` |
+| `feat/selector-four` | Selectors at level four with extra colours | `feat/color-selectors`, `feat/big-families` |
+| `feat/kneser-connected` | Kneser graphs are connected | `feat/kneser-graphs` |
+| `feat/kneser-separation` | Potentials on cube layers; independent sets do not separate odd cycles in `K(m, k)` | `feat/kneser-graphs` |
+| `feat/kneser-pairs` | Colour classes and selectors of `K(m, 2)` | `feat/kneser-graphs`, `feat/color-selectors` |
+| `feat/shift-graphs` | Shift graphs of tuples and their chromatic number | `master` |
+| `feat/selector-hub` | Selectors from a clique joined to an odd cycle | `feat/selector-three` |
+| `feat/selector-sweep` | Sweeps, graphs without selectors at level four | `feat/color-selectors`, `feat/shift-graphs` |
 
 `hedetniemi` merges all of them for use here.

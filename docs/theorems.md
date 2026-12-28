@@ -3,8 +3,9 @@
 Graphs are simple; `G × H` is the categorical product; `n` is a number of colours.
 "Known" means the statement is in the cited literature. "Not found" means a short search
 (December 2026) did not turn it up: Zhu's 2025 survey, Turzík 1983, Broere–Matsoha 2017,
-arXiv:1810.00648 and arXiv:1911.09799. We could not read Zhu's 1998 survey, Sauer's 2001 survey or
-Sauer–Zhu 1992. So "not found" is weaker than a claim of novelty.
+arXiv:1810.00648 and arXiv:1911.09799, and for Sections 15–19 a few web searches. We could not read
+Zhu's 1998 survey, Sauer's 2001 survey or Sauer–Zhu 1992. So "not found" is weaker than a claim of
+novelty.
 
 ## 1. Definitions
 
@@ -455,7 +456,395 @@ has an edge. Both give an `n`-clique. So `z` lies in an `(n+1)`-clique, and if `
 `G`, then `W ∪ {z}` is one of the cone: an added vertex sees `n - 1` colours on `W` and the colour of
 `z`. The remaining components are unchanged and degrees grow by one. ∎
 
-## 15. Known, not formalized
+## 15. Selectors
+
+Compatibility of `G` concerns the graph `K_n^G` for one palette of `n = χ(G) - 1` colours. The
+following stronger notion treats all palettes at once. It behaves well under joins.
+
+**15.1 Definition.** Let `E` be a set of *extra colours*. A **selector** for `G` at level `n` with
+extra colours `E` consists of a map `Ψ : {f : V(G) → [N]} → [N] ⊔ E` for every `N`, such that
+* if `Ψ(f) ∈ [N]`, then `Ψ(f)` is a value of `f`;
+* if `f`, `g` are co-proper (`f(u) ≠ g(v)` for all edges `uv`) and `|Im f ∪ Im g| ≤ n`, then
+  `Ψ(f) ≠ Ψ(g)`.
+
+If `E = ∅`, then `Ψ` for `N = n` is a proper `n`-colouring of `K_n^G`. So a graph with a selector
+without extra colours, at level `χ(G) - 1`, is compatible.
+
+**15.2 (not found).** The following graphs have selectors without extra colours at level `n`.
+1. Nonempty `n`-robust graphs (6.3); graphs satisfying the hypothesis of 6.2 or of 11.1.
+2. Graphs `G` with `χ(G) = n + 1` and an `n`-clique which are compatible.
+
+*Proof.* 1. In 6.4 take a safe colour. In 6.2 and 11.1 take the value on a member of the touching
+family. The number of values is used only through `|Im f ∪ Im g| ≤ n`.
+
+2. Let `Q` be the clique. If `f` repeats a value on `Q`, let `Ψ(f)` be such a value `c`. Let `g` be
+co-proper to `f`, with at most `n` values in total. Every vertex of `Q` has a neighbour in `Q` of
+`f`-colour `c`, so `g` misses `c` on `Q`. Then `g` has at most `n - 1` values on `Q`, so it repeats a
+value too, and `Ψ(g) ≠ c`. Now let `f` and `g` both be injective on `Q`. If they are co-proper with
+at most `n` values in total, both have the same palette `S`, with `|S| = n`. For these maps use a
+proper `n`-colouring of `S^G`, normalised so that each map gets one of its values (El-Zahar–Sauer:
+constant maps are pairwise adjacent, so after renaming the constant map `c` has colour `c`; and `f`
+is co-proper to the constant map `c` if `c ∉ Im f`). ∎
+
+**15.3 Trading extra colours for cone vertices (not found).** If `G` has a selector at level `n` with
+a finite set `E` of extra colours and `j ≥ |E|`, then `G ∨ K_j` has a selector at level `n + j`
+without extra colours. So if `χ(G) = n + 1`, then `G ∨ K_j` is compatible for all `j ≥ |E|`.
+
+*Proof.* We may assume `V(K_j) = E`. If `F : V(G) ∪ E → [N]` has a safe colour, let `Φ(F)` be one.
+Otherwise the values of `F` on `E` are distinct and are not used on `G`, since a repeated value of
+this kind would be safe. Let `Φ(F) = Ψ(F|_G)` if this is a colour, and `Φ(F) = F(e)` if
+`Ψ(F|_G) = e ∈ E`. Let `F`, `F'` be co-proper with at most `n + j` values in total. If `F` has a safe
+colour, then `F'` does not use it. Suppose neither has one. The `j` values of `F` on `E` are not used
+on `G` by `F` or `F'`. So `F|_G`, `F'|_G` have at most `n` values in total, and
+`Ψ(F|_G) ≠ Ψ(F'|_G)`. If both are colours, or if one is a colour and one is extra, then
+`Φ(F) ≠ Φ(F')`, because `F` and `F'` are co-proper across the join. If they are different extra
+colours `e`, `e'`, then `F(e) ≠ F'(e')`, as `e`, `e'` are adjacent. ∎
+
+**15.4 Joins with robust graphs (not found).** If `G` has a selector at level `a` and `H` is nonempty
+and `b`-robust, then `G ∨ H` has a selector at level `a + b + 1` with the same extra colours.
+
+*Proof.* Let `Φ(F)` be a safe colour of `F` if there is one, and `Ψ(F|_G)` otherwise. Let `F`, `F'` be
+co-proper without safe colours, with at most `a + b + 1` values in total. Let `A` and `B` be the sets
+of values of both maps on `G` and on `H`. They are disjoint, as in 6.4. If `|B| ≤ b`, then `F|_H` or
+`F'|_H` has a safe colour, and it is safe on the join. So `|B| ≥ b + 1`, `|A| ≤ a`, and
+`Ψ(F|_G) ≠ Ψ(F'|_G)`. ∎
+
+**15.5 Corollaries (not found).** Let `S` be `(χ(S) - 1)`-robust, for example a complete graph, an odd
+cycle, or a join of connected graphs with `χ ≤ 3`.
+1. If `G` is compatible and `ω(G) ≥ χ(G) - 1`, then `G ∨ S` is compatible. In particular all iterated
+   cones over `G` are compatible.
+2. If `χ(R) = 4`, then `R ∨ S` is compatible, by 16.1. For `S` complete this is 8.4.
+
+## 16. A colour-symmetric El-Zahar–Sauer theorem
+
+**16.1 Theorem (strengthens El-Zahar–Sauer 1985; this form not found).** Every finite graph `G` which
+is not `3`-colourable has a selector at level `3` without extra colours.
+
+The proof needs a tool which is also used in Section 17. Let `N(X)` be the set of vertices with a
+neighbour in `X`.
+
+**16.2 Big families (not found).** A family `𝒟` of vertex sets is *big* if it is closed under supersets
+and under `X ↦ N(X)`, and any two members meet. Then any two members `X`, `Y` are joined by an edge,
+as `N(X) ∩ Y ≠ ∅`. If `G` is not bipartite, every big family extends to one that contains `X` or
+`V ∖ X`, for every `X ⊆ V`.
+
+*Proof.* Take a maximal big family `𝒟` above the given one (Zorn's lemma, if `G` is infinite). Suppose
+it contains neither `X` nor its complement. Let `xy` be an edge inside `X`. Then `x` lies in all
+iterated neighbourhoods `N^k(X)`, so these pairwise meet. If they meet all members of `𝒟`, we could
+add them and their supersets to `𝒟`, a contradiction. So `N^k(X) ∩ Z = ∅` for some `Z ∈ 𝒟`. Then
+`X ∩ N^k(Z) = ∅`, and the complement of `X` contains `N^k(Z) ∈ 𝒟`, a contradiction. So `X` is
+independent. In the same way its complement is independent, and `G` is bipartite. ∎
+
+*Proof of 16.1.* A selector for a component is one for `G`, so let `G` be connected. Let `𝒟` be a big
+family as in 16.2, starting from `∅`. For now let the palette be `ℤ/3`.
+
+A **lift** of `f : V → ℤ/3` is `P : V → ℤ` with `P ≡ f` and `|P(v) - P(w)| ≤ 1` whenever `v`, `w` have a
+common neighbour. (Lifts to `ℤ` are the point of view of Tardif–Wrochna 2019.)
+
+(a) Let `f`, `g` be co-proper and let `P` be a lift of `f`. Then `g` has a lift `Q` with
+`Q(u) - P(v) ∈ {1, 2}` for every edge `uv`. Choose a neighbour `v₀` of `u`, let `r ∈ {1, 2}` be the
+residue of `g(u) - f(v₀)`, and set `Q(u) = P(v₀) + r`. For another neighbour `v`, the number
+`Q(u) - P(v)` lies in `[0, 3]` and is not divisible by 3.
+
+(b) Two lifts `P`, `P'` of `f` differ by a constant multiple of 3. The difference takes equal values
+at vertices with a common neighbour, so it alternates along walks. If it is not constant, it is a
+`2`-colouring of `G`.
+
+(c) Let `med(P)` be the largest `t` with `{P ≥ t} ∈ 𝒟`. Then `{P = t}` is the intersection of a member
+of `𝒟` with the complement of a non-member, so `med(P)` is a value of `P`. In (a),
+`med(Q) - med(P) ∈ {1, 2}`: the neighbours of `{P ≥ t}` lie in `{Q ≥ t + 1}`, and the neighbours of
+`{P ≤ t}` lie in `{Q ≤ t + 2}`.
+
+For `f` with a lift let `col(f) = med(P) mod 3`; by (b) this is well defined. For the other maps let
+`col` be a proper `3`-colouring of `K_3^G`, which exists by El-Zahar–Sauer (3.1). By (a), of two
+co-proper maps both or neither have a lift. So `col` is a proper colouring.
+
+If all values of `f` are among `a`, `b`, then `f` has a lift with two consecutive or equal values. One
+of the sets `{f = a}`, `{f = b}` is in `𝒟`. If this is `{f = c}`, then `col(f) = c`. This does not
+depend on the names of the colours. If `f` has no lift, it has all three values, and `col(f)` is
+trivially one of them.
+
+Now let the palette be `[N]`. For each `T ⊆ [N]` with `|T| ≤ 3` choose an injection `ε_T : T → ℤ/3`.
+Let `Ψ(f)` be the value `c` of `f` with `ε_T(c) = col(ε_T ∘ f)`, `T = Im f`. If `S ⊇ T` and `|S| ≤ 3`,
+then `ε_S(Ψ(f)) = col(ε_S ∘ f)`: either `S = T`, or `f` has at most two values and we use the previous
+paragraph. So for co-proper `f`, `g` with all values in `S`, `Ψ(f) = Ψ(g)` would give
+`col(ε_S ∘ f) = col(ε_S ∘ g)`, a contradiction. ∎
+
+## 17. Cone vertices can repair incompatibility
+
+**17.1 Theorem (not found).** Let `G` be finite and connected with `χ(G) = 5`. Suppose that no
+independent set separates two odd cycles: if `V = I ∪ A ∪ B` with `I` independent, `A ∩ B = ∅` and no
+edges between `A` and `B`, then `G[A]` or `G[B]` is bipartite. Then `G` has a selector at level `4`
+with at most `4^{|V|}` extra colours. Hence `G ∨ K_j` is compatible for all `j ≥ 4^{|V|}`.
+
+*Proof.* Call `X ⊆ V` **small** if `G[X]` is bipartite, or if `X ⊆ I ∪ B` with `I` independent, `G[B]`
+bipartite and `N(B) ⊆ I ∪ B`.
+
+(a) *If `N(X)` is small, so is `X`.* If `G[N(X)]` is bipartite, then so is `G[X]`, as only vertices
+of `X ∩ N(X)` have neighbours in `X`. If `N(X) ⊆ I ∪ B`, the vertices of `X ∖ (I ∪ B)` have all their
+neighbours in `I ∪ B`, in fact in `I`, since `N(B) ⊆ I ∪ B`. Add them to `B`.
+
+(b) *Two small sets do not cover `V`.* Otherwise `G` is `4`-colourable. For two bipartite sets this is
+clear. Let `X ⊆ I ∪ B` as above, and let `Y ⊆ I' ∪ B'` be covered by an independent and a bipartite
+set. Colour `B` with colours 1, 2, the rest of `I` with 3, the rest of `B'` with 1, 2, and the
+remaining vertices, which lie in `I'`, with 4. Edges leaving `B` end in `I`.
+
+By (a) and (b) the complements of small sets form a big family. Let `𝒟` be an extension of it as in
+16.2. For `f : V → [N]` let `Ψ(f) = c` if `{f = c} ∈ 𝒟`; members of `𝒟` meet, so there is at most one
+such `c`. Otherwise let `Ψ(f)` be an extra colour which records the *rank function* of `f`:
+`v ↦ |{c ∈ Im f : c < f(v)}|`.
+
+Let `f`, `g` be co-proper with at most four values in total. If `Ψ(f) = Ψ(g) = c` is a colour, there is
+an edge between `{f = c}` and `{g = c}`, a contradiction. Suppose that `Ψ(f) = Ψ(g)` is an extra colour.
+Then `f` and `g` have the same level sets, in the same order. No level set is in `𝒟`. So two level
+sets never cover `V`, and there are at least three.
+
+*Four level sets.* Then `f` and `g` have the same four values, in the same order, so `f = g`. So `f` is
+co-proper to itself, which is a proper `4`-colouring of `G`.
+
+*Three level sets* `X₁, X₂, X₃`. Let `a₁ < a₂ < a₃` be the values of `f` and `b₁ < b₂ < b₃` those of
+`g`, all among four colours. If `a_i = b_j`, there are no edges between `X_i` and `X_j`. Two triples
+in a set of four colours share at least two values, and one of the following holds.
+* `a_i = b_i` for two indices `i`. Then two level sets are independent, and their union is bipartite,
+  hence small. So the third level set is in `𝒟`, a contradiction.
+* `a_i = b_i` for one index and `a_j = b_k` for the other two. Then `X_i` is independent and there are
+  no edges between `X_j` and `X_k`. By assumption one of them, say `X_k`, is bipartite. So
+  `X_i ∪ X_k` is small and `X_j ∈ 𝒟`, a contradiction.
+* `a_1 = b_2` and `a_2 = b_3`, or the same with `f`, `g` exchanged. Then there are no edges from `X_2`
+  to the other level sets, and `G` is not connected.
+
+There are at most `4^{|V|}` rank functions. The last statement is 15.3. ∎
+
+**17.2 Theorem (not found).** Let `k ≥ 1` and `m ≥ 2k + 2`. No independent set separates two odd cycles
+of the Kneser graph `K(m, k)`.
+
+This reflects that the neighbourhood complex of `K(m, k)` is simply connected (Lovász 1978). The proof
+is elementary.
+
+*Proof.* Let `I`, `A`, `B` be as in 17.1. Consider sets `X ⊆ [m]` with `k ≤ |X| ≤ m - k`. All
+`k`-subsets of `X` are adjacent to all `k`-subsets of `Xᶜ`. Say that `X` *sees* a label `I`, `A`, `B` if
+some `k`-subset of `X` or of `Xᶜ` has this label. If `X` sees both `A` and `B`, then all `k`-subsets with
+labels `A` and `B` are on the same side of `X`, and the other side has only label `I`. The *type*
+`t(X)` is
+* `0` if `X` does not see `B`; `2` if `X` sees `B` but not `A`;
+* `3` if `X` sees both, inside `X`; `1` if `X` sees both, inside `Xᶜ`.
+
+*Types `0` and `2` do not occur at `X` and `X + x`.* There are a `k`-set `S ⊆ X` and a `k`-set
+`T ⊆ (X + x)ᶜ`. They are adjacent, so one of them has label `A` or `B`. Both sets see this label.
+
+So along an edge `X, X + x` the type stays or moves by one step on the cycle `0, 1, 2, 3`. Let
+`δ ∈ {-1, 0, 1}` be this step. *The sum of `δ` around a square `X, X + x, X + x + y, X + y` is zero.*
+Take a `k`-set `S ⊆ X`; it is contained in all four sets. If its label is `I`, no type is `3`. If its
+label is `A` or `B`, no type is `1`. So the types stay on a path in the cycle.
+
+The layers `k, …, m - k` are at least three consecutive layers of the cube. *On them every closed `δ`
+is the difference of a function `h`*: `h(X + x) = h(X) + δ(X, X + x)`. Here is a proof for the layers
+`k, k + 1, k + 2`, by induction on `k - |F|`, for the sets containing a given set `F` with `|F| ≤ k`.
+It is enough to define `h` on the first two layers, because any two elements of a set in a higher
+layer are related by a square. If `|F| = k`, the lowest layer is `{F}`, and we integrate from `F`. If
+`|F| < k`, choose `e ∉ F`. By induction there is `h` on the sets containing `F + e`. For `X ∌ e` set
+`h(X) = h(X + e) - δ(X, X + e)`; the squares `X, X + e, X + x, X + x + e` show that this works.
+Further layers are added one at a time in the same way.
+
+Taking complements exchanges the types `1` and `3` and reverses inclusions. So `δ(Xᶜ - x, Xᶜ) =
+δ(X, X + x)` and `h(X) + h(Xᶜ)` is a constant `C`. Also `h - t` is constant modulo `4`.
+
+Let `S`, `T` be adjacent vertices in `A`. Each `Z` with `S ⊆ Z ⊆ Tᶜ` has type `0`: a `k`-set with label
+`B` in `Z` or `Zᶜ` would be adjacent to `T` or `S`. So `h(S) = h(Tᶜ) = C - h(T)`. If `2h(S) ≠ C` for all
+`S ∈ A`, the sign of `2h - C` is a proper `2`-colouring of `A`. The same holds for `B`, with type `2`.
+So if neither is bipartite, there are `S ∈ A` and `T ∈ B` with `h(S) = C/2 = h(T)`. But `t(S) = 0` and
+`t(T) = 2`, and `h - t` is constant modulo `4`, a contradiction. ∎
+
+**17.3 Theorem (not found).** Let `k ≥ 32767`. The graph `K(2k + 3, k)` is incompatible, but
+`K(2k + 3, k) ∨ K_j` is compatible for all `j ≥ 4^{C(2k+3, k)}`.
+
+*Proof.* The first part is 12.3. `K(2k + 3, k)` is connected, since two `k`-sets which differ in one
+element have a common neighbour. It has chromatic number `5`. So 17.1 and 17.2 give the second part. ∎
+
+**17.4 Corollary (not found).** There is a finite incompatible graph `G` such that the cone `G ∨ K_1` is
+compatible.
+
+*Proof.* Take `G = K(2k + 3, k) ∨ K_j` with `j` maximal such that `G` is incompatible. ∎
+
+So the converse of the cone conjecture (14.2) is false. The bound on `j` is far from optimal, and we do
+not know the `j` at which the change happens.
+
+## 18. The Kneser graphs `K(m, 2)`
+
+**18.1 Theorem (not found; the first open case of [note, Conjecture 3]).** `K(m, 2)`, the complement of
+the line graph of `K_m`, is compatible for every `m`. For `m ≥ 4`, so are its joins with
+`(χ - 1)`-robust graphs.
+
+*Proof.* If `m ≤ 3` there are no edges. Let `m ≥ 4`, so `χ = m - 2`. A family of pairs is a *star* if its
+members have a common point.
+
+(a) *Let `𝒜`, `ℬ` be families of pairs such that each `A ∈ 𝒜` meets each `B ∈ ℬ`. If `𝒜` is not a star,
+then `|ℬ| ≤ 4`.* Let `{p, q} ∈ 𝒜`. Every `B ∈ ℬ` contains `p` or `q`. Some member of `𝒜` avoids `p`. The
+`B` containing `p` meet it, so there are at most two of them. The same holds for `q`.
+
+So two families which are not stars and have at least five members are joined by an edge of `K(m, 2)`.
+
+(b) *If the pairs in `[m]` are coloured with `s ≤ m - 3` colours, some colour class is not a star and has
+at least five members.* Suppose not. Let `s₁` colour classes be stars, and choose a centre of each. Let
+`T` be the set of the other points, `|T| ≥ m - s₁`. The pairs inside `T` have one of the other
+`s - s₁ ≤ |T| - 3` colours, each used at most four times. So `C(t, 2) ≤ 4(t - 3)` with `t = |T| ≥ 3`,
+i.e. `t² - 9t + 24 ≤ 0`. This has no real solution.
+
+So the value on a class as in (b) is a selector at level `m - 3` (15.2). Now use 15.1 and 15.4. ∎
+
+## 19. Which Hajós sums are compatible?
+
+Let `χ(F) = χ(R) = n + 1`, `n ≥ 2`, let `xy ∈ E(F)`, `ab ∈ E(R)`, and let `S` be the Hajós sum with
+`x = a`: delete `xy` and `ab`, add `yb`. For the notions *frozen* and *pinned-incompatible* see Sections
+7 and 13.
+
+**19.1 Theorem (not found).** Let `R` be compatible, let `R - ab` be `n`-colourable, and let `a` and `b`
+be frozen in `R - ab`. Then `S` is compatible iff `F` is not pinned-incompatible at `x`. In particular
+`S` is compatible if `F` is.
+
+*Proof.* If `F` is pinned-incompatible at `x`, then `S` is incompatible, by the proof of 13.2. For the
+converse let `H` be connected and not `n`-colourable, and let `φ` be a proper `n`-colouring of `S × H`.
+As `a` and `b` are frozen, `φ(a, ·) = α` and `φ(b, ·) = β` are constant. If `α ≠ β`, then `φ` is a proper
+colouring of `R × H`, and `H` is `n`-colourable because `R` is compatible, a contradiction. So `α = β`.
+For an edge `ww'` of `H` we have `φ(y, w) ≠ φ(b, w') = α = φ(x, w')`. So `φ` is a proper colouring of
+`F × H`, with constant value `α` over `x`. The maps `φ(·, w)` for `w ∈ H` give a homomorphism from `H`
+to the subgraph of `K_n^F` on the maps with value `α` at `x`. By permuting colours, `α` can be replaced
+by any other colour. If `F` is not pinned-incompatible at `x`, one of these subgraphs is
+`n`-colourable, and so is `H`, a contradiction. If `F` is compatible, `K_n^F` is `n`-colourable. ∎
+
+**19.2 Corollary (not found).** The Hajós sum of `F` and `K_{n+1}` at `x` is compatible iff `F` is not
+pinned-incompatible at `x`. For sums of copies of `K_{n+1}` compatibility is due to Sauer–Zhu 1992.
+
+*Proof.* In `K_{n+1} - ab` both `a` and `b` lie in `n`-cliques, so they are frozen by 4.1. ∎
+
+**19.3 (not found).** If `x` is frozen in `F`, for example in an `n`-clique, then `F` is
+pinned-incompatible at `x` iff it is incompatible.
+
+*Proof.* As in 19.1: a proper `n`-colouring of `F × H` is constant over `x`. ∎
+
+**19.4 Corollary (not found).** For each `n ≥ 2` the following are equivalent.
+1. Some `(n + 1)`-critical graph is pinned-incompatible at some vertex.
+2. Some `(n + 1)`-critical incompatible graph contains `K_n`.
+
+*Proof.* 1 ⇒ 2 is in the note: take the Hajós sum with `K_{n+1}` (13.2). 2 ⇒ 1 is 19.3. ∎
+
+So the first case `n = 4` of [note, Conjecture 5] asks if there is an incompatible `5`-critical graph
+which contains `K_4`.
+
+## 20. How many cone vertices are needed?
+
+Let `m ≥ 0`. We say that `G` has an **`m`-hub** if it contains a clique `Q` of size `m` which is completely
+joined to a connected non-bipartite subgraph `R`. If `ω(G) ≥ m + 3`, take for `R` a triangle. Every
+non-bipartite graph has a `0`-hub. A graph has a `1`-hub iff it contains an odd wheel, that is, iff some
+neighbourhood is not bipartite.
+
+**20.1 Theorem (not found).** Let `G` be finite with `χ(G) > n = m + 3` and with an `m`-hub. If
+`χ(K_n^G) ≤ n + j`, then `G` has a selector at level `n` with `j` extra colours.
+
+*Proof.* Let `U = V(R)`. For a map `f : V → [N]` call a colour `c` *safe* if it is used by `f` on `Q ∪ U`
+and every vertex of `Q ∪ U` has a neighbour (in `G`) with colour `c`. Define `Ψ(f)` as follows.
+1. If there is a safe colour, choose one.
+2. If not, and `f|_U` has a lift to `ℤ` in the sense of Section 16, take the median colour of `f|_U`.
+   Lifts are defined after naming the values by `ℤ/3`. A map with at most two values has a lift. For three
+   values neither the lift nor the median colour depends on the names.
+3. If not, let `S = f(Q ∪ U)`. If `|S| = n` and `f(V) ⊆ S`, take the colour of `f` in a fixed
+   `(n + j)`-colouring of `K_S^G`, in which constant maps get their value. So every other map gets one of
+   its values or one of `j` extra colours. In the remaining cases take any value of `f`.
+
+Let `f`, `g` be co-proper with at most `n` values in total, and let `S` be a set of `n` colours containing
+them.
+
+*(a) A safe colour of `f` is not used by `g` on `Q ∪ U`.* If `g(y) = c`, `y` has a neighbour `z` with
+`f(z) = c`.
+
+*(b) If `f` has no safe colour, then `f` is injective on `Q` and `f(Q) ∩ f(U) = ∅`.* If `f(q) = f(r)` with
+`q ≠ r` in `Q`, or `f(q) = f(u)`, this colour is seen by all of `Q ∪ U`.
+
+*(c) If moreover `f|_U` has no lift, then `f(Q ∪ U)` has `n` elements.* `f|_U` has at least three values,
+and `f(Q)` has `m`. So `f(Q ∪ U)` is the whole palette.
+
+If `f` has a safe colour, then `Ψ(f) ∉ g(Q ∪ U)`. In cases 1 and 2 for `g`, `Ψ(g) ∈ g(Q ∪ U)`. In case 3
+`g(Q ∪ U)` is the whole palette by (c), so this case does not occur. So let `f`, `g` have no safe
+colours. The values of `f` and `g` on `U` avoid `f(Q) ∪ g(Q)`: for `f(U)` and `g(Q)` this is
+co-properness. So they lie in a set of at most `n - m = 3` colours. By 16.1 for `R`, if `f|_U` has a lift, so
+has `g|_U`, and the medians differ. Otherwise both maps are in case 3 with the same palette by (c), and
+the fixed colouring separates them. ∎
+
+**20.2 Theorem (not found).** Let `G` be finite with `χ(G) = n + 1`, and `j ≥ 0`.
+1. If `G ∨ K_j` is compatible, then `χ(K_n^G) ≤ n + j`.
+2. `χ(K_n^G) ≤ n + j` iff `χ(G × H) = χ(G)` for all finite `H` with `χ(H) ≥ χ(G) + j`.
+3. Suppose `n ≥ 3` and `G` has an `(n - 3)`-hub. Then the converse of 1 holds: `G ∨ K_j` is compatible iff
+   `χ(K_n^G) ≤ n + j`, that is, iff `χ(G × H) = χ(G)` for all finite `H` with `χ(H) ≥ χ(G) + j`.
+
+*Proof.* 1. Send `f : V → [n]` to the map on `G ∨ K_j` which uses `j` new colours on `K_j`. This is a
+homomorphism `K_n^G → K_{n+j}^{G ∨ K_j}`. By 2.2 the second graph is `(n + j)`-colourable.
+2. If `χ(G × H) ≤ n`, then `H → K_n^G`. Conversely take `H = K_n^G`.
+3. Use 20.1 and 15.3. ∎
+
+So for graphs with an `(n - 3)`-hub, `χ(K_n^G) - n` is the exact number of cone vertices needed. It is
+finite, and with `G ∨ K_j` also `G ∨ K_{j+1}` is compatible. This applies if `ω(G) ≥ χ(G) - 1`, and to all
+`5`-chromatic graphs which contain an odd wheel.
+
+**20.3 Corollary (not found; extends 15.5).** Let `G` be finite and compatible with `χ(G) = m + 4` and
+with an `m`-hub. Then all `G ∨ K_j` are compatible, and so are the joins of `G` with
+`(χ - 1)`-robust graphs. In particular the cone conjecture is true for `5`-chromatic graphs which
+contain an odd wheel.
+
+## 21. Graphs without selectors
+
+At level `3` every non-`3`-colourable finite graph has a selector (16.1). At level `4` this fails, and
+extra colours do not help.
+
+A **sweep** of `G` is a sequence of partitions `V = X_t ∪ I_t ∪ Y_t`, `0 ≤ t ≤ T`, such that `I_t` is
+independent, there are no edges between `X_t` and `Y_t`, between `X_t` and `Y_{t+1}`, and between `I_t` and
+`I_{t+1}`, and `Y_0 = ∅ = X_T`.
+
+**21.1 Theorem (not found).** A graph with a sweep has no selector at level `4`, for any finite set `E` of
+extra colours.
+
+*Proof.* Let `Ψ` be a selector for the palette `{0, 1, …, M}`. For `0 < x < y` let `F_t^{xy}` have the value
+`x` on `X_t`, `0` on `I_t` and `y` on `Y_t`. Its *kind* is `X`, `I`, `Y`, if `Ψ(F_t^{xy})` is `x`, `0`, `y`, and
+`e` if it is the extra colour `e`. Colour the pair `x < y` by the sequence of the kinds for
+`t = 0, …, T`. This is a finite number of colours. If `M` is large, some consecutive pairs `x < y < z`
+have the same colour (Erdős–Hajnal 1968). The maps `F_t^{xy}` and `F_t^{yz}` are co-proper and have the
+values `0, x, y, z`. So they get different colours, and the kind is `X` or `Y`. For `t = 0` it is `X`,
+as `Y_0 = ∅`. If it is `X` for `t`, it is `X` for `t + 1`: otherwise `Ψ(F_t^{yz}) = y = Ψ(F_{t+1}^{xy})`. These
+two maps are co-proper, as they agree only on `X_t × Y_{t+1}` and `I_t × I_{t+1}`, a contradiction. So it
+is `X` for `T`. But `X_T = ∅`. ∎
+
+**21.2 Theorem (not found).** The shift graphs of `5`-tuples have sweeps: the vertices are the `5`-tuples
+`v_0 < ⋯ < v_4` in `{0, …, N - 1}`, and `(a_0, …, a_4)` is adjacent to `(a_1, …, a_5)`.
+
+*Proof.* Let `w` be the word `XXIII IXXYY YXIIY YXXYY YIIIY Y`, with letters `w_0, …, w_25`. For
+`0 ≤ t ≤ 5N` put `v` in the set `w_p`, where `p = Σ_i min(max(t - 5v_i, 0), 5)`. So `v` reads the word from
+the first to the last letter; it reads five letters from the time `5v_i` on, for each `i`, and waits
+otherwise. Let `u = (a_0, …, a_4)`, `v = (a_1, …, a_5)` and `P = Σ_{i ≤ 5} min(max(t - 5a_i, 0), 5)`. Then
+`u` is at `min(P, 25)` and `v` is at `max(P - 5, 0)`, and in one step `P` grows by at most one. So we have
+to check a condition for each `P ≤ 30`. It says that the word is compatible with its shift by five
+letters. This is a finite check. ∎
+
+The word was found by a computer search. For blocks of `2`, `3` or `4` letters there is no such word, of any
+length.
+
+**21.3 Corollary (not found).** For every `k` there is a finite graph which is not `k`-colourable and has no
+selector at any level `n ≥ 4`, for any finite set of extra colours. So there is a graph `G` such that no
+iterated cone `G ∨ K_j` has a selector at level `χ(G ∨ K_j) - 1`.
+
+*Proof.* The chromatic number of the shift graphs of `5`-tuples is unbounded (Erdős–Hajnal 1968). Selectors
+at level `n` give selectors at lower levels. A selector for `G ∨ K_j` at level `n + j` gives one for `G` at
+level `n` with `j` extra colours: use `j` new colours on `K_j`. ∎
+
+**21.4 Corollary (not found).** At least one of the following statements is false.
+1. Every compatible graph `G` has a selector at level `χ(G) - 1`.
+2. For every finite `G` there is `j` such that `G ∨ K_j` is compatible.
+
+*Proof.* Let `G` be as in 21.3. By 2 some `G ∨ K_j` is compatible, and by 1 it has a selector. ∎
+
+We do not know which one is false. Shift graphs are the natural test case: they contain no triangles, so
+Section 20 does not apply to them, and we do not know whether some iterated cone over them is
+compatible.
+
+## 22. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
@@ -472,17 +861,14 @@ has an edge. Both give an `n`-clique. So `z` lies in an `(n+1)`-clique, and if `
   least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
   pinning.
 
-## 16. Open here
+## 23. Open here
 
-* Is the join of a compatible graph with `K_1` compatible? By 8.4 it is when `χ = 4`, by 6.4 when
-  the graph is `(χ-1)`-robust, and by 14.2 when it satisfies the hypothesis of 10.1 or 11.1.
-* Does 13.3 hold for every `n ≥ 4`? This is Conjecture 5 of the note. Its other conjectures concern
-  random graphs, Kneser graphs with fixed `k`, graphs with `α(G) ≤ 2`, and a generation procedure
-  for the incompatible 5-chromatic graphs. We did not work on them.
-* Is `R ∨ S` compatible when `χ(R) = 4` and `S` is a `(χ-1)`-robust graph that is not complete, for
-  example `C_5`?
-* The sufficient conditions and those of Section 5 do not meet: we have no structural
-  characterization.
+Conjectures with a Lean statement and partial results are in
+[`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,
+repair by cones, Kneser graphs with fixed `k`, independence number two, and pinning.
+
+The sufficient conditions and those of Section 5 do not meet: we have no structural
+characterization.
 
 ## References
 
@@ -495,17 +881,23 @@ has an edge. Both give an `n`-clique. So `z` lies in an `(n+1)`-clique, and if `
   Combinatorica 5 (1985) 121–126.
 * O. V. Borodin, *Criterion of chromaticity of a degree prescription*, IV All-Union Conf. on
   Theoretical Cybernetics, Novosibirsk (1977) 127–128.
+* P. Erdős, A. Hajnal, *On chromatic number of infinite graphs*, Theory of Graphs (Proc. Colloq., Tihany,
+  1966), Academic Press (1968) 83–98.
 * P. Erdős, A. L. Rubin, H. Taylor, *Choosability in graphs*, Congr. Numer. 26 (1980) 125–157.
 * R. Fukasaku, M. Furuya, A. Higashitani, *An algebraic reduction of Hedetniemi's conjecture*,
   arXiv:1911.09799 (2019).
 * G. Hajós, *Über eine Konstruktion nicht n-färbbarer Graphen*, Wiss. Z. Martin-Luther-Univ.
   Halle-Wittenberg 10 (1961) 116–117.
+* C. C. Harner, R. C. Entringer, *Arc colorings of digraphs*, J. Combin. Theory Ser. B 13 (1972)
+  219–225.
 * L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
   319–324.
 * J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.
 * N. W. Sauer, X. Zhu, *An approach to Hedetniemi's conjecture*, J. Graph Theory 16 (1992) 423–436.
 * A. Schrijver, *Vertex-critical subgraphs of Kneser-graphs*, Nieuw Arch. Wisk. 26 (1978) 454–461.
 * Y. Shitov, *Counterexamples to Hedetniemi's conjecture*, Ann. of Math. 190 (2019) 663–667.
+* C. Tardif, M. Wrochna, *Hedetniemi's conjecture and strongly multiplicative graphs*, SIAM J.
+  Discrete Math. 33 (2019) 2218–2250, arXiv:1808.04778.
 * C. Tardif, *The chromatic number of the product of 5-chromatic graphs can be 4*,
   Combinatorica 43 (2023) 1067–1073.
 * M. Wrochna, *Smaller counterexamples to Hedetniemi's conjecture*, arXiv:2012.13558 (2020).
