@@ -54,6 +54,10 @@ project asks which finite graphs `G` never take part in a counterexample.
 | **Not sufficient:** vertex-transitive with `χ(G) = \|V(G)\|/α(G)`, so `χ` equals the fractional and the circular chromatic number | `exists_not_compatible_vertexTransitive` | not found in the literature |
 | **Not sufficient:** degeneracy `χ - 1`, the least possible value | `exists_isDegenerate_not_compatible` | not found in the literature |
 | **Not sufficient:** tree-width `χ + 1`; the least possible value is `χ - 1` | `exists_not_compatible_eliminationWidth` | not found in the literature |
+| **Spectral gap:** all eigenvalues of the random walk, except the trivial one, have absolute value at most `1/(χ - 2)` | `compatible_of_walkEigenvalue_adjMatrix` | not found in the literature |
+| **Vertex expansion:** sets with at least `N/(χ-1)` of the `N` vertices have at least `(1 - 1/(χ-1)) N` neighbours | `compatible_of_card_neighbors` | not found in the literature |
+| **These bounds are sharp:** `1/(χ - 2) + ε` is not sufficient for any `ε > 0` and large `χ`, even if the second eigenvalue is at most `ε` and the conductance at least `(1 - ε)/2` | `exists_not_compatible_expander` | not found in the literature |
+| **Not sufficient:** Hoffman's bound, or the vector chromatic number, is equal to `χ` | `exists_not_compatible_hoffman` | not found in the literature |
 | Compatible graphs need not have selectors | `exists_compatible_not_hasSelector` | not found in the literature |
 
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.

@@ -85,6 +85,11 @@ graph compatible if its tree-width is `χ(G) - 1`, or `χ(G)`? For `χ(G) ≤ 4`
 `χ(G) - 1 = n`: if `H` is not `n`-colourable, then the local consistency test with `n + 1` pebbles does not find out that
 `K_n^H` is not `n`-colourable.
 
+## Expansion
+
+All eigenvalues of the random walk on `G`, except the trivial one, being at most `1/(χ(G) - 2)` in absolute value is sufficient, and for large
+`χ(G)` no larger constant is (26.3, 26.6). The examples are not regular. Is `1/(χ(G) - 2)` also the exact constant for regular graphs?
+
 ## Not formalized
 
 * **Random graphs (note, Conjecture 1).** `G(N, 1/2)` is compatible with probability tending to 1.

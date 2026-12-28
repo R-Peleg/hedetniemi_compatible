@@ -329,6 +329,8 @@ compatible.
 *Proof.* Let `A`, `B` have densities `α ≤ β` and no edge between them. The expander mixing lemma
 gives `d αβ ≤ λ √(α(1-α)β(1-β))`, so `α ≤ λ/(d+λ) < 1/n`. Use 11.1 with uniform `μ`. ∎
 
+Both theorems are improved in Section 26, which also shows that the constants are the best possible.
+
 **11.3 Compatible graphs of large girth [note, 3.9].** For all `k ≥ 2` and `g` there is a compatible
 graph with chromatic number `k` and girth greater than `g`.
 
@@ -1286,8 +1288,8 @@ length 5, and `5α < |Γ|`. Let `G = C[K_{αm}]`. So `χ(G) = |Γ|m = |V(G)|/α(
 
 The fractional chromatic number `χ_f`, the circular chromatic number `χ_c` and the local chromatic number `ψ` satisfy `|V(G)|/α(G) ≤ χ_f ≤ χ_c ≤ χ` and `χ_f ≤ ψ ≤ χ` (for `ψ` see
 Körner–Pilotto–Simonyi 2005). So all of them are equal to `χ` for these graphs. Lean contains the statement for `χ_f`. For comparison: if
-`χ_f(G)` and `χ_f(H)` are both larger than `n`, then `χ(G × H) > n` (Zhu 2011). So for the graphs `G` in 25.9 every counterexample uses a graph `H` with
-`χ_f(H) ≤ χ(G) - 1 < χ(H)`.
+`χ_f(G)` and `χ_f(H)` are both larger than `n`, then `χ(G × H) > n` (Zhu 2011). So if `χ(G × H) < min(χ(G), χ(H))` for a graph `G` in 25.9, then
+`χ_f(H) ≤ χ(G × H) < χ(H)`. A stronger example is in 26.7.
 
 **25.10 Theorem, degeneracy.** Let `H` be a finite graph which is not `n`-colourable. Then there is a finite `n`-degenerate graph `G → H` which is not `n`-colourable. So if there is
 an incompatible graph with chromatic number `n + 1`, there is also an `n`-degenerate one.
@@ -1316,7 +1318,109 @@ do not go to `z_j`. So there are at most `c + p + 2 = χ + 1` neighbours. The re
 So the largest clique minor has at most `χ + 2` vertices in these graphs. We do not know whether tree-width `χ - 1` or `χ` is sufficient, see
 [`Conjectures/Treewidth.lean`](../HedetniemiCompatible/Conjectures/Treewidth.lean).
 
-## 26. Known, not formalized
+## 26. Standard measures of expansion
+
+The condition in 11.1 is not one of the usual measures of expansion. Here we compare compatibility with the usual ones. The results are formalized in
+[`ExpansionMeasures.lean`](../HedetniemiCompatible/ExpansionMeasures.lean), except where we say otherwise. We did not find them in the literature.
+
+Let `G` have `N` vertices, no isolated vertices, and `χ = χ(G)`. The random walk on `G` goes from a vertex to a random neighbour. Its eigenvalues are those of the normalised
+adjacency matrix `D^{-1/2} A D^{-1/2}`. Let `1 = λ₁ ≥ λ₂ ≥ … ≥ λ_N` be these eigenvalues. For a `d`-regular graph they are the eigenvalues of `A`, divided by `d`. The conductance is the
+minimum of `e(S, V∖S)/vol(S)` over the sets with `0 < vol(S) ≤ vol(V)/2`, where `vol` is the sum of the degrees. `N_G(A)` is the set of all vertices with a neighbour in `A`.
+
+| Measure | Sufficient | Not sufficient, for each large `χ` and each `ε > 0` |
+|---|---|---|
+| all `\|λ_i\|`, `i ≥ 2` | `≤ 1/(χ - 2)` (26.3) | `≤ 1/(χ - 2) + ε` (26.6) |
+| second eigenvalue `λ₂` (spectral gap `1 - λ₂`) | `≤ 0` (26.8) | `≤ ε` (26.6) |
+| conductance | | `≥ (1 - ε)/2` (26.6) |
+| vertex expansion | `\|N_G(A)\| ≥ (1 - 1/(χ-1)) N` if `\|A\| ≥ N/(χ-1)` (26.2) | the same with an error `εN` in both places (26.6) |
+| `(p, β)`-bijumbled | `(χ - 1) β ≤ p N` (26.4) | |
+| least eigenvalue | | Hoffman's bound, for suitable weights on the edges, is equal to `χ` (26.7; for arbitrarily large `χ`) |
+
+So a bound for both ends of the spectrum is needed, and for large `χ` the constant `1/(χ - 2)` is exact. By Hoffman's bound we always have `|λ_N| ≥ 1/(χ - 1)`.
+
+**26.1 Theorem, expansion at the exact threshold.** Let `χ(G) = n + 1`, `n ≥ 1`. Let `μ` be a probability weight with `μ(v) > 0` for all `v`. Suppose that there are no sets `A`, `B` without edges between them such that
+`μ(A) ≥ 1/n` and `μ(B) > 1/n`. Then `G` is compatible.
+
+In 11.1 also the pairs with `μ(A) = μ(B) = 1/n` had to be joined. On the other hand, there `μ` may be zero at some vertices. Here this is not possible: let `G` be incompatible and contain `K_n` (13.3), and
+let `μ` be uniform on `K_n`.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/TouchingSharp.lean)). We colour `K_n^G`. If some colour class of `f : V(G) → [n]` has weight more than `1/n`, give `f` this colour. Otherwise all
+classes have weight exactly `1/n`. Call `f` balanced in this case. Let `f ~ g` in `K_n^G`. Then there is no edge between `f⁻¹(c)` and `g⁻¹(c)`, for each `c`. So if one of `f`, `g` is balanced, then the other one is
+too, and if neither is, they have different colours. Let `f` be balanced. The set `B` of the vertices without neighbours in `f⁻¹(c)` has weight at most `1/n`. It contains `g⁻¹(c)`, which has weight `1/n`. As `μ > 0`, we have
+`g⁻¹(c) = B`. So `g` is determined by `f`, and the balanced maps induce a matching. It can be coloured with two colours. (For `n = 1` there is only one map.) ∎
+
+**26.2 Corollary, vertex expansion.** Let `χ(G) = n + 1`. Then `G` is compatible if one of the following is true.
+1. `|N_G(A)| ≥ (1 - 1/n) N` for each set `A` with at least `N/n` vertices.
+2. `|N_G(A)| ≥ (n - 1)|A|` for each set `A` with exactly `⌈N/n⌉` vertices.
+
+*Proof.* 1. If there is no edge between `A` and `B` and `|A| ≥ N/n`, then `|B| ≤ N - |N_G(A)| ≤ N/n`. Use 26.1 with uniform `μ`. 2. Let `|A| ≥ N/n`, and take `A' ⊆ A` with `⌈N/n⌉` vertices. Then
+`|N_G(A)| ≥ (n - 1)|A'| ≥ (n - 1)N/n`. Use 1. ∎
+
+**26.3 Theorem, spectral gap.** Let `χ(G) ≥ 3`. If `|λ_i| ≤ 1/(χ(G) - 2)` for all `i ≥ 2`, then `G` is compatible. In particular this holds if `G` is `d`-regular and all eigenvalues of `A`, except one
+copy of `d`, have absolute value at most `d/(χ(G) - 2)`.
+
+More generally, we may take any symmetric matrix `W` with `W(u, v) = 0` for non-adjacent `u`, `v` and with positive row sums, in place of `A`.
+
+This improves 11.2: the graph need not be regular, and equality is allowed.
+
+*Proof.* Let `n = χ(G) - 1`, `λ = 1/(n - 1)` and `μ = vol/vol(V)`. By the expander mixing lemma for the normalised matrix ([GraphCity](../graph_city/GraphCity/Spectral/WalkMixing.lean); see Chung 1997) sets `A`, `B` with weights `α`, `β` and no edge
+between them satisfy `αβ ≤ λ √(α(1-α)β(1-β))`. So `α/(1-α) · β/(1-β) ≤ 1/(n-1)²`. If `α ≥ 1/n`, then `α/(1-α) ≥ 1/(n-1)`, so `β/(1-β) ≤ 1/(n-1)` and `β ≤ 1/n`. Use 26.1. ∎
+
+**26.4 Corollary, bijumbled graphs** (Thomason 1987; see Krivelevich–Sudakov 2006). Let `χ(G) = n + 1` and `p > 0`. Suppose that `|e(A, B) - p|A||B|| ≤ β √(|A||B|)` for all sets `A`, `B` of vertices. If `nβ ≤ pN`, then `G` is compatible.
+
+*Proof.* If `e(A, B) = 0`, then `p √(|A||B|) ≤ β ≤ pN/n`. So `|A| ≥ N/n` and `|B| > N/n` is impossible. Use 26.1. ∎
+
+**26.5 Theorem, blowups around a clique.** Let `H` be a connected graph with an `n`-clique, `n ≥ 2`, and `ε > 0`. There is a graph `G`, which is a blowup of `H` by independent sets, such that
+1. each `λ_i`, `i ≥ 2`, is within `ε` of `0` or of `-1/(n - 1)`;
+2. any two sets with at least `(1/n + ε)N` vertices are joined by an edge.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Spectral/CliqueBlowup.lean)). Let `K` be the clique and `q ∈ K`. Let `t(x) = 0` for `x ∈ K`, and otherwise let `t(x)` be the distance to `q`. So each `x ∉ K` has a neighbour with a smaller
+value. Replace `x` by an independent set of size `M^{T - t(x)}`, where `T = max t` and `M` is large.
+
+1. An eigenvector for an eigenvalue `θ ≠ 0` is constant on the classes. So it gives a function `g ≠ 0` on `H` with `Σ_{y ~ x} δ^{t(y)} g(y) = θ D(x) g(x)` and `Σ_x δ^{t(x)} D(x) g(x) = 0`, where `δ = 1/M` and
+`D(x) = Σ_{y ~ x} δ^{t(y)}`. Suppose that for a sequence `δ → 0` there are such `θ` with `|θ| > ε` and `|θ + 1/(n-1)| > ε`. We may assume that `max|g| = 1`, and that `g` and `θ` converge. In the limit we have
+`Σ_{y ∈ K, y ≠ x} g(y) = θ(n - 1)g(x)` for `x ∈ K`, and `Σ_{x ∈ K} g(x) = 0`. So `(θ + 1/(n-1)) g(x) = 0`, and `g = 0` on `K`. For `x ∉ K` almost all the weight of the neighbours is on those with
+the smallest value of `t`, which is less than `t(x)`. By induction on `t(x)` we get `g(x) = 0`. This contradicts `max|g| = 1`.
+
+2. At most `|H|M^{T-1}` vertices are not above `K`, and `N ≥ nM^T`. So for large `M` such a set has vertices above two different vertices of `K`. Hence two such sets have vertices above different vertices of `K`, which are adjacent. ∎
+
+**26.6 Theorem, the bounds are sharp.** For all large `χ` and all `ε > 0` there is an incompatible graph `G` with `χ(G) = χ` such that
+1. each `λ_i`, `i ≥ 2`, is within `ε` of `0` or of `-1/(χ - 2)`; so `|λ_i| ≤ 1/(χ - 2) + ε`, and `λ₂ ≤ ε`;
+2. the conductance is at least `(1 - ε)/2`;
+3. any two sets with at least `(1/(χ - 1) + ε)N` vertices are joined by an edge; so `|N_G(A)| > (1 - 1/(χ - 1) - ε)N` for each such set `A`.
+
+*Proof.* Let `n = χ - 1`. By 13.3 there is an incompatible critical graph `H` with `χ(H) = n + 1` which contains `K_n`. Critical graphs are connected. Take `G` from 26.5. The projection `G → H` and an embedding `H → G` show that `χ(G) = χ(H)`, and
+that `G` is incompatible, by 2.4. This gives 1 and 3. For 2, let `S` have the weight `σ ≤ 1/2`. By the one-sided mixing lemma `e(S, V∖S) ≥ (1 - λ₂)(1 - σ) vol(S) ≥ (1 - ε)/2 · vol(S)`. This is the easy
+part of Cheeger's inequality. ∎
+
+These graphs are not regular. We do not know whether `d/(χ - 2)` is the exact constant for regular graphs.
+
+**26.7 Theorem, the least eigenvalue is not sufficient.** There are vertex-transitive incompatible graphs `G` with arbitrarily large `χ(G)` which have a symmetric nonnegative weight on the edges with all row sums equal to
+`χ(G) - 1` and least eigenvalue `-1`.
+
+So Hoffman's bound `1 - λ_max/λ_min` for this weighted adjacency matrix is equal to `χ(G)`. This is the largest possible value.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Spectral/HoffmanTight.lean)). Let `r = 5` and `η = 1/(r - 1)`. *First step:* for some `m`, `D` there are `s_1, …, s_D ∈ Γ = (ℤ/2)^m` such that no five of them, with repetitions, have sum `0`, and such that
+`Σ_k ψ(s_k) ≥ -ηD` for each character `ψ` of `Γ`. We take them at random (compare Alon–Roichman 1994). Among five indices one occurs an odd number of times, so the sum is `0` with probability `2^{-m}`. By the exponential
+moment method and `cosh η ≤ e^{η²/2}`, the second condition fails for a given `ψ ≠ 1` with probability at most `e^{-η²D/2}`. Take `D = Cm` with `Cη² ≥ 4` and `m` large. Then `D⁵ 2^{-m} + 2^m e^{-η²D/2} < 1`.
+
+*Second step:* let `F` be the graph on `Γ × [r]` in which `(a, i)` and `(a + s_k, j)` are adjacent for `i ≠ j` and all `k`. It has no closed walk of length 5. Let `G = F[K_q]`. The colours `(i, x) ∈ [r] × [q]` show `χ(G) ≤ rq`. Give the edges of the cliques `K_q` weight 1, and the edges
+between `(a, i)` and `(a + s_k, j)` weight `1/D` for each `k`. The row sums are `(q - 1) + (r - 1)q = rq - 1`. For a function `f` on `V(G)` let `F_i(a)` be the sum of `f` over the clique of `(a, i)`, and let `Y_i(ψ) = Σ_a ψ(a)F_i(a)`. By Parseval's identity
+
+`|Γ| · (Σ f² + Σ w(u, v)f(u)f(v)) = Σ_ψ (Σ_i Y_i(ψ)² + c_ψ Σ_{i ≠ j} Y_i(ψ)Y_j(ψ))`, where `c_ψ = (1/D) Σ_k ψ(s_k) ∈ [-1/(r-1), 1]`.
+
+The sum over `i ≠ j` is at least `-Σ Y_i²` and at most `(r - 1) Σ Y_i²`. So all terms on the right are nonnegative, and the least eigenvalue is at least `-1`. By Hoffman's bound `χ(G) = rq`. For `q ≥ 2|V(F)| + 3` we have
+`rq - 1 ≥ 4q + 2|V(F)| + 2`, and `G` is incompatible by 13.1. ∎
+
+Let `χ_vec` be the vector chromatic number of Karger, Motwani and Sudan, and let `ϑ̄` be Lovász's function `ϑ` of the complement. We have `χ_vec ≤ ϑ̄ ≤ χ_f ≤ χ_c ≤ χ`. In 26.7 all of them are equal to `χ`. This is stronger than 25.9. In Lean we
+prove it for `χ_vec`. For comparison: `ϑ̄(G × H) = min(ϑ̄(G), ϑ̄(H))` (Godsil–Roberson–Šámal–Severini 2016), and the same holds for `χ_vec`
+(Godsil–Roberson–Rooney–Šámal–Varvitsiotis 2020). So if `χ(G × H) < min(χ(G), χ(H))` for such a graph `G`, then
+`ϑ̄(H) ≤ χ(G × H) < χ(H)`.
+
+**26.8 Remark (not formalized).** If `λ₂ ≤ 0`, then `G` is compatible: by a theorem of Smith (1970) a graph without isolated vertices whose adjacency matrix has only one positive eigenvalue is complete multipartite. So it contains
+`K_χ`. (The matrices `A` and `D^{-1/2}AD^{-1/2}` have the same number of positive eigenvalues.) By 26.6 no bound `ε > 0` is sufficient.
+
+## 27. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
@@ -1336,12 +1440,12 @@ So the largest clique minor has at most `χ + 2` vertices in these graphs. We do
   larger than `n` whose product has chromatic number at most 4. The preprint gives no numbers of vertices, so it does not
   change the bounds in 24.12.
 
-## 27. Open here
+## 28. Open here
 
 Conjectures with a Lean statement and partial results are in
 [`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,
 Kneser graphs with fixed `k`, independence number two, pinning, the number of vertices and edges, and
-tree-width.
+tree-width. For expansion see the question after 26.6.
 
 The sufficient conditions and those of Section 5 do not meet: we have no structural
 characterization.
@@ -1351,6 +1455,7 @@ characterization.
 * M. O. Albertson, K. L. Collins, *Homomorphisms of 3-chromatic graphs*, Discrete Math. 54 (1985) 127–132.
 * M. O. Albertson, J. P. Hutchinson, *The three excluded cases of Dirac's map-color theorem*, Ann. New York Acad. Sci. 319 (1979)
   7–17.
+* N. Alon, Y. Roichman, *Random Cayley graphs and expanders*, Random Structures Algorithms 5 (1994) 271–284.
 * B. Andrásfai, P. Erdős, V. T. Sós, *On the connection between chromatic number, maximal clique and minimal degree of a graph*,
   Discrete Math. 8 (1974) 205–218.
 * A. E. Brouwer, *Some lotto numbers from an extension of Turán's theorem*, Math. Centr. report ZW152, Amsterdam (1981);
@@ -1358,6 +1463,7 @@ characterization.
 * S. A. Burr, P. Erdős, L. Lovász, *On graphs of Ramsey type*, Ars Combin. 1 (1976) 167–190.
 * I. Broere, M. D. V. Matsoha, *Applications of Hajós-type constructions to the Hedetniemi
   conjecture*, J. Graph Theory 85 (2017) 585–594.
+* F. R. K. Chung, *Spectral graph theory*, CBMS Regional Conf. Ser. in Math. 92 (1997).
 * G. A. Dirac, *A property of 4-chromatic graphs and some remarks on critical graphs*, J. London Math. Soc. 27 (1952)
   85–92.
 * G. A. Dirac, *Map colour theorems*, Canad. J. Math. 4 (1952) 480–490.
@@ -1374,17 +1480,25 @@ characterization.
 * R. Fukasaku, M. Furuya, A. Higashitani, *An algebraic reduction of Hedetniemi's conjecture*,
   arXiv:1911.09799 (2019).
 * T. Gallai, *Kritische Graphen II*, Publ. Math. Inst. Hungar. Acad. Sci. 8 (1963) 373–395.
+* C. Godsil, D. E. Roberson, R. Šámal, S. Severini, *Sabidussi versus Hedetniemi for three variations of the chromatic number*,
+  Combinatorica 36 (2016) 395–415; arXiv:1305.5545.
+* C. Godsil, D. E. Roberson, B. Rooney, R. Šámal, A. Varvitsiotis, *Vector coloring the categorical product of graphs*, Math.
+  Program. 182 (2020) 275–314; arXiv:1801.08243.
 * G. Hajós, *Über eine Konstruktion nicht n-färbbarer Graphen*, Wiss. Z. Martin-Luther-Univ.
   Halle-Wittenberg 10 (1961) 116–117.
 * C. C. Harner, R. C. Entringer, *Arc colorings of digraphs*, J. Combin. Theory Ser. B 13 (1972)
   219–225.
 * A. Gyárfás, T. Jensen, M. Stiebitz, *On graphs with strongly independent color-classes*, J. Graph Theory 46 (2004)
   1–14.
+* A. J. Hoffman, *On eigenvalues and colorings of graphs*, Graph Theory and its Applications (1970) 79–91.
+* D. Karger, R. Motwani, M. Sudan, *Approximate graph coloring by semidefinite programming*, J. ACM 45 (1998) 246–265.
 * W. H. Kautz, R. C. Singleton, *Nonrandom binary superimposed codes*, IEEE Trans. Inform. Theory 10 (1964)
   363–377.
 * J. Körner, C. Pilotto, G. Simonyi, *Local chromatic number and Sperner capacity*, J. Combin. Theory Ser. B 95 (2005)
   101–117.
 * D. Kőnig, *Gráfok és mátrixok*, Mat. Fiz. Lapok 38 (1931) 116–119.
+* M. Krivelevich, B. Sudakov, *Pseudo-random graphs*, More Sets, Graphs and Numbers (2006) 199–262; arXiv:math/0503745.
+* L. Lovász, *On the Shannon capacity of a graph*, IEEE Trans. Inform. Theory 25 (1979) 1–7.
 * L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
   319–324.
 * J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.
@@ -1396,6 +1510,8 @@ characterization.
 * Y. Shitov, *Counterexamples to Hedetniemi's conjecture*, Ann. of Math. 190 (2019) 663–667.
 * G. Simonyi, G. Tardos, *Local chromatic number, Ky Fan's theorem, and circular colorings*, Combinatorica 26 (2006)
   587–626.
+* J. H. Smith, *Some properties of the spectrum of a graph*, Combinatorial Structures and their Applications (1970) 403–406.
+* A. Thomason, *Pseudo-random graphs*, Ann. Discrete Math. 33 (1987) 307–331.
 * C. Tardif, M. Wrochna, *Hedetniemi's conjecture and strongly multiplicative graphs*, SIAM J.
   Discrete Math. 33 (2019) 2218–2250, arXiv:1808.04778.
 * C. Tardif, *The chromatic number of the product of 5-chromatic graphs can be 4*,

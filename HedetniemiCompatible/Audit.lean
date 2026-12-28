@@ -12,6 +12,7 @@ import HedetniemiCompatible.Conjectures.Pinning
 import HedetniemiCompatible.Conjectures.Treewidth
 import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
+import HedetniemiCompatible.ExpansionMeasures
 import HedetniemiCompatible.ExplicitIncompatible
 import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible
@@ -499,3 +500,54 @@ open HedetniemiCompatible
 
 /-- info: 'HedetniemiCompatible.Conjectures.not_treewidthStatement_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.not_treewidthStatement_two
+
+/-- info: 'GraphCity.Touching.colorGraph_colorable_of_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Touching.colorGraph_colorable_of_weight_le
+
+/-- info: 'GraphCity.WalkMixing.abs_cut_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.WalkMixing.abs_cut_sub_le
+
+/-- info: 'GraphCity.WalkMixing.le_cut_compl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.WalkMixing.le_cut_compl
+
+/-- info: 'GraphCity.WalkMixing.vol_le_of_cut_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.WalkMixing.vol_le_of_cut_eq_zero
+
+/-- info: 'GraphCity.CliqueBlowup.exists_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.CliqueBlowup.exists_blowup
+
+/-- info: 'GraphCity.RandomCayley.exists_generators' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.RandomCayley.exists_generators
+
+/-- info: 'GraphCity.HoffmanTight.IsHoffmanWeight.le_of_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.HoffmanTight.IsHoffmanWeight.le_of_colorable
+
+/-- info: 'GraphCity.HoffmanTight.exists_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.HoffmanTight.exists_tight
+
+/-- info: 'HedetniemiCompatible.compatible_of_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_weight_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_card_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_neighbors
+
+/-- info: 'HedetniemiCompatible.compatible_of_expansion_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_expansion_factor
+
+/-- info: 'HedetniemiCompatible.compatible_of_walkEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_walkEigenvalue
+
+/-- info: 'HedetniemiCompatible.compatible_of_walkEigenvalue_adjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_walkEigenvalue_adjMatrix
+
+/-- info: 'HedetniemiCompatible.compatible_of_spectralBound_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_spectralBound_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_bijumbled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_bijumbled
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_expander' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_expander
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_hoffman' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_hoffman
