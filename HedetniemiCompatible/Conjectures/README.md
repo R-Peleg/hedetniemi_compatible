@@ -54,7 +54,8 @@ all `j ≥ 64 |V(G)|^3` (22.3). For `χ(G) = 5` the least such `j_0` satisfies `
 
 ## Kneser graphs with fixed `k`: [Kneser.lean](Kneser.lean)
 
-* True for `k = 1`, and for `k = 2` with all `m` (18.1).
+* True for `k = 1`, and for `k = 2` with all `m` (18.1). For `k = 2` even all induced subgraphs with the same chromatic number are
+  compatible (27.10).
 * If `K(m, k)` is compatible, so is `K(t, k) ∨ K_{m-t}` for `2k ≤ t ≤ m`. For `t = 2k + 3` and large `m`
   this consequence is true by 17.3, although `K(2k + 3, k)` is incompatible for large `k`.
 * What fails for `k ≥ 3`: in 18.1 the colour classes which are not stars are small, and larger ones
@@ -92,7 +93,8 @@ All eigenvalues of the random walk on `G`, except the trivial one, being at most
 
 ## Not formalized
 
-* **Random graphs (note, Conjecture 1).** `G(N, 1/2)` is compatible with probability tending to 1.
+* **Random graphs (note, Conjecture 1).** `G(N, 1/2)` is compatible with probability tending to 1. For sparse random graphs with a
+  prescribed chromatic number this is true (27.6), but the proof needs that `χ(G)` stays bounded.
 * **Generation (note, Conjecture 6).** Let `𝓒` be the smallest class of `5`-chromatic graphs which
   contains every `5`-chromatic `G` with `χ(Γ_{4k+1}(G)) ≤ 2^k` for some `k`, contains every Hajós sum of
   a member with a `5`-critical graph, and contains `G'` if `G ∈ 𝓒`, `G' → G` and `χ(G') = 5`. Then every

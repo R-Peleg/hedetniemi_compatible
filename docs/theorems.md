@@ -438,7 +438,8 @@ independence number less than `|F|/5`. Let `q = ⌊n/5⌋ + 1`. An `n`-colouring
 **14.1 [note, 6.1].** None of the following implies compatibility.
 * `G` is critical and `ω(G) = χ(G) - 1`, by 13.3.
 * `χ(G) = n`, for any fixed `n ≥ 5`, and odd girth larger than any prescribed bound: take the Kneser
-  graphs of 12.2, whose colourings of 12.1 exclude short odd closed walks.
+  graphs of 12.2, whose colourings of 12.1 exclude short odd closed walks. By 27.4 this is also true for
+  the girth.
 * Equality in Lovász's topological bound: it holds for Kneser graphs. (The bound itself is not
   formalized.)
 
@@ -695,6 +696,8 @@ at least five members.* Suppose not. Let `s₁` colour classes be stars, and cho
 i.e. `t² - 9t + 24 ≤ 0`. This has no real solution.
 
 So the value on a class as in (b) is a selector at level `m - 3` (15.2). Now use 15.1 and 15.4. ∎
+
+In 27.10 we determine which induced subgraphs of `K(m, 2)` have chromatic number `m - 2`, and show that all of them are compatible.
 
 ## 19. Which Hajós sums are compatible?
 
@@ -1420,7 +1423,179 @@ prove it for `χ_vec`. For comparison: `ϑ̄(G × H) = min(ϑ̄(G), ϑ̄(H))` (G
 **26.8 Remark (not formalized).** If `λ₂ ≤ 0`, then `G` is compatible: by a theorem of Smith (1970) a graph without isolated vertices whose adjacency matrix has only one positive eigenvalue is complete multipartite. So it contains
 `K_χ`. (The matrices `A` and `D^{-1/2}AD^{-1/2}` have the same number of positive eigenvalues.) By 26.6 no bound `ε > 0` is sufficient.
 
-## 27. Known, not formalized
+## 27. Results from the notes in `elazarg/fresh`
+
+This section formalizes what is new for us in two notes from the repository [`elazarg/fresh`](https://github.com/elazarg/fresh), commit `cdb07b9`: `algebra/hedetniemi/NOTES.md` ("N") and
+`algebra/hedetniemi/CLASSIFICATION.md` ("C"). They were written by a language model. We have checked the proofs, and several statements here are stronger than in the notes. Where the notes
+only repeat known facts or theorems of the sections above, we do not repeat them: the test with `K_n^G`, products and monotonicity, `χ ≤ 4`, Turzík's condition, weights (11.1), the spectral bound,
+joins of graphs with `χ ≤ 3`, and `K(m, 2)` (Section 18).
+
+We do not formalize the computer search in Section 8 of N, and the algorithms and their implementation in Sections 2 and 6 of C.
+
+| | Statement | Lean | Changes |
+|---|---|---|---|
+| 27.1 | Reduction to lists on `G - T` (N 3) | [`Lists.lean`](../HedetniemiCompatible/Lists.lean) | any frozen set `T`; condition with degrees |
+| 27.2 | Joins with a partial selector (N 2) | [`Joins.lean`](../HedetniemiCompatible/Joins.lean) | selectors at any level instead of `χ = 4` |
+| 27.3 | Walks of length 5 and 7, local obstruction (N 5, 6) | [`Obstructions.lean`](../HedetniemiCompatible/Obstructions.lean) | |
+| 27.4 | Replacing vertices by sets, large girth (N 4) | [`Obstructions.lean`](../HedetniemiCompatible/Obstructions.lean) | |
+| 27.5 | Compatible graphs without compatible critical subgraphs (N 1) | [`CriticalSubgraphs.lean`](../HedetniemiCompatible/CriticalSubgraphs.lean) | every incompatible graph gives an example |
+| 27.6 | Random graphs of large girth (N 4) | [`RandomGraphs.lean`](../HedetniemiCompatible/RandomGraphs.lean) | explicit constants |
+| 27.7 | Criterion with `q` linear orders (C 2) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | |
+| 27.8 | Criterion with trees (C 1) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | the tree need not be reduced |
+| 27.9 | Partners with at most `b^n` vertices, `b < q` (C 3) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | smaller `b` |
+| 27.10 | Subgraphs of `K(m, 2)` (C 5) | [`KneserDeletions.lean`](../HedetniemiCompatible/KneserDeletions.lean) | no case check for small `m`; touching family |
+| 27.11 | Small tests do not detect compatibility (C 4) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | any `X` with `χ(X) ≥ 5`; not connected or regular |
+
+In this section `χ(G) = n + 1` or `χ(G) = q + 1`. We say that `G` is *persistent at `q`* if `χ(G × H) > q` for all finite `H` with `χ(H) > q`. By 2.2 `G` is compatible iff it is persistent at
+`χ(G) - 1`. The advantage of this notion is that it passes from `G` to `G'` if `G → G'`, without a condition on `χ(G')`.
+
+**27.1 Reduction to lists.** Let `χ(G) = n + 1` and let `T` be frozen (Section 7), for example the set of all vertices in `n`-cliques.
+1. `G` is compatible iff for every `d : T → [n]` the maps `f` which extend `d`, and for which no edge that meets `T` is monochromatic, induce an `n`-colourable subgraph of `K_n^G`.
+2. For a proper colouring `d` of `G[T]` let `L_d(x)` be the set of the colours which `d` does not use on the neighbours of `x` in `T`. Then `G` is compatible if for each `d` each component `C` of `G - T` satisfies one of the
+   following: `C` is bipartite; all `L_d(x)`, `x ∈ C`, have at most two elements; their union has at most three elements; `|L_d(x)| ≥ deg_C(x)` for all `x ∈ C`; or `C` has a family of pairwise touching sets such that each map with values in
+   the lists is constant on one of them.
+
+*Proof.* 1. `G` is compatible iff there is no proper `n`-colouring `φ` of any `G × H` with `H` connected and `χ(H) > n`. In such a colouring the vertices over `T` have fixed colours `d`. So all maps `φ(·, h)` are in the set for `d`, and
+they give a homomorphism from `H` to the subgraph which it induces. 2. `d` is a proper colouring, and `φ(x, h) ∈ L_d(x)` for all `h`. As `χ(G) > n`, `G - T` has no proper colouring from the lists `L_d`, so there is a component `C` which has
+none. But each of the conditions gives such a colouring of `C` from `φ`. If `C` is bipartite, use the values over the two ends of an edge of `H`. If the lists have at most two elements, take a closed walk of odd length in `H`, and for each `x` the more frequent colour of `φ(x, ·)` on it. If two adjacent vertices
+had the same colour, then it would occur over both ends of some step of the walk. If there are at most three colours, use 3.1. For the condition with degrees use the lifting theorem behind 10.1. The last condition is as in 6.2. ∎
+
+**27.2 Joins.** A *partial selector* for `H` at level `b` chooses for some maps `f : V(H) → [N]` a value of `f`, such that co-proper maps never get the same value, and such that of two co-proper maps with at most `b` values in total one gets a
+value. If `G` has a selector (Section 15) at level `a` and `H` has a partial selector at level `b`, then `G ∨ H` has a selector at level `a + b + 1`. So `G ∨ H` is compatible if this holds for `a = χ(G) - 1` and `b = χ(H) - 1`.
+
+Robust graphs (6.3) and graphs with a touching family (6.2) have partial selectors. Graphs with `χ = 4` have selectors (Section 16). So `G ∨ H` is compatible if `χ(G) = 4` and `H` satisfies the condition of 11.1, for example.
+
+*Proof.* Let `F` be a map on `V(G) ∪ V(H)`. If `F(x) = F(y) = c` for some `x ∈ V(G)`, `y ∈ V(H)`, then choose `c`. Otherwise choose the value for `F|H`, if there is one, and the value of the selector for `F|G` if not. Let `F`, `F'` be
+co-proper. If `F` gets a common value `c`, then `F'` does not have the value `c`, since every vertex of `G` is adjacent to `y`, and every vertex of `H` to `x`. So `F'` does not get `c`. In the other case the two maps have
+no common values, on `G` and `H`. If one gets its value from `G` and one from `H`, then the values are different, as `F(x) ≠ F'(y)`. If both get it from `H`, use the partial selector. If both get it from `G`, then `F|H` and `F'|H` have together at least `b + 1` values. None of them
+occurs in `F|G` or `F'|G`. So these two maps have at most `a` values, and the selector gives different ones. ∎
+
+**27.3 Walks and local obstructions.** Let `G` be compatible with `χ(G) = n + 1`.
+1. If `n ≥ 5`, then in every colouring with at most `⌊n²/4⌋` colours the ends of some walk of length 5 have the same colour.
+2. If `n ≥ 4`, then in every colouring with at most `n + 1` colours the ends of some walk of length 7 have the same colour.
+3. Let the vertices be divided into `p` classes. For the class `i` let `D_i` be the set of the ends of walks of length 2 which begin in it. Then it is not possible that each `G[D_i]` has a proper colouring with `b_i` colours, of which at most `a_i`
+   occur on vertices with a neighbour outside `D_i`, and `a_i + max(b_i, p - 1) + 2 ≤ n` for all `i`.
+
+For all `n ≥ 5` and odd `ℓ` there are incompatible graphs with `χ = n` which have a colouring with `n` colours such that no walk of length `ℓ` has ends of the same colour. So we cannot use longer walks in place of 5 and 7 to get a condition which is also sufficient.
+
+Part 1 contains the theorem of Wrochna (arXiv:2012.13558), with `mq` colours, where `m ≥ q + 1` and `m + q + 1 ≤ n`. Part 2 improves 5.1, where the length depends on the number of colours. Part 3 is a variant of the argument of Shitov, see Zhu 2025, Theorem 3.6.
+
+*Proof* ([walks](../graph_city/GraphCity/Coloring/WideWalks.lean), [local](../graph_city/GraphCity/Coloring/LocalObstruction.lean)). Let `Ψ` be a proper `n`-colouring of `K_n^G`. We can assume that `Ψ(f)` is a value of `f`. We say that it *wins* on `f`. Let `N(Y)` be the set of the vertices with a neighbour in `Y`.
+
+*Unique winners.* Let `N(Y)` be independent and let `t` be a colour. Then at most one colour `b` wins on some `f` without the value `t` and with `f⁻¹(b) ⊆ Y`. For let `g_b` be `t` on `N(Y)` and `b` elsewhere. Then `f` and `g_b` are co-proper, so `t` wins on
+`g_b`. But `g_b` and `g_{b'}` are co-proper for `b ≠ b'`.
+
+*1.* Let `S_1, …, S_m` be the classes, `m = pr` with `p + r = n`. Then `N(N(S_i))` is independent. Let `B_i(t)` be the unique winner for `Y = N(S_i)`. For a random `p`-set `P` of colours the expected number of pairs `(i, t)` with `t, B_i(t) ∈ P` is `mp(p-1)/(n-1)`. This is
+more than `m` and more than `p(p - 1)`. So for some `P` there are `p` indices `i`, and for each a pair `(i, t_i)`, such that the `t_i` are not all equal. Divide the classes into `p` groups of `r`, with one of these indices in each. By Hall's theorem the groups can be named by the elements of `P` such that the group
+of `i` is not named `t_i`. This is a map `f : V → P`. Let `a` win on `f`, let `X` be the union of the group `a`, and `t = t_i` for its index. Let `g` be `a` outside `N(X)`. On `N(X)` let `g` have the `r` colours outside `P`, one on `N(S_j)` for each `j` in the group, and not `B_j(t)`.
+This is possible by Hall's theorem, as `B_i(t) ∈ P`. Now `f` and `g` are co-proper, so the winner on `g` is `B_j(t)` for some `j`, a contradiction.
+
+*2.* It is enough to consider `n = 4` and five colours, as for larger `n` we can use 1. Now `N(N(N(S_i)))` is independent. Divide the classes into two pairs and one single class, and give them different colours. Let `a` win, and let `t` be the unused colour. If the block `X` of `a` is a single class, let `h_b` be `b` on `N(N(X))`
+and `t` elsewhere, for the two other colours `b`. By the map which is `t` on `N(X)` and `a` elsewhere, `b` wins on `h_b` for both `b`, against uniqueness. So a pair always wins. For a given pair and winner the colour `t` is unique. This contradicts the number of possible assignments of colours.
+
+*3.* Let `f` have different values on the classes, let `a` win, and let `i` be its class. Take a set `P ∌ a` of `max(b_i, p - 1)` colours which contains the colours of the other classes, and colour `G[D_i]` by elements of `P`. For each `t ≠ a` not used on the boundary of `D_i` let `g_t` be this colouring on `D_i` and `t` elsewhere.
+These maps are pairwise co-proper, so they have different winners. If `t ∈ P`, the winner is in `P`. If `t ∉ P`, then `f` does not have the value `t`, so `t` does not win, and again the winner is in `P`. But there are at least `n - 1 - a_i > |P|` colours `t`. ∎
+
+**27.4 Replacing vertices by sets.** Let `X` be a graph. Suppose that `G` has nonempty sets `B_x`, `x ∈ V(X)`, such that for each edge `xy` of `X` any sets `S ⊆ B_x`, `T ⊆ B_y` with `|S| ≥ |B_x|/q` and `|T| ≥ |B_y|/q` are joined by an edge.
+1. If `X` is compatible and `χ(X) = χ(G) = q + 1`, then `G` is compatible.
+2. For each finite `X` and each `g` there is a finite graph `G` without cycles of length at most `g` such that `χ(G × H) = χ(X × H)` for all `H`. So `χ(G) = χ(X)`, and `G` is compatible iff `X` is.
+3. So for each `n ≥ 5` there are incompatible graphs with chromatic number `n` and arbitrarily large girth.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Extremal/SparseReplacement.lean)). 1. Let `φ : G × H → K_q`, and let `ψ(x, h)` be a most frequent value of `φ(·, h)` on `B_x`. It occurs at least `|B_x|/q` times. If `xy` and `hh'` are edges, then there is an edge between a vertex `a ∈ B_x` with `φ(a, h) = ψ(x, h)` and a vertex `b ∈ B_y` with
+`φ(b, h') = ψ(y, h')`. So `ψ` is a proper colouring of `X × H`. 2. Replace the vertices of `X` by large sets, take random sparse bipartite graphs for the edges, and delete a vertex from each short cycle. Use this with `q = |X|`. For the existence of a homomorphism `G → K` in place of products this is the sparse incomparability lemma of Nešetřil and Rödl (1989). ∎
+
+**27.5 Compatible graphs without a compatible critical subgraph.** If a subgraph with the same chromatic number is compatible, then `G` is compatible. The converse is false: for each `n ≥ 5` there is a finite connected compatible graph with `χ = n` all of whose `n`-critical subgraphs are incompatible.
+
+*Proof.* Let `A` be incompatible, `χ(A) = n + 1`, and let `B = K_n^A × K_{n+1}`. Then `χ(B) = n + 1`: if `B` had a colouring with `n` colours, then each `f ∈ K_n^A` would have a colour which occurs twice over it, and these colours are a proper colouring of `K_n^A`. And `B` is incompatible, as `A × B` is `n`-colourable. But `A ⊔ B` is compatible: suppose that `A × H` and `B × H`
+are `n`-colourable, but `H` is not. We may assume that `χ(H) = n + 1`. Then `H → K_n^A` and `H → K_{n+1}`, so `H → B`. So `H → B × H`, and `H` is `n`-colourable, a contradiction. A critical graph is connected, so a critical subgraph of `A ⊔ B` is a subgraph of `A` or `B`, and it is incompatible. Finally make `A ⊔ B` connected by adding edges which are bridges. This does not
+change the critical subgraphs, as they have no bridges ([GraphCity](../graph_city/GraphCity/Coloring/Bridge.lean)), and the graph stays compatible. ∎
+
+**27.6 Random graphs.** Let `G = G(N, D/N)` be the binomial random graph, `N → ∞`.
+1. Let `k ≥ 2` and `D ≥ 64k⁵`. Condition on `χ(G) = k` and on having no cycles of length at most `g`. Then `G` is compatible with probability tending to 1.
+2. Let `D ≥ 72q²`. Condition on having no cycles of length at most `g`. Then `G` is persistent at `q` with probability tending to 1.
+
+So incompatible graphs of large girth, which exist by 27.4, are rare for these measures.
+
+*Proof* ([1](../graph_city/GraphCity/Random/PartiteColoring.lean), [2](../graph_city/GraphCity/Random/JoinedSets.lean)). 1. We show that with high probability `G` is a replacement of `K_k` with parameter `q = k - 1`, and use 27.4. Let `p = D/N`, and let `M(π)` be the number of pairs of vertices with the same colour in `π`. Let `π₀` have classes of almost equal size, and `M₀ = M(π₀)`. By convexity
+`M(π) + k ≥ M₀`, and `M(π) + k ≥ M₀ + N²/(8k²)` if some class has at most `N/(2k)` elements. Suppose that `π` is proper, but its classes are not a replacement. Then there is a small class, or there are two sets of size at least `N/(2kq)` in different classes which are not joined. In both cases there are at least `M₀ - k + δN²` pairs which are not edges, where `δ = 1/(8k⁴)`.
+There are at most `k^N 4^N` choices. So the probability is at most `(1-p)^{M₀} 2^k (4k)^N e^{-δDN}`. On the other hand, by the inequality of Harris (1960) `π₀` is proper and there are no short cycles with probability at least `c(1-p)^{M₀}`, where `c > 0` does not depend on `N`. The quotient is at most `2^k 2^{-N}/c`.
+
+2. Two sets of at least `N/q` vertices contain disjoint sets with at least `N/(3q)` vertices. These are not joined with probability at most `e^{-DN/(9q²)} ≤ e^{-8N}`, and there are `4^N` pairs. By Harris' inequality there are no short cycles with probability at least `c > 0`. If all such sets are joined, then `G × H → K_q` gives `H → K_q`, by a most frequent colour for each `h`. ∎
+
+**27.7 Criterion with orders.** For a set `A` of vertices let `A°` be the set of vertices without a neighbour in `A`. Call `A` closed if `A°° = A`. Consider tuples `A = (A_1, …, A_q)` of closed sets which cover `V(G)`, ordered by inclusion of all `A_i`. Call a minimal such tuple *live* if `A° = (A_1°, …, A_q°)` also covers `V(G)`. Let `P` be the set of all live `A` and their opposites `A°`. Let `χ(G) = q + 1`.
+
+`G` is compatible iff `P` has `q` linear extensions such that for each live `A` we have `A° < A` in at least one of them.
+
+A closed cover is minimal iff each `A_i` is the closure of `A_i ∖ ⋃_{j≠i} A_j`. If the bipartite double cover of `G` has no induced matching with more than `b` edges, then there are at most `Σ_{j≤b} C(N, j)` closed sets, and `|P| ≤ 2(Σ_{j≤b} C(N, j))^q`. For fixed `b` and `q` this is a polynomial in the number `N` of vertices.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/CoverOrder.lean)). Suppose that there are such orders, and let `φ` be a colouring of `G × H` with `q` colours. For `h ∈ V(H)` let `B(h)` be the tuple of the closures of the colour classes of `φ(·, h)`. If `hh'` is an edge, then `B(h) ≤ B(h')°`. Choose a minimal cover `A(h) ≤ B(h)`. Then `A(h) ≤ A(h')°`, so `A(h)` is live. Colour `h` by an order in which
+`A(h)° < A(h)`. If `h` and `h'` had the same colour, then in this order `A(h)° < A(h) ≤ A(h')° < A(h') ≤ A(h)°`.
+
+Now let `G` be compatible. Join live covers `A`, `B` if `A ≤ B°`. This is symmetric, and there are no loops, as `G` is not `q`-colourable. The product of `G` and this graph `J` has a proper colouring: colour `(v, A)` with some `i` such that `v ∈ A_i`. So `J` has a colouring with `q` colours. For a colour `c` let `U` be the set of all tuples in `P` which are above a cover of colour `c`. If `A` has colour `c`, then
+`A ∈ U` and `A° ∉ U`. Take a linear extension in which the elements of `U` come last. ∎
+
+**27.8 Criterion with trees.** Let `χ(G) = q + 1`. Then `G` is compatible iff it arises as follows. Take a finite rooted tree in which each inner node has `q` children, numbered from 1 to `q`. Write a vertex at every inner node, and give each leaf one of `q` marks. A path to a leaf records `(x, i)` if it takes branch `i` at a node with the name `x`. For any two leaves with the same mark, also for a leaf and itself, choose `(x, i)` from the first and `(y, i)` from the
+second path, and insert the edge `xy`. Finally add any other edges.
+
+In a compatible graph we can prescribe the tree, for example such that each path contains all vertices.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/QueryTree.lean)). Let `φ` be a colouring of `G × H` with `q` colours. For `h ∈ V(H)` walk down the tree, and take branch `φ(x, h)` at a node named `x`. Give `h` the mark of the leaf. If `hh'` is an edge and the marks are equal, then for the edge `xy` we have `φ(x, h) = i = φ(y, h')`, a contradiction. For the other direction take a tree in which each path `P` contains all vertices, so that it is a
+map `f_P : V → [q]`. Join `P` and `Q` if `f_P` and `f_Q` are co-proper. The product of `G` and this graph is `q`-colourable, and there are no loops. So this graph has a colouring with `q` colours. These are the marks. ∎
+
+The number of the possible trees is not bounded by the theorem in a useful way: the tree in the proof has `q^N` leaves. So this is not a fast test.
+
+**27.9 Small partners.** Let `G` be incompatible, `χ(G) = q + 1` and `|V(G)| = N`. Then there is a graph `H` with `χ(H) = q + 1`, `χ(G × H) ≤ q` and at most `b^N` vertices, where `b = q(1 - (q-1)/q^{q-1})^{1/(q(2q-1))} < q`.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/PartnerSize.lean)). First replace `G` by a smallest induced subgraph `G'` with `G → G'`. Then no homomorphism `G' → G'` misses a vertex. So each vertex has at least two neighbours. For otherwise we could map it to another vertex, or we could map a component with a single edge to another edge.
+
+*Blocks.* A star block consists of `q` vertices with a common neighbour. A fold block is a vertex `v` with a nonempty set `Z ∌ v` of less than `q` vertices such that each neighbour of `v` has a neighbour in `Z`. Take as many disjoint blocks as possible, `s` say, let `W` be the set of their vertices, and `U` the set of the others. Each vertex has less than `q` neighbours in `U`. So at most `(q-1)|W|` vertices of `U` have a neighbour in `W`. For any other
+`v ∈ U`, some neighbour `y` of `v` has no other neighbour in `U`, or there would be another fold block. But `y` has another neighbour, so `y` has a neighbour in `W`, and `y` determines `v`. So there are at most `(q-1)|W|` such `v`. Hence `N ≤ (2q-1)|W| ≤ (2q-1)qs`.
+
+*Maps.* We call `f : V → [q]` bad for a star block if it has all `q` values on it, and bad for a fold block if it is constant on `Z` with a value different from `f(v)`. For each block at least a fraction `(q-1)/q^{q-1}` of the maps is bad. So at most `b^N` maps are not bad for any block. They induce a subgraph `J` of `K_q^G` which is not `q`-colourable: a map which is bad for a star block is isolated in `K_q^G`. For other maps, change `f(v)` to the value on `Z` for each fold
+block for which `f` is constant on `Z`. As each neighbour of `v` has a neighbour in `Z`, the neighbours of `f` are neighbours of the new map. So we have a homomorphism to `J`. Let `H` be a subgraph of `J` with `χ(H) = q + 1`. ∎
+
+**27.10 Subgraphs of `K(m, 2)`.** Let `m ≥ 5`. The vertices of `K(m, 2)` are the pairs of `m` points. Delete a set `D` of vertices, which we see as a graph on the `m` points. The following are equivalent.
+1. `D` is a disjoint union of paths and cycles of length at least 5. In other words, it has maximum degree at most 2 and no cycles of length 3 or 4.
+2. The remaining graph has chromatic number `m - 2`.
+3. It has chromatic number `m - 2` and is compatible.
+
+So all induced subgraphs of `K(m, 2)` with the same chromatic number are compatible, for example the stable Kneser graphs `SG(m, 2)`. They have touching families, so also their joins with the graphs in 27.2 are compatible.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/KneserDeletion.lean)). Let `F` be the complement of `D`. *2 ⇒ 1.* Let `R` be a set of `r` points. With `m - r` colours we can colour all edges of `F` which are not inside `R`, by a point outside `R`. If `D` contains a triangle, take it as `R`. If a point `v` has neighbours `a`, `b`, `c` in `D`, take `R = {v, a, b, c}`. All edges of `F` inside `R` are in the triangle `abc`, so one more colour is enough. If `D` contains a cycle `abcd`, take
+a fifth point `e` and `R = {a, b, c, d, e}`. The edges of `F` inside `R` are in the triangles `ace` and `bde`. In each case we need only `m - 3` colours.
+
+*1 ⇒ 3.* Call a set `X ⊆ E(F)` good if it contains two disjoint edges and a third edge, but is not a path `abcd` such that two of `ac`, `ad`, `bd` are in `F`. *Two good sets `A`, `B` contain disjoint edges `e ∈ A`, `e' ∈ B`:* suppose not, and let `ab, cd ∈ A` be disjoint. Then the edges of `B` are among `ac`, `ad`, `bc`, `bd`, and we can assume that `ac, bd ∈ B`. So the edges of `A` are among `ab`, `cd`, `ad`, `bc`. As `ad` and `bc` are disjoint, the third edge is `ad` in both sets, or
+`bc` in both. In the first case `A` is the path `badc`, and `bd`, `ac` are in `F`, a contradiction. The second case is similar.
+
+*In each colouring of `E(F)` with at most `m - 3` colours there is a good class:* suppose not. Take the centres of all classes which are stars, and let `R` be the set of all other points, `r = |R|`. The edges of `F` inside `R` have `t ≤ r - 3` colours, and each class is contained in a pair of edges, a triangle, or a path as above. We count the ordered pairs `(x, y)` in `R` with `xy ∈ F`. There are at most `6t` of them, and `r(r-1)` minus the sum of the `D`-degrees in `R`.
+* If there is a path class inside `R`, then `D` has at most one edge between its four vertices, so the sum of the `D`-degrees is at most `2 + 4(r - 4)`. We get `r² - 11r + 32 ≤ 0`, which is impossible.
+* If there is a triangle class inside `R`, then the sum is at most `4(r - 3)`. We get `(r - 5)(r - 6) ≤ 0`, so there is equality in all estimates. All classes are triangles, so all `F`-degrees in `R` are even, and the points outside the first triangle have two `D`-neighbours, both in this triangle. If `r = 6`, such a point has `F`-degree 3. If `r = 5`, let `u`, `w` be these two points. A `D`-neighbour of `u` has even `D`-degree, so it is also a neighbour of `w`. So `D` contains a cycle of length 4.
+* Otherwise `r(r - 1) - 2r ≤ 4(r - 3)`, so `r = 3` or `r = 4`. Then `D` contains a triangle, or a cycle of length 4 on `R`.
+
+So the good sets are a touching family for all colourings with `m - 3` colours. By 6.2 the graph is persistent at `m - 3`. ∎
+
+**27.11 Small tests do not detect compatibility.** Let `X` be a compatible graph with `χ(X) ≥ 5`, for example `K_k` with `k ≥ 5`. For all `t` and `g` there are a compatible graph `G₁` and an incompatible graph `G₂` with the following properties.
+* `χ(G₁) = χ(G₂) = χ(X)`, and there are no cycles of length at most `g`.
+* They have the same number of vertices, the same number of edges, and the same degree sequence.
+* Every graph `F` with at most `t` vertices has the same number of homomorphisms to `G₁` and `G₂`. It has the same number of copies in them, also as an induced subgraph.
+* For all these `F` we have `G₁ → F` iff `G₂ → F`, and `χ(G₁ × F) = χ(G₂ × F) = min(χ(X), χ(F))`.
+
+In particular, there is no bound for the size of `H` in 27.9 which only depends on `χ(G)`.
+
+*Proof* ([GraphCity](../graph_city/GraphCity/Coloring/BoundedTests.lean)). Let `χ(X) = q + 1`. *Step 1.* For each `s > q` there is a graph `A` with `χ(A) = s` which is not persistent at `q`. Take a graph with an `s`-colouring in which no walk of length `4s + 1` has ends of the same colour (Simonyi–Tardos, Gyárfás–Jensen–Stiebitz, see 5.1), and use the theorem of Tardif from 5.1. It needs `s ≤ 2^s`, but no relation between `s` and `q ≥ 4`.
+
+*Step 2.* If `Z × A → K` and `χ(A) > |K|^{|Z|}`, then `Z → K`. For colour each vertex of `A` by its map `Z → K`. Then two adjacent vertices have the same map, and it is a homomorphism. Let `χ(A)` be very large, and `X' = X × A`. Apply this to `Z = X` and to `Z = X × F`. So `χ(X') = χ(X)`, and for all `F` with at most `t` vertices we have `X' → F` iff `X → F`, and `χ(X' × F) = χ(X × F)`. But `X' → A`, so `X'` is not persistent at `q`.
+
+*Step 3.* By 27.4, with parameter `|X| + t`, there are `Y₁` and `Y₂` without cycles of length at most `max(g, t)` which behave like `X` and `X'` in all these tests.
+
+*Step 4.* Let `G₁ = Y₁ ⊔ Y₁ ⊔ (Y₂ × K_2)` and `G₂ = Y₂ ⊔ Y₂ ⊔ (Y₁ × K_2)`. As `Y₂ × K_2` is bipartite, `G₁` and `Y₁` have homomorphisms to each other, and also `G₂` and `Y₂`. So all properties above remain true. The graphs `Y_i × K_2` have no short cycles: the projection of a short cycle to `Y_i` has at most `g` vertices, so it is in a forest. The double cover of a forest consists of two copies of it.
+
+The number of homomorphisms `hom(F, G)` is multiplicative over the components of `F`. So let `F` be connected with at most `t` vertices. The image of `F` in `Y₁` or `Y₂` is in a forest. So if `F` is not bipartite, then `hom(F, G₁) = hom(F, G₂) = 0`. If `F` is bipartite, then `hom(F, K_2) = 2`, and
+`hom(F, G₁) = 2 hom(F, Y₁) + hom(F, Y₂) · 2 = hom(F, G₂)`. The numbers of copies and induced copies are determined by the numbers of homomorphisms from graphs with at most `t` vertices (Lovász 1967, [GraphCity](../graph_city/GraphCity/Combinatorics/HomCounts.lean)). ∎
+
+In the notes `G₁` and `G₂` are connected, and regular of the same degree. This is proved there with lifts, and Step 4 replaces it. We did not formalize this stronger form.
+
+## 28. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
@@ -1429,9 +1604,6 @@ prove it for `χ_vec`. For comparison: `ϑ̄(G × H) = min(ϑ̄(G), ϑ̄(H))` (G
 
 * Sauer–Zhu 1992: graphs built from copies of `K_n` by Hajós sums, adding vertices and edges, and at
   most one contraction of two non-adjacent vertices are compatible.
-* Wrochna (arXiv:2012.13558): if `m ≥ q + 1`, `n ≥ m + q + 1` and the graph `Γ_5(G)` (vertices joined
-  by walks of length 5) is `mq`-colourable, then `K_n^G` is not `n`-colourable. So for compatible `G`,
-  `χ(Γ_5(G)) > mq` whenever `m ≥ q + 1` and `m + q ≤ χ(G) - 2`.
 * Tardif (see Zhu 2025): if `χ(Γ_5(F)) ≤ m` and `n ≥ max(m + q + 1, 3q + 2)`, then `K_n^{F[K_q]}` is not
   `n`-colourable. So if `G` is compatible, `χ(G) ≥ 5` and `G → F[K_q]`, where `F` has odd girth at
   least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
@@ -1440,15 +1612,16 @@ prove it for `χ_vec`. For comparison: `ϑ̄(G × H) = min(ϑ̄(G), ϑ̄(H))` (G
   larger than `n` whose product has chromatic number at most 4. The preprint gives no numbers of vertices, so it does not
   change the bounds in 24.12.
 
-## 28. Open here
+## 29. Open here
 
 Conjectures with a Lean statement and partial results are in
 [`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,
 Kneser graphs with fixed `k`, independence number two, pinning, the number of vertices and edges, and
 tree-width. For expansion see the question after 26.6.
 
-The sufficient conditions and those of Section 5 do not meet: we have no structural
-characterization.
+The sufficient conditions and those of Sections 5 and 27.3 do not meet. 27.7 and 27.8 characterize the
+compatible graphs by finite objects, but these can be very large. We do not know a characterization
+which can be checked fast. By 27.11 it cannot be based on small subgraphs and small partners.
 
 ## References
 
@@ -1490,6 +1663,8 @@ characterization.
   219–225.
 * A. Gyárfás, T. Jensen, M. Stiebitz, *On graphs with strongly independent color-classes*, J. Graph Theory 46 (2004)
   1–14.
+* T. E. Harris, *A lower bound for the critical probability in a certain percolation process*, Proc. Cambridge Philos. Soc. 56
+  (1960) 13–20.
 * A. J. Hoffman, *On eigenvalues and colorings of graphs*, Graph Theory and its Applications (1970) 79–91.
 * D. Karger, R. Motwani, M. Sudan, *Approximate graph coloring by semidefinite programming*, J. ACM 45 (1998) 246–265.
 * W. H. Kautz, R. C. Singleton, *Nonrandom binary superimposed codes*, IEEE Trans. Inform. Theory 10 (1964)
@@ -1498,12 +1673,16 @@ characterization.
   101–117.
 * D. Kőnig, *Gráfok és mátrixok*, Mat. Fiz. Lapok 38 (1931) 116–119.
 * M. Krivelevich, B. Sudakov, *Pseudo-random graphs*, More Sets, Graphs and Numbers (2006) 199–262; arXiv:math/0503745.
+* L. Lovász, *Operations with structures*, Acta Math. Acad. Sci. Hungar. 18 (1967) 321–328.
 * L. Lovász, *On the Shannon capacity of a graph*, IEEE Trans. Inform. Theory 25 (1979) 1–7.
 * L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
   319–324.
 * J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.
 * M. Molloy, B. Reed, *Colouring graphs when the number of colours is almost the maximum degree*, J. Combin. Theory Ser. B 109
   (2014) 134–195; quoted from É. Bamas, L. Esperet, arXiv:1809.08140, Theorem 4.1.
+* J. Nešetřil, V. Rödl, *Chromatically optimal rigid graphs*, J. Combin. Theory Ser. B 46 (1989) 133–141.
+* Notes `algebra/hedetniemi/NOTES.md` and `algebra/hedetniemi/CLASSIFICATION.md` in https://github.com/elazarg/fresh, commit
+  `cdb07b9`, written by a language model.
 * S. Raanes, *Counterexamples to the weak Hedetniemi Conjecture*, arXiv:2608.07818 (2026).
 * N. W. Sauer, X. Zhu, *An approach to Hedetniemi's conjecture*, J. Graph Theory 16 (1992) 423–436.
 * A. Schrijver, *Vertex-critical subgraphs of Kneser-graphs*, Nieuw Arch. Wisk. 26 (1978) 454–461.

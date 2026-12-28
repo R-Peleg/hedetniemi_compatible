@@ -59,8 +59,21 @@ project asks which finite graphs `G` never take part in a counterexample.
 | **These bounds are sharp:** `1/(χ - 2) + ε` is not sufficient for any `ε > 0` and large `χ`, even if the second eigenvalue is at most `ε` and the conductance at least `(1 - ε)/2` | `exists_not_compatible_expander` | not found in the literature |
 | **Not sufficient:** Hoffman's bound, or the vector chromatic number, is equal to `χ` | `exists_not_compatible_hoffman` | not found in the literature |
 | Compatible graphs need not have selectors | `exists_compatible_not_hasSelector` | not found in the literature |
+| In a colouring with `χ` colours of a compatible graph, `χ ≥ 5`, some walk of length 7 has ends of the same colour; for `χ ≥ 6` also some walk of length 5 | `Compatible.exists_walk_seven`, `Compatible.exists_walk_five` | [notes]; Wrochna 2020 for length 5 with a weaker bound |
+| Reduction to lists of colours outside the `(χ-1)`-cliques | `compatible_iff_extensions`, `compatible_of_list_tests` | [notes], extended |
+| Joins of graphs with selectors and graphs with partial selectors | `compatible_join_of_partialSelector` | [notes], extended |
+| Every finite `X` has a graph of large girth which is compatible iff `X` is; incompatible graphs of any girth and `χ ≥ 5` | `exists_large_girth_compatible_iff`, `exists_not_compatible_large_girth` | [notes] |
+| **Random graphs** `G(N, D/N)`, conditioned on `χ = k` and on large girth, are compatible with probability tending to 1 | `tendsto_compatible` | [notes], with explicit `D` |
+| Compatible graphs all of whose critical subgraphs with the same `χ` are incompatible | `exists_connected_compatible_critical` | [notes] |
+| **Characterizations** with `χ - 1` linear orders on tuples of closed sets, and with marked trees | `compatible_iff_orders`, `compatible_iff_exists_tree` | [notes] |
+| An incompatible `G` has a partner with at most `b^\|V(G)\|` vertices, `b < χ - 1` | `exists_small_partner_of_not_compatible` | [notes], with a smaller `b` |
+| **Kneser graphs:** every induced subgraph of `K(m, 2)` with chromatic number `m - 2` is compatible; which ones these are | `compatible_induce_kneser`, `tfae_kneser_deletion` | [notes], shorter proof |
+| **Small tests are not sufficient:** a compatible and an incompatible graph with the same `χ ≥ 5`, large girth, the same degrees, and the same numbers of all small subgraphs | `exists_same_tests`, `exists_large_partners` | [notes], other construction |
 
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.
+"[notes]" means the notes [`NOTES.md`](https://github.com/elazarg/fresh/blob/main/algebra/hedetniemi/NOTES.md) and
+[`CLASSIFICATION.md`](https://github.com/elazarg/fresh/blob/main/algebra/hedetniemi/CLASSIFICATION.md) in `elazarg/fresh`, which were
+written by a language model. See Section 27 of [docs/theorems.md](docs/theorems.md).
 
 Statements, human proofs and references: [docs/theorems.md](docs/theorems.md).
 

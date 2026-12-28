@@ -1,5 +1,6 @@
 import HedetniemiCompatible.Audit
 import HedetniemiCompatible.Characterization
+import HedetniemiCompatible.Classification
 import HedetniemiCompatible.Cone
 import HedetniemiCompatible.Conjectures.Cone
 import HedetniemiCompatible.Conjectures.EdgeCount
@@ -7,6 +8,7 @@ import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
 import HedetniemiCompatible.Conjectures.Treewidth
+import HedetniemiCompatible.CriticalSubgraphs
 import HedetniemiCompatible.Defs
 import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
@@ -15,10 +17,15 @@ import HedetniemiCompatible.ExpansionMeasures
 import HedetniemiCompatible.ExplicitIncompatible
 import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Joins
 import HedetniemiCompatible.Kneser
+import HedetniemiCompatible.KneserDeletions
 import HedetniemiCompatible.LargeGirth
+import HedetniemiCompatible.Lists
 import HedetniemiCompatible.Necessary
+import HedetniemiCompatible.Obstructions
 import HedetniemiCompatible.Parameters
+import HedetniemiCompatible.RandomGraphs
 import HedetniemiCompatible.Recursive
 import HedetniemiCompatible.Repair
 import HedetniemiCompatible.Rigidity

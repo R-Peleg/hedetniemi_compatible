@@ -71,15 +71,27 @@ theorem Robust.hasSelector [Nonempty V] (h : Robust G n) : HasSelector G n E := 
     · exact key f g hfg h he
     · exact key g f (fun u v huv ↦ (hfg huv.symm).symm) h he.symm
 
-/-- Expanding graphs have selectors. -/
-theorem Expanding.hasSelector [Fintype V] (h : Expanding G n) : HasSelector G n E := by
+/-- There is a family of pairwise touching vertex sets such that every map with at most `n` values
+is constant on a member. -/
+def HasTouchingFamily (G : SimpleGraph V) (n : ℕ) : Prop :=
+  ∃ D : Set (Set V), (∀ X ∈ D, ∀ Y ∈ D, ∃ x ∈ X, ∃ y ∈ Y, G.Adj x y) ∧
+    ∀ (N : ℕ) (f : V → Fin N) (S : Finset (Fin N)), (∀ v, f v ∈ S) → S.card ≤ n →
+      ∃ X ∈ D, ∃ c, ∀ x ∈ X, f x = c
+
+theorem HasTouchingFamily.hasSelector [Nonempty V] (h : HasTouchingFamily G n) :
+    HasSelector G n E := by
+  obtain ⟨D, hD, h⟩ := h
+  exact hasSelector_of_touching D hD h
+
+/-- In an expanding graph the sets of weight at least `1 / n` are a touching family. -/
+theorem Expanding.hasTouchingFamily [Fintype V] (h : Expanding G n) : HasTouchingFamily G n := by
   classical
   obtain ⟨μ, -, hμ, h⟩ := h
   have : Nonempty V := by
     by_contra hV
     rw [not_nonempty_iff] at hV
     simp at hμ
-  refine hasSelector_of_touching {X | 1 / (n : ℝ) ≤ ∑ v with v ∈ X, μ v} ?_ ?_
+  refine ⟨{X | 1 / (n : ℝ) ≤ ∑ v with v ∈ X, μ v}, ?_, ?_⟩
   · intro X hX Y hY
     obtain ⟨x, hx, y, hy, hxy⟩ := h _ _ hX hY
     exact ⟨x, (Finset.mem_filter.1 hx).2, y, (Finset.mem_filter.1 hy).2, hxy⟩
@@ -94,16 +106,21 @@ theorem Expanding.hasSelector [Fintype V] (h : Expanding G n) : HasSelector G n 
         exact_mod_cast hS)
     exact ⟨{v | f v = c}, by simpa using hc, c, fun v hv ↦ hv⟩
 
-/-- If `F` is not `n`-colourable and any two edges of `F` touch in `G`, then `G` has a selector. For
-`F = G` this is Turzík's condition. -/
-theorem hasSelector_of_edges {F : SimpleGraph V} (hF : ¬ F.Colorable n)
-    (h : ∀ ⦃a b c d⦄, F.Adj a b → F.Adj c d → Touching.Touch G {a, b} {c, d}) :
-    HasSelector G n E := by
+/-- Expanding graphs have selectors. -/
+theorem Expanding.hasSelector [Fintype V] (h : Expanding G n) : HasSelector G n E := by
   have : Nonempty V := by
     by_contra hV
+    obtain ⟨μ, -, hμ, -⟩ := h
     rw [not_nonempty_iff] at hV
-    exact hF (.of_isEmpty n)
-  refine hasSelector_of_touching {X | ∃ a b, F.Adj a b ∧ X = {a, b}} ?_ ?_
+    simp at hμ
+  exact h.hasTouchingFamily.hasSelector
+
+/-- If `F` is not `n`-colourable and any two edges of `F` touch in `G`, then the edges of `F`
+are a touching family. For `F = G` this is Turzík's condition. -/
+theorem hasTouchingFamily_of_edges {F : SimpleGraph V} (hF : ¬ F.Colorable n)
+    (h : ∀ ⦃a b c d⦄, F.Adj a b → F.Adj c d → Touching.Touch G {a, b} {c, d}) :
+    HasTouchingFamily G n := by
+  refine ⟨{X | ∃ a b, F.Adj a b ∧ X = {a, b}}, ?_, ?_⟩
   · rintro _ ⟨a, b, hab, rfl⟩ _ ⟨c, d, hcd, rfl⟩
     exact h hab hcd
   · intro N f S hf hS
@@ -117,6 +134,16 @@ theorem hasSelector_of_edges {F : SimpleGraph V} (hF : ¬ F.Colorable n)
     have := c.colorable
     rw [Fintype.card_coe] at this
     exact hF (this.mono hS)
+
+/-- If `F` is not `n`-colourable and any two edges of `F` touch in `G`, then `G` has a selector. -/
+theorem hasSelector_of_edges {F : SimpleGraph V} (hF : ¬ F.Colorable n)
+    (h : ∀ ⦃a b c d⦄, F.Adj a b → F.Adj c d → Touching.Touch G {a, b} {c, d}) :
+    HasSelector G n E := by
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact hF (.of_isEmpty n)
+  exact (hasTouchingFamily_of_edges hF h).hasSelector
 
 /-- **Joins with robust graphs.** If `G` has a selector at level `a` and `H` is `b`-robust, then
 `G ∨ H` has a selector at level `a + b + 1`, with the same extra colours. -/
