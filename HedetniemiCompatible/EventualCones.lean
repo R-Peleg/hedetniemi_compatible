@@ -1,0 +1,185 @@
+/-
+Copyright (c) 2026 Reuven Peleg. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Reuven Peleg
+-/
+import GraphCity.Coloring.ConeBounds
+import GraphCity.Coloring.ConeCodeFour
+import GraphCity.Coloring.SelectorSweep
+import HedetniemiCompatible.Repair
+import HedetniemiCompatible.Sufficient
+import HedetniemiCompatible.Threshold
+
+/-!
+# Every graph has compatible iterated cones
+
+* `compatible_join_top_of_cubic_le`: for every finite graph `G`, the join `G ∨ K_j` is compatible
+  for all `j ≥ 64 |V(G)| ^ 3`. So every graph becomes compatible if we add enough cone vertices.
+* `compatible_of_clique_join`: the same for a clique `Q` which is completely joined to a set `W`
+  with `64 |W| ^ 3 ≤ |Q|`, in any graph of chromatic number at most `χ(G[W]) + |Q|`.
+* `exists_forall_compatible_join_top`: if `G` is compatible, then `G ∨ K_j` is compatible for all
+  `j ≥ J`, where `J` depends only on `χ(G)`. So only a bounded number of cones is open in the
+  conjecture that cones over compatible graphs are compatible.
+
+For `χ(G) = 5` the bounds are much better.
+
+* `compatible_join_top_of_five`: `G ∨ K_j` is compatible for `j ≥ χ(K_4 ^ G) + 12`. It is not
+  compatible for `j < χ(K_4 ^ G) - 4`, by `Compatible.colorGraph_colorable_add`.
+* `compatible_join_top_of_five_card`: so it is compatible for `j ≥ 4 |V(G)| + 8`.
+* `Compatible.join_top_of_five`: if `G` is compatible, `G ∨ K_j` is compatible for `j ≥ 16`. So the
+  only open cases are `j ≤ 15` for graphs in which all neighbourhoods are bipartite
+  (`Compatible.of_not_compatible_join_top`).
+
+Finally, `exists_compatible_not_hasSelector`: a compatible graph need not have a selector at the
+level one below its chromatic number.
+
+We did not find these statements in the literature. The human-readable proofs are in
+`docs/theorems.md`.
+-/
+
+namespace HedetniemiCompatible
+
+open SimpleGraph GraphCity GraphCity.ConeCode GraphCity.Exponential GraphCity.Join
+  GraphCity.Selector
+
+universe u
+
+variable {V : Type u} {G : SimpleGraph V} {n j q : ℕ}
+
+/-- **Every graph has compatible iterated cones.** For every finite graph `G`, the graph `G ∨ K_j`
+is compatible for all `j ≥ 64 |V(G)| ^ 3`. -/
+theorem compatible_join_top_of_cubic_le [Fintype V] (G : SimpleGraph V)
+    (hj : 64 * Fintype.card V ^ 3 ≤ j) : Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+  classical
+  cases isEmpty_or_nonempty V
+  · refine compatible_of_isClique (Q := Finset.univ) ?_ (colorable_of_fintype _).chromaticNumber_le
+    rintro (v | i) - (w | i') - h
+    · exact isEmptyElim v
+    · exact isEmptyElim v
+    · exact isEmptyElim w
+    · exact join_adj_inr.2 fun he ↦ h (by rw [he])
+  · obtain ⟨n, hn⟩ := exists_chromaticNumber_eq_succ G
+    exact compatible_of_colorGraph (chromaticNumber_join_top hn j)
+      (colorGraph_join_top_colorable_of_cubic_le (chromaticNumber_eq_succ_iff.1 hn).2 hj)
+
+/-- **Cliques joined to small sets.** Let `Q` be a clique which is completely joined to `W`, with
+`64 |W| ^ 3 ≤ |Q|`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible. -/
+theorem compatible_of_clique_join {Q W : Finset V} (hQ : G.IsClique Q)
+    (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q) (hcard : 64 * W.card ^ 3 ≤ Q.card)
+    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Compatible G := by
+  classical
+  let e := Q.equivFin.symm
+  have hφ : ∀ x y, (join (G.induce (W : Set V)) (⊤ : SimpleGraph (Fin Q.card))).Adj x y →
+      G.Adj (Sum.elim Subtype.val (fun i ↦ (e i : V)) x)
+        (Sum.elim Subtype.val (fun i ↦ (e i : V)) y) := by
+    rintro (v | i) (w | i') h
+    · exact (join_adj_inl.1 h : (G.induce (W : Set V)).Adj v w)
+    · exact hQW v v.2 _ (e i').2
+    · exact (hQW w w.2 _ (e i).2).symm
+    · exact hQ (e i).2 (e i').2 fun he ↦ join_adj_inr.1 h (e.injective (Subtype.ext he))
+  refine (compatible_join_top_of_cubic_le (G.induce (W : Set V)) (j := Q.card)
+    (by simpa using hcard)).of_hom ⟨_, fun {x y} h ↦ hφ x y h⟩ ?_
+  rwa [chromaticNumber_join, chromaticNumber_top, Fintype.card_fin]
+
+/-- **Compatible graphs have compatible iterated cones, with boundedly many exceptions.** The bound
+depends only on the chromatic number. -/
+theorem exists_forall_compatible_join_top (n : ℕ) : ∃ J : ℕ, ∀ (V : Type u) [Finite V]
+    (G : SimpleGraph V), G.chromaticNumber = (n + 1 : ℕ) → Compatible G → ∀ j, J ≤ j →
+      Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+  obtain ⟨J, hJ⟩ := exists_colorGraph_join_top_colorable.{u} n n
+  refine ⟨J, fun V _ G hG h j hj ↦ ?_⟩
+  have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact hG0 (.of_isEmpty n)
+  exact compatible_of_colorGraph (chromaticNumber_join_top hG j)
+    (hJ V G hG0 ((compatible_iff_colorGraph hG).1 h) j hj)
+
+/-- **Iterated cones over `5`-chromatic graphs.** If `χ(G) = 5` and `χ(K_4 ^ G) ≤ q`, then `G ∨ K_j`
+is compatible for all `j ≥ q + 12`. -/
+theorem compatible_join_top_of_five [Finite V] (hG : G.chromaticNumber = 5)
+    (hq : (colorGraph 4 G).Colorable q) (hj : q + 12 ≤ j) :
+    Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+  have hG : G.chromaticNumber = (4 + 1 : ℕ) := by rw [hG]; rfl
+  have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact hG0 (.of_isEmpty 4)
+  exact compatible_of_colorGraph (chromaticNumber_join_top hG j)
+    (colorGraph_four_join_top_colorable hG0 hq hj)
+
+/-- If `χ(G) = 5`, then `G ∨ K_j` is compatible for all `j ≥ 4 |V(G)| + 8`. -/
+theorem compatible_join_top_of_five_card [Fintype V] (hG : G.chromaticNumber = 5)
+    (hj : 4 * Fintype.card V + 8 ≤ j) : Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+  classical
+  have h5 : G.chromaticNumber = (4 + 1 : ℕ) := by rw [hG]; rfl
+  have hG0 := (chromaticNumber_eq_succ_iff.1 h5).2
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact hG0 (.of_isEmpty 4)
+  have h1 := colorGraph_colorable_of_monochromatic
+    (meetsMonochromatic_erase hG0 (Classical.arbitrary V))
+  rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ] at h1
+  have := Fintype.card_pos (α := V)
+  exact compatible_join_top_of_five hG h1 (by omega)
+
+/-- For the Kneser graphs `K(2 k + 3, k)`, which are incompatible for large `k`, a linear number of
+cone vertices is enough. -/
+theorem compatible_kneser_three_join_top_of_le {k : ℕ} (hk : 0 < k)
+    (hj : 4 * (2 * k + 3).choose k + 8 ≤ j) :
+    Compatible (join (Kneser.kneser (2 * k + 3) k) (⊤ : SimpleGraph (Fin j))) := by
+  refine compatible_join_top_of_five_card (chromaticNumber_kneser_add hk) ?_
+  rwa [Fintype.card_finset_len, Fintype.card_fin]
+
+/-- **Cones over compatible `5`-chromatic graphs.** If `χ(G) = 5` and `G` is compatible, then `G ∨
+K_j` is compatible for all `j ≥ 16`. -/
+theorem Compatible.join_top_of_five [Finite V] (h : Compatible G) (hG : G.chromaticNumber = 5)
+    (hj : 16 ≤ j) : Compatible (join G (⊤ : SimpleGraph (Fin j))) :=
+  compatible_join_top_of_five hG
+    ((compatible_iff_colorGraph (n := 4) (by rw [hG]; rfl)).1 h) hj
+
+/-- **What is open for `5`-chromatic graphs.** If `G` is compatible with `χ(G) = 5`, but some
+iterated cone `G ∨ K_j` is not, then `j ≤ 15` and all neighbourhoods in `G` are bipartite: `G`
+contains no odd wheel. -/
+theorem Compatible.of_not_compatible_join_top [Finite V] (h : Compatible G)
+    (hG : G.chromaticNumber = 5) (hj : ¬ Compatible (join G (⊤ : SimpleGraph (Fin j)))) :
+    j ≤ 15 ∧ ∀ x, (G.induce (G.neighborSet x)).Colorable 2 := by
+  refine ⟨?_, fun x ↦ ?_⟩
+  · by_contra hlt
+    exact hj (h.join_top_of_five hG (by omega))
+  · by_contra hx
+    exact hj (h.join_top_of_hasHub (m := 1) (by rw [hG]; rfl) (hasHub_one hx) j)
+
+/-- There is a finite graph `G` such that no iterated cone over `G` has a selector at the level one
+below its chromatic number. -/
+theorem exists_join_top_not_hasSelector : ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V) (n : ℕ),
+    G.chromaticNumber = (n + 1 : ℕ) ∧
+      ∀ j : ℕ, ¬ HasSelector (join G (⊤ : SimpleGraph (Fin j))) (n + j) Empty := by
+  obtain ⟨V, _, G, hG, h⟩ := exists_not_hasSelector 4
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact hG (.of_isEmpty 4)
+  obtain ⟨n, hn⟩ := exists_chromaticNumber_eq_succ G
+  have h4 : 4 ≤ n := by
+    by_contra hlt
+    exact hG ((chromaticNumber_eq_succ_iff.1 hn).1.mono (by omega))
+  exact ⟨V, inferInstance, G, n, hn, fun j hj ↦ h (Fin j) n h4 hj.of_join_top⟩
+
+/-- **Compatible graphs need not have selectors.** An iterated cone over a shift graph is compatible
+but has no selector at the level one below its chromatic number. -/
+theorem exists_compatible_not_hasSelector : ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V) (n : ℕ),
+    G.chromaticNumber = (n + 1 : ℕ) ∧ Compatible G ∧ ¬ HasSelector G n Empty := by
+  obtain ⟨V, _, G, n, hn, h⟩ := exists_join_top_not_hasSelector
+  have := Fintype.ofFinite V
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact (chromaticNumber_eq_succ_iff.1 hn).2 (.of_isEmpty n)
+  exact ⟨_, inferInstance, _, _, chromaticNumber_join_top hn _,
+    compatible_join_top_of_cubic_le G le_rfl, h _⟩
+
+end HedetniemiCompatible

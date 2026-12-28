@@ -9,9 +9,9 @@ are never assumed. Every theorem here is proved, and the partial results are lis
 | --- | --- | --- |
 | `G` compatible ⇒ `G ∨ K_1` compatible (note, Conjecture 2) | `ConeConjecture` | open |
 | `G`, `H` compatible ⇒ `G ∨ H` compatible | `JoinConjecture` | open, implies the cone conjecture |
-| Compatible graphs have selectors | `SelectorConjecture` | open, implies the cone conjecture and excludes `RepairStatement` |
+| Compatible graphs have selectors | | **false**, `exists_compatible_not_hasSelector` |
 | `G ∨ K_1` compatible ⇒ `G` compatible | | **false**, `exists_compatible_cone_not_compatible` |
-| Every graph has a compatible iterated cone | `RepairStatement` | open question, excludes `SelectorConjecture` |
+| Every graph has a compatible iterated cone | | **true**, `compatible_join_top_of_cubic_le` |
 | `K(m, k)` compatible for fixed `k`, large `m` (note, Conjecture 3) | `KneserConjecture` | open for `k ≥ 3` |
 | `α(G) ≤ 2` ⇒ compatible (note, Conjecture 4) | `IndependenceTwoConjecture` | open |
 | Pinned-incompatible `(n+1)`-critical graphs for all `n ≥ 4` (note, Conjecture 5) | `PinningConjecture` | open, true for large `n` |
@@ -28,24 +28,22 @@ The cone conjecture holds for `G` if one of the following is true.
 * `G` has a selector (Section 15): robust graphs, expanding graphs, Turzík's condition, `K(m, 2)`.
 * `G` satisfies the hypothesis of the skeleton theorem (14.2).
 
+*Only boundedly many cones are open.* If `G` is compatible, then `G ∨ K_j` is compatible for all
+`j ≥ J(χ(G))` (22.5). If `χ(G) = 5`, then `J = 16` is enough. So a compatible `5`-chromatic `G` with an
+incompatible `G ∨ K_j` has only bipartite neighbourhoods, and `j ≤ 15` (22.6).
+
+Selectors cannot prove the conjecture: iterated cones over shift graphs are compatible without having a
+selector (22.7).
+
 More generally `G ∨ H` is compatible if `G` has a selector and `H` is `(χ(H) - 1)`-robust (15.4). The
 first open join is that of two `4`-chromatic graphs. If a map uses at most three colours on each side,
 one has to choose on which side to read off the colour, and we do not know a consistent choice.
 
-## Repair by cones: [Repair.lean](Repair.lean)
+## Answered: repair by cones
 
-Does every finite graph have a compatible iterated cone? This is true for
-* connected `5`-chromatic graphs in which no independent set separates two odd cycles (17.1), for example
-  the incompatible graphs `K(2k + 3, k)`;
-* graphs which contain a clique of size `χ(G) - 4` completely joined to a connected non-bipartite
-  subgraph (20.2), for example if `ω(G) ≥ χ(G) - 1`, or if `χ(G) = 5` and `G` contains an odd wheel. Here
-  the number of cone vertices needed is exactly `χ(K_n^G) - n`, where `n = χ(G) - 1`.
-
-Both proofs give selectors with extra colours, and this method cannot work in general: for every `k`
-there are graphs with `χ(G) > k` which have no selector at any level `n ≥ 4`, for any finite set of extra
-colours (Section 21). Such graphs are shift graphs. So `SelectorConjecture` and `RepairStatement` are not
-both true (21.4). The next case is that of `5`-chromatic graphs in which all neighbourhoods are bipartite
-and some independent set separates two odd cycles. For all `χ ≥ 5` shift graphs are the test case.
+We asked whether every finite graph has a compatible iterated cone. It does: `G ∨ K_j` is compatible for
+all `j ≥ 64 |V(G)|^3` (22.3). For `χ(G) = 5` the least such `j_0` satisfies `χ(K_4^G) - 4 ≤ j_0 ≤ χ(K_4^G) + 12`
+(22.6). The exact value is known if `G` contains an odd wheel, and then it is the lower bound (20.2).
 
 ## Kneser graphs with fixed `k`: [Kneser.lean](Kneser.lean)
 

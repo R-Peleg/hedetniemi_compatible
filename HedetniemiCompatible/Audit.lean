@@ -8,7 +8,7 @@ import HedetniemiCompatible.Conjectures.Cone
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
-import HedetniemiCompatible.Conjectures.Repair
+import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible
 import HedetniemiCompatible.Kneser
@@ -206,14 +206,8 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.Conjectures.JoinConjecture.coneConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.JoinConjecture.coneConjecture
 
-/-- info: 'HedetniemiCompatible.Conjectures.SelectorConjecture.coneConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.SelectorConjecture.coneConjecture
-
 /-- info: 'HedetniemiCompatible.Conjectures.compatible_cone_of_chromaticNumber_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_cone_of_chromaticNumber_le_four
-
-/-- info: 'HedetniemiCompatible.Conjectures.exists_compatible_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.exists_compatible_join_top
 
 /-- info: 'HedetniemiCompatible.Conjectures.KneserConjecture.exists_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.KneserConjecture.exists_join_top
@@ -272,14 +266,8 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.Compatible.cone_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Compatible.cone_of_hasHub
 
-/-- info: 'HedetniemiCompatible.Conjectures.exists_compatible_join_top_of_wheel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.exists_compatible_join_top_of_wheel
-
-/-- info: 'HedetniemiCompatible.Conjectures.exists_join_top_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.exists_join_top_not_hasSelector
-
-/-- info: 'HedetniemiCompatible.Conjectures.SelectorConjecture.not_repairStatement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.SelectorConjecture.not_repairStatement
+/-- info: 'HedetniemiCompatible.exists_join_top_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_join_top_not_hasSelector
 
 /-- info: 'GraphCity.Selector.HasHub.hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.HasHub.hasSelector
@@ -301,3 +289,54 @@ open HedetniemiCompatible
 
 /-- info: 'GraphCity.Shift.not_colorable_shiftGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Shift.not_colorable_shiftGraph
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_of_cubic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_cubic_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_clique_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_clique_join
+
+/-- info: 'HedetniemiCompatible.exists_forall_compatible_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_forall_compatible_join_top
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_five
+
+/-- info: 'HedetniemiCompatible.compatible_join_top_of_five_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_five_card
+
+/-- info: 'HedetniemiCompatible.compatible_kneser_three_join_top_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_three_join_top_of_le
+
+/-- info: 'HedetniemiCompatible.Compatible.join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top_of_five
+
+/-- info: 'HedetniemiCompatible.Compatible.of_not_compatible_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Compatible.of_not_compatible_join_top
+
+/-- info: 'HedetniemiCompatible.exists_compatible_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_compatible_not_hasSelector
+
+/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable
+
+/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_separating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_separating
+
+/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_hash' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_hash
+
+/-- info: 'GraphCity.ConeCode.colorGraph_four_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_four_join_top_colorable
+
+/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_cubic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_cubic_le
+
+/-- info: 'GraphCity.ConeCode.exists_colorGraph_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.exists_colorGraph_join_top_colorable
+
+/-- info: 'GraphCity.Hash.exists_separating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Hash.exists_separating
+
+/-- info: 'GraphCity.Hash.exists_hash' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Hash.exists_hash

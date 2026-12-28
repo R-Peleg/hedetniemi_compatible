@@ -3,8 +3,8 @@ Copyright (c) 2026 Reuven Peleg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Reuven Peleg
 -/
+import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.Repair
-import HedetniemiCompatible.Threshold
 
 /-!
 # Conjecture: joins and cones of compatible graphs are compatible
@@ -14,9 +14,8 @@ import HedetniemiCompatible.Threshold
 * `ConeConjecture`: if `G` is compatible, so is the cone `G ∨ K_1`. This is Conjecture 2 of the note
   *Hedetniemi compatible graphs*.
 * `JoinConjecture`: if `G` and `H` are compatible, so is `G ∨ H`.
-* `SelectorConjecture`: every compatible graph has a selector at level `χ(G) - 1`.
 
-Proved here: `JoinConjecture → ConeConjecture` and `SelectorConjecture → ConeConjecture`.
+Proved here: `JoinConjecture → ConeConjecture`.
 
 Partial results: the cone conjecture holds for `G` if one of the following is true.
 
@@ -29,10 +28,15 @@ Partial results: the cone conjecture holds for `G` if one of the following is tr
 * `G` satisfies the hypothesis of the expansion or the skeleton theorem (`Expanding.cone`,
   `SkeletonCondition.cone`).
 
+**Only boundedly many cones are open.** If `G` is compatible, then `G ∨ K_j` is compatible for all
+`j ≥ J(χ(G))` (`exists_forall_compatible_join_top`). For `χ(G) = 5` one can take `J = 16`, and the
+cone conjecture is open only if all neighbourhoods in `G` are bipartite
+(`Compatible.of_not_compatible_join_top`).
+
 The converse of the cone conjecture is false: `exists_compatible_cone_not_compatible`.
 
-`SelectorConjecture` has a price: it implies that some graph has no compatible iterated cone, see
-`SelectorConjecture.not_repairStatement` in `Repair.lean`.
+Selectors do not settle the conjecture. It is false that every compatible graph has a selector:
+`exists_compatible_not_hasSelector`.
 -/
 
 namespace HedetniemiCompatible.Conjectures
@@ -47,12 +51,6 @@ def ConeConjecture : Prop :=
 def JoinConjecture : Prop :=
   ∀ (V W : Type) [Finite V] [Finite W] (G : SimpleGraph V) (H : SimpleGraph W),
     Compatible G → Compatible H → Compatible (join G H)
-
-/-- **Conjecture (open).** Compatible graphs have selectors: the `n`-colourings of the graphs
-`K_n ^ G` for different palettes can be chosen consistently. -/
-def SelectorConjecture : Prop :=
-  ∀ (V : Type) [Finite V] (G : SimpleGraph V) (n : ℕ), G.chromaticNumber = (n + 1 : ℕ) →
-    Compatible G → HasSelector G n Empty
 
 theorem JoinConjecture.coneConjecture (h : JoinConjecture) : ConeConjecture := fun V _ G hG ↦
   h V PUnit G ⊥ hG (compatible_of_chromaticNumber_le_four (by
@@ -102,12 +100,5 @@ connected non-bipartite subgraph. -/
 theorem _root_.HedetniemiCompatible.Compatible.cone_of_hasHub [Finite V] {m : ℕ} (h : Compatible G)
     (hG : G.chromaticNumber = (m + 3 + 1 : ℕ)) (hhub : HasHub G m) : Compatible (cone G) :=
   compatible_cone_of_hasSelector hG (h.hasSelector_of_hasHub hG hhub)
-
-theorem SelectorConjecture.coneConjecture (h : SelectorConjecture) : ConeConjecture := by
-  intro V _ G hG
-  cases isEmpty_or_nonempty V
-  · exact compatible_cone_of_chromaticNumber_le_four (by simp)
-  · obtain ⟨n, hn⟩ := exists_chromaticNumber_eq_succ G
-    exact compatible_cone_of_hasSelector hn (h V G n hn hG)
 
 end HedetniemiCompatible.Conjectures

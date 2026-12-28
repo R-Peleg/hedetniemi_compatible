@@ -5,8 +5,8 @@ import HedetniemiCompatible.Conjectures.Cone
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
-import HedetniemiCompatible.Conjectures.Repair
 import HedetniemiCompatible.Defs
+import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.Expansion
 import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible

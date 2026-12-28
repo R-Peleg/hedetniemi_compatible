@@ -781,8 +781,8 @@ homomorphism `K_n^G → K_{n+j}^{G ∨ K_j}`. By 2.2 the second graph is `(n + j
 2. If `χ(G × H) ≤ n`, then `H → K_n^G`. Conversely take `H = K_n^G`.
 3. Use 20.1 and 15.3. ∎
 
-So for graphs with an `(n - 3)`-hub, `χ(K_n^G) - n` is the exact number of cone vertices needed. It is
-finite, and with `G ∨ K_j` also `G ∨ K_{j+1}` is compatible. This applies if `ω(G) ≥ χ(G) - 1`, and to all
+So for graphs with an `(n - 3)`-hub, `χ(K_n^G) - n` is the exact number of cone vertices needed. By
+22.2 it is at most `n(|V| - 2)`, and with `G ∨ K_j` also `G ∨ K_{j+1}` is compatible. This applies if `ω(G) ≥ χ(G) - 1`, and to all
 `5`-chromatic graphs which contain an odd wheel.
 
 **20.3 Corollary (not found; extends 15.5).** Let `G` be finite and compatible with `χ(G) = m + 4` and
@@ -834,17 +834,109 @@ iterated cone `G ∨ K_j` has a selector at level `χ(G ∨ K_j) - 1`.
 at level `n` give selectors at lower levels. A selector for `G ∨ K_j` at level `n + j` gives one for `G` at
 level `n` with `j` extra colours: use `j` new colours on `K_j`. ∎
 
-**21.4 Corollary (not found).** At least one of the following statements is false.
-1. Every compatible graph `G` has a selector at level `χ(G) - 1`.
-2. For every finite `G` there is `j` such that `G ∨ K_j` is compatible.
+We first took this as a hint that shift graphs have no compatible iterated cones. The next section
+shows that they do.
 
-*Proof.* Let `G` be as in 21.3. By 2 some `G ∨ K_j` is compatible, and by 1 it has a selector. ∎
+## 22. Every graph has compatible iterated cones
 
-We do not know which one is false. Shift graphs are the natural test case: they contain no triangles, so
-Section 20 does not apply to them, and we do not know whether some iterated cone over them is
-compatible.
+A selector has to choose a colour for `f` without knowing the palette. In `G ∨ K_j` a colouring of `K_j`
+tells us the palette which is left for `G`. This is enough.
 
-## 22. Known, not formalized
+**22.1 Lemma (not found).** Let `N = n + j` and `V = V(G) ≠ ∅`. Suppose that each pair `(f, S)` with
+`f : V → [N]` and `S ⊆ [N]` has a *code*, which is a value of `f` or one of `j` extra symbols, such that
+`(f, S)` and `(g, T)` have different codes if `|S| = |T| = n`, `f`, `g` have all values in `S ∩ T`, and
+`f`, `g` are co-proper. Then `χ(K_N^{G ∨ K_j}) ≤ N`. So if `χ(G) = n + 1`, then `G ∨ K_j` is compatible.
+
+*Proof.* A map `F` on `G ∨ K_j` is a pair `(f, κ)`. If two vertices of `K_j`, or a vertex of `K_j` and one of
+`G`, have the same colour `c`, then all vertices of `G ∨ K_j` have a neighbour of colour `c`. Select `c`; maps
+which are co-proper to `F` do not use it. Otherwise `κ` is injective, and `S = [N] ∖ Im κ` has `n` elements
+and contains all values of `f`. If the code of `(f, S)` is a value of `f`, select it. If it is the symbol
+`e ∈ [j]`, select the colour `κ(e)`.
+
+Let `F = (f, κ)`, `F' = (f', κ')` be co-proper, both of the second kind, with palettes `S`, `S'`. Each vertex of
+`K_j` is adjacent to all of `G`, so `Im f'` avoids `Im κ` and `Im f` avoids `Im κ'`. So `f`, `f'` have all
+values in `S ∩ S'`, and the codes are different. Two different values are different colours. A value of `f` is not
+a colour of `κ'`, again since `G` and `K_j` are completely joined. For different symbols `e ≠ e'`, the vertices
+`e`, `e'` of `K_j` are adjacent, so `κ(e) ≠ κ'(e')`. The last claim is 2.2. ∎
+
+**22.2 Lemma (not found).** Let `χ(G) > n`, and let `U ⊆ V` meet a monochromatic edge of each map `V → [n]`, for
+example `U = V ∖ {x}`, or the complement of any independent set. Then `χ(K_n^G) ≤ n |U|`.
+
+*Proof.* Give `f` the colour `(u, f(u))`, where `u ∈ U` has a neighbour `w` with `f(w) = f(u)`. If `g` has the
+same colour, then `f(w) = f(u) = g(u)`, so `f`, `g` are not co-proper. ∎
+
+**22.3 Theorem (not found).** For every finite graph `G`, the graph `G ∨ K_j` is compatible for all
+`j ≥ 64 |V(G)|³`.
+
+*Proof.* Let `χ(G) = n + 1` and `N = n + j`.
+
+(a) *Suppose there is a family `𝒜` of subsets of `[N]` such that for all `S ⊆ [N]` with `|S| = n` and all `c ∈ S`
+some `A ∈ 𝒜` has `A ∩ S = {c}`. If `|U| |𝒜| ≤ j` for some `U` as in 22.2, then `G ∨ K_j` is compatible.* The code of
+`(f, S)` is `(u, A)`, where `u ∈ U` has a neighbour `w` with `f(w) = f(u) =: c` and `A ∩ S = {c}`. Let `(g, T)`
+have the same code, with `f`, `g` as in 22.1. Then `g(u) ∈ A ∩ T`, and `g(u) ∈ S`. So `g(u) ∈ A ∩ S = {c}`, and
+`g(u) = f(w)`, although `u` and `w` are adjacent. So `f` and `g` are not co-proper.
+
+(b) *Such families from polynomials* (Kautz–Singleton 1964). Let `p > 2n` be a prime with `N ≤ p³`. Identify the
+elements of `[N]` with polynomials of degree at most two over `𝔽_p`. Let `A_{x,y}` be the set of the polynomials
+with value `y` at `x`. Two polynomials agree in at most two points. So for given `c ∈ S` there is `x` such that
+`c(x) ≠ s(x)` for all other `s ∈ S`, and `A_{x, c(x)} ∩ S = {c}`. These are `p²` sets.
+
+(c) Let `m` be minimal with `N ≤ m³`. Then `m ≥ 4|V|`. By Bertrand's postulate there is a prime `p` with
+`m < p ≤ 2m`. We have `(|V| - 1) p² ≤ 4(|V| - 1) m² ≤ (m - 4) m² ≤ (m - 1)³ + 1 - n ≤ N - n = j`. ∎
+
+*Remark.* A random family has `|𝒜| = O(n² log N)`, so `j ≥ C n² |V| log |V|` is enough (not formalized). By 20.2,
+`j ≥ χ(K_n^G) - n` is necessary.
+
+**22.4 Corollary (not found).** Let `Q` be a clique in a finite graph `G` which is completely joined to a set
+`W`, with `|Q| ≥ 64 |W|³`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible.
+
+*Proof.* `G[W] ∨ K_{|Q|} → G`; use 22.3 and 2.4. ∎
+
+**22.5 Theorem (not found).** For each `n` there is `J` such that for all compatible `G` with `χ(G) = n + 1` and all
+`j ≥ J` the graph `G ∨ K_j` is compatible. More generally `J` depends only on `n` and `q` if `χ(K_n^G) ≤ q`.
+
+So in the cone conjecture, for given `χ(G)`, only a bounded number of cone vertices is open.
+
+*Proof.* *Suppose there is a family `ℋ` of functions `[N] → [n]` such that each `S` with `|S| = n` is mapped
+injectively by some `h ∈ ℋ`. If `q |ℋ| ≤ j`, then `G ∨ K_j` is compatible.* Let `ψ` be a `q`-colouring of `K_n^G`.
+The code of `(f, S)` is `(h, ψ(h ∘ f))`, with `h` injective on `S`. If `f`, `g` are as in 22.1 and `h` is injective on
+`S`, then `h ∘ f` and `h ∘ g` are co-proper, as `f`, `g` have values in `S`. So `ψ(h ∘ f) ≠ ψ(h ∘ g)`.
+
+For `N ≤ p^{n+2}` and `p > n²(n + 1)` identify `[N]` with polynomials of degree at most `n + 1`. For given `S` there is
+`x` at which all members of `S` have different values. So the functions given by a point `x` and an ordered `n`-tuple
+of values suffice, and `|ℋ| = p^{n+1}`. With Bertrand's postulate `q p^{n+1} ≤ j` for all large `j`. ∎
+
+**22.6 Theorem (not found).** Let `χ(G) = 5` and `q = χ(K_4^G)`.
+1. `G ∨ K_j` is compatible for all `j ≥ q + 12`, and incompatible for all `j < q - 4`.
+2. `G ∨ K_j` is compatible for all `j ≥ 4 |V(G)| + 8`.
+3. If `G` is compatible, then `G ∨ K_j` is compatible for all `j ≥ 16`.
+4. If `G` is compatible, but some `G ∨ K_j` is not, then `j ≤ 15` and all neighbourhoods in `G` are bipartite.
+
+*Proof.* 1. The second part is 20.2. For the first part let `Ψ` be a selector for `G` at level `3` (16.1). The code of
+`(f, S)`, with `|S| = 4`, is as follows. Choose names for the elements of all small sets of colours.
+* If `f` has at most two values, take the value `Ψ(f)`.
+* If `f` has three values, let `u` be the fourth element of `S`. Take the name of `u` in `S` and the name of `Ψ(f)`
+  in `Im f`. These are `4 · 3` symbols.
+* If `f` has four values, take the colour of `f` in a `q`-colouring of `K_S^G`. These are `q` further symbols.
+
+Let `f`, `g` be as in 22.1 with the same code. *At most two values:* `Ψ(f) = Ψ(g)` is a common value, so `f`, `g` have
+at most three values in total, a contradiction to the choice of `Ψ`. *Three values:* if `Im f = Im g`, then
+`Ψ(f) = Ψ(g)`, a contradiction. If not, `Im f ∪ Im g ⊆ S ∩ T` has at least four elements, so `S = T`. Then `u` is the
+same for both, and `Im f = S ∖ {u} = Im g`. *Four values:* `S = Im f ⊆ T`, so `S = T`, and the colours are different.
+
+2. `q ≤ 4(|V| - 1)` by 22.2. 3. `q = 4`. 4. This is 3 and 20.3. ∎
+
+For example `K(2k + 3, k) ∨ K_j` is compatible for all `j ≥ 4 C(2k + 3, k) + 8`. This improves the
+exponential bound of 17.3.
+
+**22.7 Corollary (not found).** There is a compatible finite graph `G` which has no selector at level `χ(G) - 1`.
+
+*Proof.* Take `G₀ ∨ K_j` with `G₀` as in 21.3 and `j = 64 |V(G₀)|³`. ∎
+
+So selectors are sufficient but not necessary for compatibility, and the cone conjecture cannot be proved
+by showing that compatible graphs have selectors.
+
+## 23. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
@@ -861,11 +953,11 @@ compatible.
   least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
   pinning.
 
-## 23. Open here
+## 24. Open here
 
 Conjectures with a Lean statement and partial results are in
 [`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,
-repair by cones, Kneser graphs with fixed `k`, independence number two, and pinning.
+Kneser graphs with fixed `k`, independence number two, and pinning.
 
 The sufficient conditions and those of Section 5 do not meet: we have no structural
 characterization.
@@ -890,6 +982,8 @@ characterization.
   Halle-Wittenberg 10 (1961) 116–117.
 * C. C. Harner, R. C. Entringer, *Arc colorings of digraphs*, J. Combin. Theory Ser. B 13 (1972)
   219–225.
+* W. H. Kautz, R. C. Singleton, *Nonrandom binary superimposed codes*, IEEE Trans. Inform. Theory 10 (1964)
+  363–377.
 * L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
   319–324.
 * J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.

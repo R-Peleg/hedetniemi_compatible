@@ -3,6 +3,7 @@ Copyright (c) 2026 Reuven Peleg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Reuven Peleg
 -/
+import GraphCity.Coloring.ConeCode
 import GraphCity.Coloring.SelectorHub
 import HedetniemiCompatible.Selector
 
@@ -108,13 +109,21 @@ theorem compatible_join_top_iff_product_of_hasHub [Finite V]
         (product G H).chromaticNumber = G.chromaticNumber :=
   (compatible_join_top_iff_of_hasHub hG hhub).trans (colorGraph_colorable_add_iff hG)
 
-/-- Graphs with such a subgraph have compatible iterated cones. -/
+/-- Graphs with such a subgraph have compatible iterated cones. A linear number of cone vertices is
+enough. -/
 theorem compatible_join_top_of_hasHub [Fintype V] (hG : G.chromaticNumber = (m + 3 + 1 : ℕ))
-    (hhub : HasHub G m) (hj : (m + 3) ^ Fintype.card V ≤ m + 3 + j) :
+    (hhub : HasHub G m) (hj : (Fintype.card V - 1) * (m + 3) ≤ m + 3 + j) :
     Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
   classical
-  refine (compatible_join_top_iff_of_hasHub hG hhub).2 (Colorable.mono hj ?_)
-  simpa using (colorGraph (m + 3) G).colorable_of_fintype
+  have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
+  have : Nonempty V := by
+    by_contra hV
+    rw [not_nonempty_iff] at hV
+    exact hG0 (.of_isEmpty _)
+  have h1 := ConeCode.colorGraph_colorable_of_monochromatic
+    (ConeCode.meetsMonochromatic_erase hG0 (Classical.arbitrary V))
+  rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ] at h1
+  exact (compatible_join_top_iff_of_hasHub hG hhub).2 (h1.mono hj)
 
 /-- If a compatible graph with `χ(G) = m + 4` contains a clique of size `m` completely joined to a
 connected non-bipartite subgraph, then it has a selector. -/
