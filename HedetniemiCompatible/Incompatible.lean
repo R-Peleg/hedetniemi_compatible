@@ -129,14 +129,15 @@ theorem noFive_of_girth {X : Type*} {F : SimpleGraph X}
       h2, h2.symm, h4, h5, h6])
   simp at this
 
-/-- For all large `n` there is an `(n + 1)`-critical graph which is pinned-incompatible at some
-vertex. -/
-theorem exists_critical_pinnedIncompatible : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (V : Type u) (_ : Finite V)
-    (G : SimpleGraph V) (x : V), IsCritical G n ∧ PinnedIncompatible n G x := by
+/-- For all large `n` there is an `(n + 1)`-critical graph with at most `C n` vertices which is
+pinned-incompatible at some vertex. Here `C` does not depend on `n`. -/
+theorem exists_critical_pinnedIncompatible_card_le : ∃ C n₀ : ℕ, ∀ n ≥ n₀, ∃ (V : Type u)
+    (_ : Finite V) (G : SimpleGraph V) (x : V), IsCritical G n ∧ PinnedIncompatible n G x ∧
+      Nat.card V ≤ C * n := by
   obtain ⟨X, _, F, hX, -, hg, hE⟩ :=
     SparseExpander.exists_sparse_expander.{u} (k := 6) (by norm_num) 5
   have hF := noFive_of_girth hg
-  refine ⟨10 * Fintype.card X + 40, fun n hn ↦ ?_⟩
+  refine ⟨Fintype.card X, 10 * Fintype.card X + 40, fun n hn ↦ ?_⟩
   let q := n / 5 + 1
   have hχ : ¬ (blowup F q).Colorable n := by
     intro h
@@ -156,9 +157,21 @@ theorem exists_critical_pinnedIncompatible : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃
     rw [not_nonempty_iff] at hs
     exact hG.not_colorable (.of_isEmpty n)
   obtain ⟨x⟩ := hs
-  exact ⟨s, inferInstance, G, x, hG, PinnedIncompatible.of_hom
+  refine ⟨s, inferInstance, G, x, hG, PinnedIncompatible.of_hom
     (G' := blowup F q) ⟨Subtype.val, fun h ↦ hsub _ _ h⟩
-    (pinnedIncompatible_blowup hF (by omega) x.1)⟩
+    (pinnedIncompatible_blowup hF (by omega) x.1), ?_⟩
+  calc Nat.card s ≤ Nat.card (X × Fin q) := Finite.card_subtype_le _
+    _ = Fintype.card X * q := by simp
+    _ ≤ Fintype.card X * n := Nat.mul_le_mul_left _ (by omega)
+
+/-- For all large `n` there is an `(n + 1)`-critical graph which is pinned-incompatible at some
+vertex. -/
+theorem exists_critical_pinnedIncompatible : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (V : Type u) (_ : Finite V)
+    (G : SimpleGraph V) (x : V), IsCritical G n ∧ PinnedIncompatible n G x := by
+  obtain ⟨_, n₀, h⟩ := exists_critical_pinnedIncompatible_card_le.{u}
+  refine ⟨n₀, fun n hn ↦ ?_⟩
+  obtain ⟨V, hV, G, x, h1, h2, -⟩ := h n hn
+  exact ⟨V, hV, G, x, h1, h2⟩
 
 /-- For all large `n`: every `(n + 1)`-critical graph minus an edge is contained in an
 `(n + 1)`-critical incompatible graph. -/

@@ -5,9 +5,11 @@ Authors: Reuven Peleg
 -/
 import HedetniemiCompatible.Cone
 import HedetniemiCompatible.Conjectures.Cone
+import HedetniemiCompatible.Conjectures.EdgeCount
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
+import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.Hajos
 import HedetniemiCompatible.Incompatible
@@ -368,3 +370,45 @@ open HedetniemiCompatible
 
 /-- info: 'GraphCity.Selector.neighborSet_fiveCycleHub_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.neighborSet_fiveCycleHub_colorable
+
+/-- info: 'GraphCity.Konig.exists_cover_matching' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.Konig.exists_cover_matching
+
+/-- info: 'GraphCity.exists_finset_forall_le_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.exists_finset_forall_le_degree
+
+/-- info: 'GraphCity.exists_finset_mul_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.exists_finset_mul_card_le
+
+/-- info: 'GraphCity.CliqueJoin.exists_clique_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms GraphCity.CliqueJoin.exists_clique_join
+
+/-- info: 'HedetniemiCompatible.compatible_of_cube_card_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_cube_card_sub_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_card_le_add_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_le_add_two
+
+/-- info: 'HedetniemiCompatible.compatible_of_cube_card_edgeFinset_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_cube_card_edgeFinset_sub_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_card_edgeFinset_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_edgeFinset_lt
+
+/-- info: 'HedetniemiCompatible.exists_critical_pinnedIncompatible_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_critical_pinnedIncompatible_card_le
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_cube_card_compl_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_cube_card_compl_le
+
+/-- info: 'HedetniemiCompatible.compatible_of_card_turanGraph_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_turanGraph_lt
+
+/-- info: 'HedetniemiCompatible.compatible_of_sq_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_lt
+
+/-- info: 'HedetniemiCompatible.Conjectures.LinearExcessStatement.edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.LinearExcessStatement.edges

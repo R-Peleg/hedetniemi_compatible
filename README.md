@@ -43,6 +43,11 @@ project asks which finite graphs `G` never take part in a counterexample.
 | `G` compatible ⇒ `G ∨ K_j` compatible for all `j ≥ J(χ(G))` | `exists_forall_compatible_join_top` | not found in the literature |
 | `χ(G) = 5`: `G ∨ K_j` is compatible for `j ≥ χ(K_4^G) + 5`, and for `j ≥ 8` if `G` is compatible | `compatible_join_top_of_five`, `Compatible.join_top_of_five` | not found in the literature |
 | `χ(G) = 5`, `G` compatible, any four vertices of some odd cycle have a common neighbour ⇒ all `G ∨ K_j` compatible | `Compatible.join_top_of_hasSharedHub` | not found in the literature |
+| Few vertices: `1730 (\|V(G)\| - χ)^3 ≤ χ`, or `\|V(G)\| ≤ χ + 2` | `compatible_of_cube_card_sub_le`, `compatible_of_card_le_add_two` | not found in the literature |
+| **Few edges**, `χ = n + 1`: `\|E(G)\| ≤ n(n+1)/2 + n^{4/3}/25`, or `2\|E(G)\| < n(n+4)` | `compatible_of_cube_card_edgeFinset_sub_le`, `compatible_of_card_edgeFinset_lt` | not found in the literature |
+| Incompatible graphs with at most `C n` vertices and `C n^2` edges, `χ = n + 1`, `n` large | `exists_not_compatible_card_le` | from the note |
+| Few missing edges: `m` nonadjacent pairs, `514 m^3 ≤ \|V(G)\|` | `compatible_of_cube_card_compl_le` | not found in the literature |
+| Many edges: more than the Turán graph with `χ - 1` parts | `compatible_of_card_turanGraph_lt` | from Turán 1941 |
 | Compatible graphs need not have selectors | `exists_compatible_not_hasSelector` | not found in the literature |
 
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.

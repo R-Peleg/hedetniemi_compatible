@@ -2,10 +2,12 @@ import HedetniemiCompatible.Audit
 import HedetniemiCompatible.Characterization
 import HedetniemiCompatible.Cone
 import HedetniemiCompatible.Conjectures.Cone
+import HedetniemiCompatible.Conjectures.EdgeCount
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
 import HedetniemiCompatible.Conjectures.Pinning
 import HedetniemiCompatible.Defs
+import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.Expansion
 import HedetniemiCompatible.Hajos

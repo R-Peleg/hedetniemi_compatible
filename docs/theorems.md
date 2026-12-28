@@ -3,7 +3,7 @@
 Graphs are simple; `G × H` is the categorical product; `n` is a number of colours.
 "Known" means the statement is in the cited literature. "Not found" means a short search
 (December 2026) did not turn it up: Zhu's 2025 survey, Turzík 1983, Broere–Matsoha 2017,
-arXiv:1810.00648 and arXiv:1911.09799, and for Sections 15–19 a few web searches. We could not read
+arXiv:1810.00648 and arXiv:1911.09799, and for Sections 15–19 and 24 a few web searches. We could not read
 Zhu's 1998 survey, Sauer's 2001 survey or Sauer–Zhu 1992. So "not found" is weaker than a claim of
 novelty.
 
@@ -268,6 +268,8 @@ theorem based on `(χ-1)`-cliques applies.
 Lemma 3.4), a `k`-critical subgraph of `G` is `K_k`, `K_{k-3} ∨ C_5`, or `K_{k-4} ∨ A` with `A`
 4-critical on 7 vertices. In the first two every vertex lies in a `(k-1)`-clique. The third is
 8.4. Use 2.4. ∎
+
+For `|V(G)| ≤ χ(G) + 2` a formalized proof is in 24.4, with consequences for the number of edges.
 
 Theorem 3.2 of that paper says that, for `k ≥ 6`, all `G`, `H` with `min(χ(G), χ(H)) = k`,
 `|V(G)| ≤ k + 3` and `|V(H)| ≤ k + 4` satisfy `χ(G × H) = k` iff
@@ -1028,7 +1030,95 @@ So for `χ(G) = 5` a counterexample to the cone conjecture gives a vertex `z` of
 neighbourhood contains an image of `G`, but no odd wheel. If a neighbourhood in `K_5^H` which is not `4`-colourable always
 contained an odd wheel, then the cone conjecture would hold for `χ = 5`. We do not know whether this is true.
 
-## 24. Known, not formalized
+## 24. The number of vertices and edges
+
+Every graph with `χ(G) = k` has at least `k` vertices and at least `k(k-1)/2` edges. We show that graphs which are close to
+these bounds are compatible, and so are graphs with very many edges. Proofs of 24.1–24.3 are in
+[GraphCity](../graph_city/GraphCity/Coloring/CliqueJoin.lean).
+
+**24.1 König's theorem (Kőnig 1931).** Let `r` be a relation between finite sets `A` and `B`. There are `T ⊆ A` and `R ⊆ B` such that no
+pair in `r` lies between `A ∖ T` and `B ∖ R`, and such that `r` contains injections `T → B ∖ R` and `R → A ∖ T`.
+
+*Proof.* Let `(T, R)` be a cover with `|T| + |R|` minimal. For `Y ⊆ T` let `N ⊆ B ∖ R` be the set of the elements related to `Y`. Then
+`(T ∖ Y, R ∪ N)` is a cover, so `|Y| ≤ |N|`. Hall's theorem gives the first injection, and the second one is symmetric. ∎
+
+**24.2 Theorem (not found in this form).** Let `χ(G) = k` and `|V(G)| ≤ k + p`. There are a clique `Q` and a set `W` completely joined to
+`Q` with `|W| ≤ 3p`, `|Q| ≥ k - 2p` and `χ(G) = χ(G[W]) + |Q|`.
+
+For `k`-critical graphs with at most `2k - 2` vertices, Gallai (1963) proved that the complement is disconnected. Here `G`
+is arbitrary, and the proof is short.
+
+*Proof.* Two nonadjacent vertices can share a colour. So if there are `s` disjoint nonadjacent pairs, then `k ≤ |V| - s`, and
+`s ≤ p`. Take `s` maximal. Let `W₀` be the set of the `2s` vertices in the pairs, and `Q₀` its complement, a clique by maximality. Apply
+24.1 to the nonadjacent pairs between `W₀` and `Q₀`. We get `T ⊆ W₀` and `R ⊆ Q₀` such that `W₀ ∖ T` is completely joined to
+`Q = Q₀ ∖ R`, and the elements of `T` and `R` have distinct nonadjacent partners in `Q` and `W₀ ∖ T`. These are `|T| + |R|`
+disjoint nonadjacent pairs, so `|T| + |R| ≤ s`. Let `W = (W₀ ∖ T) ∪ R`. Then `|W| ≤ 2s + |R| ≤ 3p`, and
+`|Q| = |V| - 2s - |R| ≥ (k + s) - 3s ≥ k - 2p`. Colour `W` with `χ(G[W])` colours and `Q` with `|Q|` new ones, and give each `t ∈ T` the
+colour of its partner in `Q`. This is a proper colouring of `G`. The other inequality is clear. ∎
+
+**24.3 Lemma (Dirac 1952).** If `G` is not `n`-colourable, then some set `U` of vertices has `G[U]` not `n`-colourable and
+`n |U| ≤ 2 |E(G)|`.
+
+*Proof.* Take `U` minimal. Each `u ∈ U` has at least `n` neighbours in `U`, since otherwise an `n`-colouring of `G[U ∖ {u}]` extends
+to `u`. Sum the degrees. ∎
+
+**24.4 Theorem, few vertices (not found).** Let `χ(G) = k`.
+1. If `1730 (|V(G)| - k)^3 ≤ k`, then `G` is compatible.
+2. If `|V(G)| ≤ k + 2`, then `G` is compatible, for every `k`.
+
+*Proof.* Let `p = |V(G)| - k`, and take `Q`, `W` from 24.2. By 22.4 `G` is compatible if `64 |W|^3 ≤ |Q|`. This holds if
+`1728 p^3 ≤ k - 2p`, which gives 1. For 2 we may assume `k ≥ 5`, by 3.1. Now `χ(G[W]) = k - |Q| ≤ 4`. Move `4 - χ(G[W])` vertices from `Q` to
+`W`. Then `χ(G[W]) = 4`, and `G[W] ∨ K_{k-4}` is a subgraph of `G` with chromatic number `k`. It is compatible by 8.4. Use 2.4. ∎
+
+Part 2 is weaker than 9.1, but it does not use the classification of small critical graphs, and it is formalized.
+
+**24.5 Theorem, few edges (not found).** Let `χ(G) = n + 1`.
+1. If `1730 (2|E(G)| - n(n+1))^3 ≤ (n+1) n^3`, then `G` is compatible. In particular `|E(G)| ≤ n(n+1)/2 + n^{4/3}/25` is sufficient.
+2. If `2|E(G)| < n(n+4)`, then `G` is compatible, for every `n`.
+
+*Proof.* Let `2|E(G)| < n(n + p + 2)`. By 24.3 there is `U` with `χ(G[U]) = n + 1` and `|U| ≤ n + 1 + p`. By 2.4 it is enough that `G[U]` is
+compatible. Apply 24.4, with `p = ⌊(2|E(G)| - n(n+1))/n⌋` for 1, and `p = 2` for 2. ∎
+
+There is no condition on the number of vertices here: `G` may be large and sparse.
+
+**24.6 Remark (not formalized).** For `k`-critical graphs with `k + p` vertices, `2 ≤ p ≤ k - 1`, Gallai (1963) proved
+`|E| ≥ k(k-1)/2 + pk - p(p+1)/2 - 1`. We know this bound only from later papers which quote it. It increases with `p`. Together with 9.1 it gives:
+if `χ(G) = k ≥ 5` and `|E(G)| < k(k-1)/2 + 4k - 11`, then `G` is compatible. For example every `5`-chromatic graph with at most `18` edges
+is compatible. (A critical subgraph with `p ≤ 3` is compatible by 9.1. For `4 ≤ p ≤ k - 1` it has at least
+`k(k-1)/2 + 4k - 11` edges by Gallai's bound, and for `p ≥ k` at least `(k-1)(k+p)/2 ≥ k(k-1)`, which is more.) The same bound
+improves the constant in 24.5 by a factor of about `2`.
+
+**24.7 Theorem (upper bounds; the graphs are those of the note, 5.5).** There is `C` such that for all large `n` some incompatible `G` has
+`χ(G) = n + 1`, `|V(G)| ≤ C n` and `|E(G)| ≤ C n^2`.
+
+*Proof.* The graph in 13.3 is a subgraph of `F[K_q]` with a fixed graph `F` and `q = ⌊n/5⌋ + 1 ≤ n`. So it has at most `|V(F)| n` vertices. ∎
+
+So let `e(k)` be the largest number such that all graphs with `χ(G) = k` and at most `e(k)` edges are compatible, and define
+`v(k)` in the same way for vertices. For large `k`
+
+`k + c k^{1/3} ≤ v(k) ≤ C k` and `k(k-1)/2 + c k^{4/3} ≤ e(k) ≤ C k^2`
+
+with constants `c, C > 0`. The bound for `e` has the right order, but the excess over `k(k-1)/2` is not known. The exponent `1/3` comes from the
+cubic bound in 22.3. See
+[`Conjectures/EdgeCount.lean`](../HedetniemiCompatible/Conjectures/EdgeCount.lean).
+
+**24.8 Theorem, few missing edges (not found).** If `m` pairs of vertices of `G` are not adjacent and `514 m^3 ≤ |V(G)|`, then `G` is
+compatible.
+
+*Proof.* Let `W` be the set of the vertices with a nonneighbour, so `|W| ≤ 2m`. The other vertices form a clique `Q` which is completely joined to `W`, and
+`64 |W|^3 ≤ 512 m^3 ≤ |V(G)| - 2m ≤ |Q|`. Use 22.4. ∎
+
+**24.9 Theorem, many edges (a direct consequence of Turán 1941).** If `χ(G) = n + 1` and `G` has more edges than the Turán graph
+`T_n(N)`, `N = |V(G)|`, then `G` is compatible. In particular `2n |E(G)| > (n-1) N^2` is sufficient.
+
+*Proof.* By Turán's theorem `G` contains `K_{n+1}`. ∎
+
+**24.10 Remark (not formalized).** Brouwer (1981) showed that a `K_{n+1}`-free graph with `N ≥ 2n + 1` vertices and at least
+`|E(T_n(N))| - ⌊N/n⌋ + 2` edges is `n`-colourable. So this number of edges is sufficient too. For fixed `n` for which there is an incompatible `F` with
+`χ(F) = n + 1`, the term `⌊N/n⌋` has the right order: the disjoint union of `F` and `T_n(N - |V(F)|)` is incompatible, has
+chromatic number `n + 1`, and has at least `|E(T_n(N))| - |V(F)| N` edges.
+
+## 25. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
   `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
@@ -1045,20 +1135,24 @@ contained an odd wheel, then the cone conjecture would hold for `χ = 5`. We do 
   least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
   pinning.
 
-## 25. Open here
+## 26. Open here
 
 Conjectures with a Lean statement and partial results are in
 [`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,
-Kneser graphs with fixed `k`, independence number two, and pinning.
+Kneser graphs with fixed `k`, independence number two, pinning, and the number of vertices and edges.
 
 The sufficient conditions and those of Section 5 do not meet: we have no structural
 characterization.
 
 ## References
 
+* A. E. Brouwer, *Some lotto numbers from an extension of Turán's theorem*, Math. Centr. report ZW152, Amsterdam (1981);
+  quoted from D. Korándi, A. Roberts, A. Scott, *Exact stability for Turán's theorem*, Adv. Comb. 2021:9, Theorem 1.1.
 * S. A. Burr, P. Erdős, L. Lovász, *On graphs of Ramsey type*, Ars Combin. 1 (1976) 167–190.
 * I. Broere, M. D. V. Matsoha, *Applications of Hajós-type constructions to the Hedetniemi
   conjecture*, J. Graph Theory 85 (2017) 585–594.
+* G. A. Dirac, *A property of 4-chromatic graphs and some remarks on critical graphs*, J. London Math. Soc. 27 (1952)
+  85–92.
 * D. Duffus, B. Sands, R. E. Woodrow, *On the chromatic number of the product of graphs*,
   J. Graph Theory 9 (1985) 487–495.
 * M. El-Zahar, N. W. Sauer, *The chromatic number of the product of two 4-chromatic graphs is 4*,
@@ -1070,12 +1164,14 @@ characterization.
 * P. Erdős, A. L. Rubin, H. Taylor, *Choosability in graphs*, Congr. Numer. 26 (1980) 125–157.
 * R. Fukasaku, M. Furuya, A. Higashitani, *An algebraic reduction of Hedetniemi's conjecture*,
   arXiv:1911.09799 (2019).
+* T. Gallai, *Kritische Graphen II*, Publ. Math. Inst. Hungar. Acad. Sci. 8 (1963) 373–395.
 * G. Hajós, *Über eine Konstruktion nicht n-färbbarer Graphen*, Wiss. Z. Martin-Luther-Univ.
   Halle-Wittenberg 10 (1961) 116–117.
 * C. C. Harner, R. C. Entringer, *Arc colorings of digraphs*, J. Combin. Theory Ser. B 13 (1972)
   219–225.
 * W. H. Kautz, R. C. Singleton, *Nonrandom binary superimposed codes*, IEEE Trans. Inform. Theory 10 (1964)
   363–377.
+* D. Kőnig, *Gráfok és mátrixok*, Mat. Fiz. Lapok 38 (1931) 116–119.
 * L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25 (1978)
   319–324.
 * J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004) 163–170.
@@ -1088,6 +1184,7 @@ characterization.
   Combinatorica 43 (2023) 1067–1073.
 * M. Wrochna, *Smaller counterexamples to Hedetniemi's conjecture*, arXiv:2012.13558 (2020).
 * X. Zhu, *A survey on Hedetniemi's conjecture*, arXiv:2502.16078 (2025).
+* P. Turán, *Egy gráfelméleti szélsőértékfeladatról*, Mat. Fiz. Lapok 48 (1941) 436–452.
 * D. Turzík, *A note on chromatic number of direct product of graphs*,
   Comment. Math. Univ. Carolin. 24 (1983) 461–463.
 * S. Shukla, *Neighborhood complexes, homotopy test graphs and a contribution to a conjecture of Hedetniemi*,
