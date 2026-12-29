@@ -15,9 +15,9 @@ import HedetniemiCompatible.CriticalSubgraphs
 import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.ExpansionMeasures
-import HedetniemiCompatible.ExplicitIncompatible
+import HedetniemiCompatible.ExplicitNonpersistent
 import HedetniemiCompatible.Hajos
-import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Nonpersistent
 import HedetniemiCompatible.Joins
 import HedetniemiCompatible.Kneser
 import HedetniemiCompatible.KneserDeletions
@@ -44,32 +44,32 @@ set_option linter.style.longLine false
 
 open HedetniemiCompatible
 
-/-- info: 'HedetniemiCompatible.compatible_of_chromaticNumber_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_chromaticNumber_le_four
+/-- info: 'HedetniemiCompatible.persistent_of_chromaticNumber_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_chromaticNumber_le_four
 
-/-- info: 'HedetniemiCompatible.compatible_of_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_components
+/-- info: 'HedetniemiCompatible.persistent_of_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_components
 
-/-- info: 'HedetniemiCompatible.compatible_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join
+/-- info: 'HedetniemiCompatible.persistent_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join
 
-/-- info: 'HedetniemiCompatible.compatible_of_isClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_isClique
+/-- info: 'HedetniemiCompatible.persistent_of_isClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_isClique
 
 /-- info: 'HedetniemiCompatible.colorable_of_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms colorable_of_hom
 
-/-- info: 'HedetniemiCompatible.compatible_iff_forall_chromaticNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_iff_forall_chromaticNumber_eq
+/-- info: 'HedetniemiCompatible.persistent_iff_forall_chromaticNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_iff_forall_chromaticNumber_eq
 
-/-- info: 'HedetniemiCompatible.compatible_iff_colorGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_iff_colorGraph
+/-- info: 'HedetniemiCompatible.persistent_iff_colorGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_iff_colorGraph
 
-/-- info: 'HedetniemiCompatible.weaklyCompatible_iff_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms weaklyCompatible_iff_compatible
+/-- info: 'HedetniemiCompatible.weaklyPersistent_iff_persistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms weaklyPersistent_iff_persistent
 
-/-- info: 'HedetniemiCompatible.Compatible.exists_closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.exists_closed_walk
+/-- info: 'HedetniemiCompatible.Persistent.exists_closed_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.exists_closed_walk
 
 
 /-- info: 'HedetniemiCompatible.sectional_of_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -81,47 +81,47 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.Frozen.insert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Frozen.insert
 
-/-- info: 'HedetniemiCompatible.compatible_of_rigid_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_rigid_components
+/-- info: 'HedetniemiCompatible.persistent_of_rigid_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_rigid_components
 
-/-- info: 'HedetniemiCompatible.compatible_join_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_complete
+/-- info: 'HedetniemiCompatible.persistent_join_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_complete
 
-/-- info: 'HedetniemiCompatible.compatible_of_clique_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_clique_neighbors
+/-- info: 'HedetniemiCompatible.persistent_of_clique_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_clique_neighbors
 
 /-- info: 'HedetniemiCompatible.Robust.join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Robust.join
 
-/-- info: 'HedetniemiCompatible.compatible_join_of_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_of_three
+/-- info: 'HedetniemiCompatible.persistent_join_of_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_of_three
 
-/-- info: 'HedetniemiCompatible.compatible_of_edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_edges
+/-- info: 'HedetniemiCompatible.persistent_of_edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_edges
 
-/-- info: 'HedetniemiCompatible.compatible_of_turzik' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_turzik
+/-- info: 'HedetniemiCompatible.persistent_of_turzik' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_turzik
 
-/-- info: 'HedetniemiCompatible.Compatible.product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.product
+/-- info: 'HedetniemiCompatible.Persistent.product' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.product
 
-/-- info: 'HedetniemiCompatible.compatible_of_frozen_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_frozen_components
+/-- info: 'HedetniemiCompatible.persistent_of_frozen_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_frozen_components
 
-/-- info: 'HedetniemiCompatible.compatible_of_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_skeleton
+/-- info: 'HedetniemiCompatible.persistent_of_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_skeleton
 
-/-- info: 'HedetniemiCompatible.compatible_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_degree
+/-- info: 'HedetniemiCompatible.persistent_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_degree
 
-/-- info: 'HedetniemiCompatible.Expanding.compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Expanding.compatible
+/-- info: 'HedetniemiCompatible.Expanding.persistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Expanding.persistent
 
-/-- info: 'HedetniemiCompatible.compatible_of_spectralBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_spectralBound
+/-- info: 'HedetniemiCompatible.persistent_of_spectralBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_spectralBound
 
-/-- info: 'HedetniemiCompatible.exists_compatible_large_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_compatible_large_girth
+/-- info: 'HedetniemiCompatible.exists_persistent_large_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_persistent_large_girth
 
 /-- info: 'HedetniemiCompatible.no_finite_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms no_finite_basis
@@ -132,29 +132,29 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.SkeletonCondition.cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms SkeletonCondition.cone
 
-/-- info: 'HedetniemiCompatible.not_compatible_hajosSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms not_compatible_hajosSum
+/-- info: 'HedetniemiCompatible.not_persistent_hajosSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_persistent_hajosSum
 
 /-- info: 'HedetniemiCompatible.exists_critical_pinnedIncompatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_critical_pinnedIncompatible
 
-/-- info: 'HedetniemiCompatible.exists_critical_not_compatible_containing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_critical_not_compatible_containing
+/-- info: 'HedetniemiCompatible.exists_critical_not_persistent_containing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_critical_not_persistent_containing
 
-/-- info: 'HedetniemiCompatible.exists_critical_not_compatible_clique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_critical_not_compatible_clique
+/-- info: 'HedetniemiCompatible.exists_critical_not_persistent_clique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_critical_not_persistent_clique
 
-/-- info: 'HedetniemiCompatible.not_compatible_of_hom_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms not_compatible_of_hom_kneser
+/-- info: 'HedetniemiCompatible.not_persistent_of_hom_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_persistent_of_hom_kneser
 
-/-- info: 'HedetniemiCompatible.not_compatible_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms not_compatible_kneser
+/-- info: 'HedetniemiCompatible.not_persistent_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_persistent_kneser
 
-/-- info: 'HedetniemiCompatible.not_compatible_kneser_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms not_compatible_kneser_three
+/-- info: 'HedetniemiCompatible.not_persistent_kneser_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_persistent_kneser_three
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_large_odd_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_large_odd_girth
+/-- info: 'HedetniemiCompatible.exists_not_persistent_large_odd_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_large_odd_girth
 
 /-- info: 'GraphCity.Pinned.pinnedIncompatible_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Pinned.pinnedIncompatible_blowup
@@ -174,47 +174,47 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.hasSelector_of_edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms hasSelector_of_edges
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_of_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_hasSelector
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_hasSelector
 
-/-- info: 'HedetniemiCompatible.Compatible.join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top
+/-- info: 'HedetniemiCompatible.Persistent.join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_top
 
-/-- info: 'HedetniemiCompatible.Compatible.join_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_robust
+/-- info: 'HedetniemiCompatible.Persistent.join_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_robust
 
-/-- info: 'HedetniemiCompatible.compatible_join_of_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_of_four
+/-- info: 'HedetniemiCompatible.persistent_join_of_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_of_four
 
-/-- info: 'HedetniemiCompatible.compatible_join_four_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_four_three
+/-- info: 'HedetniemiCompatible.persistent_join_four_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_four_three
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_of_unseparated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_unseparated
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_unseparated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_unseparated
 
-/-- info: 'HedetniemiCompatible.compatible_kneser_three_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_three_join_top
+/-- info: 'HedetniemiCompatible.persistent_kneser_three_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_kneser_three_join_top
 
-/-- info: 'HedetniemiCompatible.exists_compatible_cone_not_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_compatible_cone_not_compatible
+/-- info: 'HedetniemiCompatible.exists_persistent_cone_not_persistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_persistent_cone_not_persistent
 
-/-- info: 'HedetniemiCompatible.compatible_kneser_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_two
+/-- info: 'HedetniemiCompatible.persistent_kneser_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_kneser_two
 
-/-- info: 'HedetniemiCompatible.compatible_kneser_two_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_two_join
+/-- info: 'HedetniemiCompatible.persistent_kneser_two_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_kneser_two_join
 
 /-- info: 'HedetniemiCompatible.pinnedIncompatible_iff_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms pinnedIncompatible_iff_of_frozen
 
-/-- info: 'HedetniemiCompatible.compatible_hajosSum_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_hajosSum_of_frozen
+/-- info: 'HedetniemiCompatible.persistent_hajosSum_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_hajosSum_of_frozen
 
-/-- info: 'HedetniemiCompatible.compatible_hajosSum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_hajosSum_iff
+/-- info: 'HedetniemiCompatible.persistent_hajosSum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_hajosSum_iff
 
-/-- info: 'HedetniemiCompatible.compatible_hajosSum_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_hajosSum_top_iff
+/-- info: 'HedetniemiCompatible.persistent_hajosSum_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_hajosSum_top_iff
 
 /-- info: 'HedetniemiCompatible.exists_pinned_iff_exists_clique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_pinned_iff_exists_clique
@@ -222,17 +222,17 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.Conjectures.JoinConjecture.coneConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.JoinConjecture.coneConjecture
 
-/-- info: 'HedetniemiCompatible.Conjectures.compatible_cone_of_chromaticNumber_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_cone_of_chromaticNumber_le_four
+/-- info: 'HedetniemiCompatible.Conjectures.persistent_cone_of_chromaticNumber_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.persistent_cone_of_chromaticNumber_le_four
 
 /-- info: 'HedetniemiCompatible.Conjectures.KneserConjecture.exists_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.KneserConjecture.exists_join_top
 
-/-- info: 'HedetniemiCompatible.Conjectures.compatible_of_independence_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_of_independence_two
+/-- info: 'HedetniemiCompatible.Conjectures.persistent_of_independence_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.persistent_of_independence_two
 
-/-- info: 'HedetniemiCompatible.Conjectures.compatible_of_independence_two_of_card_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_of_independence_two_of_card_le_eight
+/-- info: 'HedetniemiCompatible.Conjectures.persistent_of_independence_two_of_card_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.persistent_of_independence_two_of_card_le_eight
 
 /-- info: 'HedetniemiCompatible.Conjectures.pinningConjecture_iff_cliqueConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.pinningConjecture_iff_cliqueConjecture
@@ -264,26 +264,26 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.Kneser.hasSelector_kneser_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.hasSelector_kneser_two
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_iff_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_iff_of_hasHub
+/-- info: 'HedetniemiCompatible.persistent_join_top_iff_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_iff_of_hasHub
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_iff_product_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_iff_product_of_hasHub
+/-- info: 'HedetniemiCompatible.persistent_join_top_iff_product_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_iff_product_of_hasHub
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_hasHub
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_hasHub
 
-/-- info: 'HedetniemiCompatible.Compatible.colorGraph_colorable_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.colorGraph_colorable_add
+/-- info: 'HedetniemiCompatible.Persistent.colorGraph_colorable_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.colorGraph_colorable_add
 
-/-- info: 'HedetniemiCompatible.Compatible.join_top_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top_of_hasHub
+/-- info: 'HedetniemiCompatible.Persistent.join_top_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_top_of_hasHub
 
-/-- info: 'HedetniemiCompatible.Compatible.join_robust_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_robust_of_hasHub
+/-- info: 'HedetniemiCompatible.Persistent.join_robust_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_robust_of_hasHub
 
-/-- info: 'HedetniemiCompatible.Compatible.cone_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.cone_of_hasHub
+/-- info: 'HedetniemiCompatible.Persistent.cone_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.cone_of_hasHub
 
 /-- info: 'HedetniemiCompatible.exists_join_top_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_join_top_not_hasSelector
@@ -309,32 +309,32 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.Shift.not_colorable_shiftGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Shift.not_colorable_shiftGraph
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_of_cubic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_cubic_le
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_cubic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_cubic_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_clique_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_clique_join
+/-- info: 'HedetniemiCompatible.persistent_of_clique_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_clique_join
 
-/-- info: 'HedetniemiCompatible.exists_forall_compatible_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_forall_compatible_join_top
+/-- info: 'HedetniemiCompatible.exists_forall_persistent_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_forall_persistent_join_top
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_five
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_five
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_of_five_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_five_card
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_five_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_five_card
 
-/-- info: 'HedetniemiCompatible.compatible_kneser_three_join_top_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_kneser_three_join_top_of_le
+/-- info: 'HedetniemiCompatible.persistent_kneser_three_join_top_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_kneser_three_join_top_of_le
 
-/-- info: 'HedetniemiCompatible.Compatible.join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top_of_five
+/-- info: 'HedetniemiCompatible.Persistent.join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_top_of_five
 
-/-- info: 'HedetniemiCompatible.Compatible.of_not_compatible_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.of_not_compatible_join_top
+/-- info: 'HedetniemiCompatible.Persistent.of_not_persistent_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.of_not_persistent_join_top
 
-/-- info: 'HedetniemiCompatible.exists_compatible_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_compatible_not_hasSelector
+/-- info: 'HedetniemiCompatible.exists_persistent_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_persistent_not_hasSelector
 
 /-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable
@@ -360,17 +360,17 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.Hash.exists_hash' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Hash.exists_hash
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_iff_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_iff_of_hasSharedHub
+/-- info: 'HedetniemiCompatible.persistent_join_top_iff_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_iff_of_hasSharedHub
 
-/-- info: 'HedetniemiCompatible.Compatible.join_top_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_top_of_hasSharedHub
+/-- info: 'HedetniemiCompatible.Persistent.join_top_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_top_of_hasSharedHub
 
-/-- info: 'HedetniemiCompatible.Compatible.join_robust_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_robust_of_hasSharedHub
+/-- info: 'HedetniemiCompatible.Persistent.join_robust_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_robust_of_hasSharedHub
 
-/-- info: 'HedetniemiCompatible.Compatible.not_hasSharedHub_of_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.not_hasSharedHub_of_hom
+/-- info: 'HedetniemiCompatible.Persistent.not_hasSharedHub_of_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.not_hasSharedHub_of_hom
 
 /-- info: 'GraphCity.ConeCode.colorGraph_four_join_top_colorable_of_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_four_join_top_colorable_of_colorable
@@ -399,32 +399,32 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.CliqueJoin.exists_clique_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.CliqueJoin.exists_clique_join
 
-/-- info: 'HedetniemiCompatible.compatible_of_sq_card_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_sub_le
+/-- info: 'HedetniemiCompatible.persistent_of_sq_card_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_sq_card_sub_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_card_le_add_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_le_add_two
+/-- info: 'HedetniemiCompatible.persistent_of_card_le_add_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_card_le_add_two
 
-/-- info: 'HedetniemiCompatible.compatible_of_sq_card_edgeFinset_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_edgeFinset_sub_le
+/-- info: 'HedetniemiCompatible.persistent_of_sq_card_edgeFinset_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_sq_card_edgeFinset_sub_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_card_edgeFinset_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_edgeFinset_lt
+/-- info: 'HedetniemiCompatible.persistent_of_card_edgeFinset_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_card_edgeFinset_lt
 
 /-- info: 'HedetniemiCompatible.exists_critical_pinnedIncompatible_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_critical_pinnedIncompatible_card_le
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_le
+/-- info: 'HedetniemiCompatible.exists_not_persistent_card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_card_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_sq_card_compl_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_compl_le
+/-- info: 'HedetniemiCompatible.persistent_of_sq_card_compl_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_sq_card_compl_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_card_turanGraph_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_turanGraph_lt
+/-- info: 'HedetniemiCompatible.persistent_of_card_turanGraph_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_card_turanGraph_lt
 
-/-- info: 'HedetniemiCompatible.compatible_of_sq_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_sq_card_lt
+/-- info: 'HedetniemiCompatible.persistent_of_sq_card_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_sq_card_lt
 
 /-- info: 'HedetniemiCompatible.Conjectures.LinearExcessStatement.edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.LinearExcessStatement.edges
@@ -447,29 +447,29 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.WideFactor.product_factor_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.WideFactor.product_factor_colorable
 
-/-- info: 'HedetniemiCompatible.compatible_join_top_of_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_top_of_order
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_order
 
-/-- info: 'HedetniemiCompatible.compatible_of_clique_join_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_clique_join_order
+/-- info: 'HedetniemiCompatible.persistent_of_clique_join_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_clique_join_order
 
-/-- info: 'HedetniemiCompatible.not_compatible_join_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms not_compatible_join_factor
+/-- info: 'HedetniemiCompatible.not_persistent_join_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_persistent_join_factor
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_of_le
+/-- info: 'HedetniemiCompatible.exists_not_persistent_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_of_le
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_explicit
+/-- info: 'HedetniemiCompatible.exists_not_persistent_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_explicit
 
-/-- info: 'HedetniemiCompatible.not_compatible_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms not_compatible_sum
+/-- info: 'HedetniemiCompatible.not_persistent_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_persistent_sum
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_eq
+/-- info: 'HedetniemiCompatible.exists_not_persistent_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_card_eq
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_card_edgeFinset_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_card_edgeFinset_eq
+/-- info: 'HedetniemiCompatible.exists_not_persistent_card_edgeFinset_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_card_edgeFinset_eq
 
 /-- info: 'GraphCity.PairCayley.odd_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.PairCayley.odd_girth
@@ -492,23 +492,23 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.WideFactor.eliminationWidthLE_join_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.WideFactor.eliminationWidthLE_join_factor
 
-/-- info: 'HedetniemiCompatible.compatible_of_lt_minDegree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_lt_minDegree
+/-- info: 'HedetniemiCompatible.persistent_of_lt_minDegree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_lt_minDegree
 
-/-- info: 'HedetniemiCompatible.compatible_of_forall_card_edges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_forall_card_edges_le
+/-- info: 'HedetniemiCompatible.persistent_of_forall_card_edges_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_forall_card_edges_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_heawood' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_heawood
+/-- info: 'HedetniemiCompatible.persistent_of_heawood' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_heawood
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_vertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_vertexTransitive
+/-- info: 'HedetniemiCompatible.exists_not_persistent_vertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_vertexTransitive
 
-/-- info: 'HedetniemiCompatible.exists_isDegenerate_not_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_isDegenerate_not_compatible
+/-- info: 'HedetniemiCompatible.exists_isDegenerate_not_persistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_isDegenerate_not_persistent
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_eliminationWidth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_eliminationWidth
+/-- info: 'HedetniemiCompatible.exists_not_persistent_eliminationWidth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_eliminationWidth
 
 /-- info: 'HedetniemiCompatible.Conjectures.not_treewidthStatement_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.not_treewidthStatement_two
@@ -537,101 +537,101 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.HoffmanTight.exists_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.HoffmanTight.exists_tight
 
-/-- info: 'HedetniemiCompatible.compatible_of_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_weight_le
+/-- info: 'HedetniemiCompatible.persistent_of_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_weight_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_card_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_card_neighbors
+/-- info: 'HedetniemiCompatible.persistent_of_card_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_card_neighbors
 
-/-- info: 'HedetniemiCompatible.compatible_of_expansion_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_expansion_factor
+/-- info: 'HedetniemiCompatible.persistent_of_expansion_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_expansion_factor
 
-/-- info: 'HedetniemiCompatible.compatible_of_walkEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_walkEigenvalue
+/-- info: 'HedetniemiCompatible.persistent_of_walkEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_walkEigenvalue
 
-/-- info: 'HedetniemiCompatible.compatible_of_walkEigenvalue_adjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_walkEigenvalue_adjMatrix
+/-- info: 'HedetniemiCompatible.persistent_of_walkEigenvalue_adjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_walkEigenvalue_adjMatrix
 
-/-- info: 'HedetniemiCompatible.compatible_of_spectralBound_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_spectralBound_le
+/-- info: 'HedetniemiCompatible.persistent_of_spectralBound_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_spectralBound_le
 
-/-- info: 'HedetniemiCompatible.compatible_of_bijumbled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_bijumbled
+/-- info: 'HedetniemiCompatible.persistent_of_bijumbled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_bijumbled
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_expander' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_expander
+/-- info: 'HedetniemiCompatible.exists_not_persistent_expander' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_expander
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_hoffman' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_hoffman
+/-- info: 'HedetniemiCompatible.exists_not_persistent_hoffman' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_hoffman
 
-/-- info: 'HedetniemiCompatible.compatible_iff_extensions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_iff_extensions
+/-- info: 'HedetniemiCompatible.persistent_iff_extensions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_iff_extensions
 
-/-- info: 'HedetniemiCompatible.compatible_of_lists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_lists
+/-- info: 'HedetniemiCompatible.persistent_of_lists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_lists
 
-/-- info: 'HedetniemiCompatible.compatible_of_list_tests' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_list_tests
+/-- info: 'HedetniemiCompatible.persistent_of_list_tests' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_list_tests
 
-/-- info: 'HedetniemiCompatible.compatible_of_list_touching' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_list_touching
+/-- info: 'HedetniemiCompatible.persistent_of_list_touching' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_list_touching
 
-/-- info: 'HedetniemiCompatible.compatible_join_of_partialSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_of_partialSelector
+/-- info: 'HedetniemiCompatible.persistent_join_of_partialSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_of_partialSelector
 
-/-- info: 'HedetniemiCompatible.compatible_join_four_of_partialSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_four_of_partialSelector
+/-- info: 'HedetniemiCompatible.persistent_join_four_of_partialSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_four_of_partialSelector
 
-/-- info: 'HedetniemiCompatible.Compatible.join_partial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.join_partial
+/-- info: 'HedetniemiCompatible.Persistent.join_partial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_partial
 
-/-- info: 'HedetniemiCompatible.Compatible.not_isWide_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.not_isWide_five
+/-- info: 'HedetniemiCompatible.Persistent.not_isWide_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.not_isWide_five
 
-/-- info: 'HedetniemiCompatible.Compatible.exists_walk_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.exists_walk_seven
+/-- info: 'HedetniemiCompatible.Persistent.exists_walk_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.exists_walk_seven
 
-/-- info: 'HedetniemiCompatible.Compatible.exists_walk_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Compatible.exists_walk_five
+/-- info: 'HedetniemiCompatible.Persistent.exists_walk_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.exists_walk_five
 
-/-- info: 'HedetniemiCompatible.not_compatible_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms not_compatible_of_local
+/-- info: 'HedetniemiCompatible.not_persistent_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms not_persistent_of_local
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_isWide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_isWide
+/-- info: 'HedetniemiCompatible.exists_not_persistent_isWide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_isWide
 
-/-- info: 'HedetniemiCompatible.compatible_of_replacement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_replacement
+/-- info: 'HedetniemiCompatible.persistent_of_replacement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_replacement
 
-/-- info: 'HedetniemiCompatible.exists_large_girth_compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_large_girth_compatible_iff
+/-- info: 'HedetniemiCompatible.exists_large_girth_persistent_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_large_girth_persistent_iff
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_large_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_large_girth
+/-- info: 'HedetniemiCompatible.exists_not_persistent_large_girth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_large_girth
 
-/-- info: 'HedetniemiCompatible.compatible_sum_partner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_sum_partner
+/-- info: 'HedetniemiCompatible.persistent_sum_partner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_sum_partner
 
-/-- info: 'HedetniemiCompatible.exists_connected_compatible_critical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_connected_compatible_critical
-
-/-- info: 'HedetniemiCompatible.tendsto_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms tendsto_compatible
+/-- info: 'HedetniemiCompatible.exists_connected_persistent_critical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_connected_persistent_critical
 
 /-- info: 'HedetniemiCompatible.tendsto_persistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms tendsto_persistent
 
-/-- info: 'HedetniemiCompatible.compatible_iff_persistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_iff_persistent
+/-- info: 'HedetniemiCompatible.tendsto_persistentAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms tendsto_persistentAt
 
-/-- info: 'HedetniemiCompatible.compatible_iff_orders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_iff_orders
+/-- info: 'HedetniemiCompatible.persistent_iff_persistentAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_iff_persistentAt
 
-/-- info: 'HedetniemiCompatible.compatible_iff_exists_tree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_iff_exists_tree
+/-- info: 'HedetniemiCompatible.persistent_iff_orders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_iff_orders
 
-/-- info: 'HedetniemiCompatible.exists_small_partner_of_not_compatible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_small_partner_of_not_compatible
+/-- info: 'HedetniemiCompatible.persistent_iff_exists_tree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_iff_exists_tree
+
+/-- info: 'HedetniemiCompatible.exists_small_partner_of_not_persistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_small_partner_of_not_persistent
 
 /-- info: 'HedetniemiCompatible.exists_same_tests' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_same_tests
@@ -642,11 +642,11 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.tfae_kneser_deletion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms tfae_kneser_deletion
 
-/-- info: 'HedetniemiCompatible.compatible_induce_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_induce_kneser
+/-- info: 'HedetniemiCompatible.persistent_induce_kneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_induce_kneser
 
-/-- info: 'HedetniemiCompatible.compatible_stableKneser_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_stableKneser_two
+/-- info: 'HedetniemiCompatible.persistent_stableKneser_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_stableKneser_two
 
 /-- info: 'HedetniemiCompatible.hasTouchingFamily_disjointness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms hasTouchingFamily_disjointness
@@ -654,47 +654,47 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.hasTouchingFamily_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms hasTouchingFamily_of_threeSets
 
-/-- info: 'HedetniemiCompatible.compatible_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_threeSets
+/-- info: 'HedetniemiCompatible.persistent_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_threeSets
 
-/-- info: 'HedetniemiCompatible.compatible_join_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_join_of_threeSets
+/-- info: 'HedetniemiCompatible.persistent_join_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_of_threeSets
 
-/-- info: 'HedetniemiCompatible.Conjectures.compatible_compl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_compl
+/-- info: 'HedetniemiCompatible.Conjectures.persistent_compl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.persistent_compl
 
-/-- info: 'HedetniemiCompatible.compatible_of_endomorphisms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_endomorphisms
+/-- info: 'HedetniemiCompatible.persistent_of_endomorphisms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_endomorphisms
 
-/-- info: 'HedetniemiCompatible.compatible_of_vertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_vertexTransitive
+/-- info: 'HedetniemiCompatible.persistent_of_vertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_vertexTransitive
 
-/-- info: 'HedetniemiCompatible.compatible_of_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_of_circularClique
+/-- info: 'HedetniemiCompatible.persistent_of_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_of_circularClique
 
 /-- info: 'HedetniemiCompatible.chromaticNumber_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms chromaticNumber_circularClique
 
-/-- info: 'HedetniemiCompatible.compatible_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_circularClique
+/-- info: 'HedetniemiCompatible.persistent_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_circularClique
 
-/-- info: 'HedetniemiCompatible.compatible_lineGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_lineGraph
+/-- info: 'HedetniemiCompatible.persistent_lineGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_lineGraph
 
-/-- info: 'HedetniemiCompatible.compatible_lineGraph_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_lineGraph_of_regular
+/-- info: 'HedetniemiCompatible.persistent_lineGraph_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_lineGraph_of_regular
+
+/-- info: 'HedetniemiCompatible.persistentAt_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistentAt_product_iff
 
 /-- info: 'HedetniemiCompatible.persistent_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms persistent_product_iff
 
-/-- info: 'HedetniemiCompatible.compatible_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms compatible_product_iff
+/-- info: 'HedetniemiCompatible.persistentAt_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistentAt_sum_iff
 
-/-- info: 'HedetniemiCompatible.persistent_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms persistent_sum_iff
+/-- info: 'HedetniemiCompatible.exists_not_persistent_free' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_free
 
-/-- info: 'HedetniemiCompatible.exists_not_compatible_free' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_free
-
-/-- info: 'HedetniemiCompatible.exists_not_compatible_isIndContained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_isIndContained
+/-- info: 'HedetniemiCompatible.exists_not_persistent_isIndContained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_isIndContained

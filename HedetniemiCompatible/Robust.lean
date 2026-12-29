@@ -14,13 +14,13 @@ has a neighbour of colour `c`. Then no map co-proper to `f` uses `c`.
 
 `G` is *`m`-robust* if of any two co-proper maps using at most `m` colours in total one is safe.
 
-* `Robust.compatible`: an `n`-robust graph with `χ(G) = n + 1` is compatible.
+* `Robust.persistent`: an `n`-robust graph with `χ(G) = n + 1` is persistent.
 * `Robust.join`: if `G` is `a`-robust and `H` is `b`-robust, `G ∨ H` is `(a + b + 1)`-robust. As
   `χ - 1` behaves in the same way, being `(χ - 1)`-robust is closed under joins.
 * `robust_zero`, `robust_one`, `robust_two`: nonempty graphs, graphs with an edge, and connected
   non-bipartite graphs are `0`-, `1`- and `2`-robust.
 
-So every join of connected graphs of chromatic number at most `3` is compatible, for instance
+So every join of connected graphs of chromatic number at most `3` is persistent, for instance
 `K_j ∨ C_5 ∨ C_5`. The human-readable proof is in `docs/theorems.md`.
 -/
 
@@ -209,25 +209,25 @@ end
 
 variable {V X : Type u} {G : SimpleGraph V} {K : SimpleGraph X} {n : ℕ}
 
-/-- If `χ(G) = n + 1` and `K_n ^ G` is `n`-colourable, then `G` is compatible. No finiteness of `G`
+/-- If `χ(G) = n + 1` and `K_n ^ G` is `n`-colourable, then `G` is persistent. No finiteness of `G`
 is needed in this direction. -/
-theorem compatible_of_colorGraph (hG : G.chromaticNumber = (n + 1 : ℕ))
-    (h : (colorGraph n G).Colorable n) : Compatible G :=
-  (compatible_iff_colorable hG).2 fun W _ H hGH ↦
+theorem persistent_of_colorGraph (hG : G.chromaticNumber = (n + 1 : ℕ))
+    (h : (colorGraph n G).Colorable n) : Persistent G :=
+  (persistent_iff_colorable hG).2 fun W _ H hGH ↦
     (colorGraph_colorable_iff (chromaticNumber_eq_succ_iff.1 hG).2).1 h W H hGH
 
-theorem Robust.compatible (h : Robust G n) (hG : G.chromaticNumber = (n + 1 : ℕ)) :
-    Compatible G := by
+theorem Robust.persistent (h : Robust G n) (hG : G.chromaticNumber = (n + 1 : ℕ)) :
+    Persistent G := by
   have : Nonempty V := by
     by_contra hV
     rw [not_nonempty_iff] at hV
     exact (chromaticNumber_eq_succ_iff.1 hG).2 (.of_isEmpty n)
-  exact compatible_of_colorGraph hG h.colorGraph_colorable
+  exact persistent_of_colorGraph hG h.colorGraph_colorable
 
-/-- The join of two connected `3`-chromatic graphs is compatible; e.g. `C_5 ∨ C_5`. Here
+/-- The join of two connected `3`-chromatic graphs is persistent; e.g. `C_5 ∨ C_5`. Here
 `χ = 6`, while cliques may have size `4` only. -/
-theorem compatible_join_of_three (hG : G.Preconnected) (hK : K.Preconnected)
-    (hG3 : G.chromaticNumber = 3) (hK3 : K.chromaticNumber = 3) : Compatible (join G K) := by
+theorem persistent_join_of_three (hG : G.Preconnected) (hK : K.Preconnected)
+    (hG3 : G.chromaticNumber = 3) (hK3 : K.chromaticNumber = 3) : Persistent (join G K) := by
   have h2 : ∀ {Y : Type u} {L : SimpleGraph Y}, L.chromaticNumber = 3 →
       ¬ L.Colorable 2 ∧ Nonempty Y := by
     intro Y L hL
@@ -238,23 +238,23 @@ theorem compatible_join_of_three (hG : G.Preconnected) (hK : K.Preconnected)
     exact h.2 (.of_isEmpty 2)
   obtain ⟨hG2, _⟩ := h2 hG3
   obtain ⟨hK2, _⟩ := h2 hK3
-  refine ((robust_two hG hG2).join (robust_two hK hK2)).compatible ?_
+  refine ((robust_two hG hG2).join (robust_two hK hK2)).persistent ?_
   rw [chromaticNumber_join, hG3, hK3]
   rfl
 
 /-- **Turzík 1983**, with a small extension: it is enough that the edges of some graph `F` on the
 same vertices, e.g. a subgraph with `χ(F) = χ(G)`, pairwise touch in `G`. -/
-theorem compatible_of_edges {F : SimpleGraph V} (hG : G.chromaticNumber = (n + 1 : ℕ))
+theorem persistent_of_edges {F : SimpleGraph V} (hG : G.chromaticNumber = (n + 1 : ℕ))
     (hF : ¬ F.Colorable n)
-    (h : ∀ ⦃a b c d⦄, F.Adj a b → F.Adj c d → Touching.Touch G {a, b} {c, d}) : Compatible G :=
-  compatible_of_colorGraph hG (Touching.colorGraph_colorable_of_edges hF h)
+    (h : ∀ ⦃a b c d⦄, F.Adj a b → F.Adj c d → Touching.Touch G {a, b} {c, d}) : Persistent G :=
+  persistent_of_colorGraph hG (Touching.colorGraph_colorable_of_edges hF h)
 
 /-- **Turzík 1983.** If any two edges of `G` without a common vertex are joined by an edge, then `G`
-is compatible. -/
-theorem compatible_of_turzik (hG : G.chromaticNumber = (n + 1 : ℕ))
+is persistent. -/
+theorem persistent_of_turzik (hG : G.chromaticNumber = (n + 1 : ℕ))
     (h : ∀ ⦃a b c d⦄, G.Adj a b → G.Adj c d → a ≠ c → a ≠ d → b ≠ c → b ≠ d →
-      G.Adj a c ∨ G.Adj a d ∨ G.Adj b c ∨ G.Adj b d) : Compatible G :=
-  compatible_of_colorGraph hG
+      G.Adj a c ∨ G.Adj a d ∨ G.Adj b c ∨ G.Adj b d) : Persistent G :=
+  persistent_of_colorGraph hG
     (Touching.colorGraph_colorable_of_turzik (chromaticNumber_eq_succ_iff.1 hG).2 h)
 
 end HedetniemiCompatible

@@ -14,8 +14,8 @@ import Mathlib.Combinatorics.Pigeonhole
 * `hasTouchingFamily_of_threeSets`: let `G` be a finite graph which is not `n`-colourable, such that
   any two sets of three vertices, possibly overlapping, are joined by an edge. Then `G` has a
   touching family at level `n`.
-* `compatible_of_threeSets`: so `G` is compatible, for every value of `χ(G)`.
-* `compatible_join_of_threeSets`: the join of two such graphs is compatible as well.
+* `persistent_of_threeSets`: so `G` is persistent, for every value of `χ(G)`.
+* `persistent_join_of_threeSets`: the join of two such graphs is persistent as well.
 
 There is no condition on the number of vertices. If `|V(G)| > 2n`, some colour class has three
 elements. Otherwise we use Tutte's theorem for the complement of `G`, with `2n - |V(G)|` additional
@@ -255,24 +255,24 @@ section
 variable {V W : Type u} {G : SimpleGraph V} {H : SimpleGraph W} [Finite V] [Finite W]
 
 /-- **Three-set theorem.** If any two sets of three vertices of `G`, possibly overlapping, are
-joined by an edge, then `G` is compatible. -/
-theorem compatible_of_threeSets
+joined by an edge, then `G` is persistent. -/
+theorem persistent_of_threeSets
     (h : ∀ X Y : Finset V, X.card = 3 → Y.card = 3 → ∃ x ∈ X, ∃ y ∈ Y, G.Adj x y) :
-    Compatible G := by
+    Persistent G := by
   cases isEmpty_or_nonempty V
-  · exact compatible_of_isEmpty
+  · exact persistent_of_isEmpty
   obtain ⟨n, hn⟩ := exists_chromaticNumber_eq_succ G
-  exact compatible_of_hasSelector (E := Empty) hn
+  exact persistent_of_hasSelector (E := Empty) hn
     (hasTouchingFamily_of_threeSets (chromaticNumber_eq_succ_iff.1 hn).2 h).hasSelector
 
 omit [Finite V] in
 /-- If `H` satisfies the condition of the three-set theorem and `G` is any graph with a selector at
-level `χ(G) - 1`, then `G ∨ H` is compatible. -/
-theorem compatible_join_of_threeSets {E : Type*} [IsEmpty E] (hG : G.chromaticNumber = (n + 1 : ℕ))
+level `χ(G) - 1`, then `G ∨ H` is persistent. -/
+theorem persistent_join_of_threeSets {E : Type*} [IsEmpty E] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (hs : HasSelector G n E) (hH : H.chromaticNumber = (m + 1 : ℕ))
     (h : ∀ X Y : Finset W, X.card = 3 → Y.card = 3 → ∃ x ∈ X, ∃ y ∈ Y, H.Adj x y) :
-    Compatible (join G H) :=
-  compatible_join_of_partialSelector hG hs hH
+    Persistent (join G H) :=
+  persistent_join_of_partialSelector hG hs hH
     (hasTouchingFamily_of_threeSets (chromaticNumber_eq_succ_iff.1 hH).2 h).hasPartialSelector
 
 end

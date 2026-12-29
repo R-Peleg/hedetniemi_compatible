@@ -7,7 +7,7 @@ import HedetniemiCompatible.Characterization
 import GraphCity.Products.ElZaharSauer
 
 /-!
-# Graphs of chromatic number at most four are compatible
+# Graphs of chromatic number at most four are persistent
 
 M. El-Zahar, N. Sauer, *The chromatic number of the product of two 4-chromatic graphs is 4*,
 Combinatorica 5 (1985) 121–126.
@@ -27,10 +27,10 @@ universe u
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- **El-Zahar–Sauer 1985.** Every graph of chromatic number at most `4` is compatible. -/
-theorem compatible_of_chromaticNumber_le_four (h : G.chromaticNumber ≤ 4) : Compatible G := by
+/-- **El-Zahar–Sauer 1985.** Every graph of chromatic number at most `4` is persistent. -/
+theorem persistent_of_chromaticNumber_le_four (h : G.chromaticNumber ≤ 4) : Persistent G := by
   have h4 : G.Colorable 4 := chromaticNumber_le_iff_colorable.1 (by exact_mod_cast h)
-  rw [compatible_iff_forall_colorable]
+  rw [persistent_iff_forall_colorable]
   intro n hn W _ H hGH
   have hn3 : n ≤ 3 := by
     by_contra hlt
@@ -38,18 +38,18 @@ theorem compatible_of_chromaticNumber_le_four (h : G.chromaticNumber ≤ 4) : Co
   exact (ElZaharSauer.colorable_of_le_three hn3 hGH).resolve_left hn
 
 /-- The case `χ(G) ≤ 3`. -/
-theorem compatible_of_chromaticNumber_le_three (h : G.chromaticNumber ≤ 3) : Compatible G :=
-  compatible_of_chromaticNumber_le_four (h.trans (by norm_num))
+theorem persistent_of_chromaticNumber_le_three (h : G.chromaticNumber ≤ 3) : Persistent G :=
+  persistent_of_chromaticNumber_le_four (h.trans (by norm_num))
 
 /-- In the other formulation: if `χ(G) ≤ 4` and `χ(H) ≥ χ(G)`, then `χ(G × H) = χ(G)`. -/
-theorem weaklyCompatible_of_chromaticNumber_le_four (h : G.chromaticNumber ≤ 4) :
-    WeaklyCompatible G := (compatible_of_chromaticNumber_le_four h).weaklyCompatible
+theorem weaklyPersistent_of_chromaticNumber_le_four (h : G.chromaticNumber ≤ 4) :
+    WeaklyPersistent G := (persistent_of_chromaticNumber_le_four h).weaklyPersistent
 
 /-- A graph that takes part in a counterexample has chromatic number at least `5`. -/
-theorem five_le_chromaticNumber_of_not_compatible (h : ¬ Compatible G) :
+theorem five_le_chromaticNumber_of_not_persistent (h : ¬ Persistent G) :
     5 ≤ G.chromaticNumber := by
   by_contra hlt
-  refine h (compatible_of_chromaticNumber_le_four ?_)
+  refine h (persistent_of_chromaticNumber_le_four ?_)
   rw [not_le, show (5 : ℕ∞) = 4 + 1 by norm_num] at hlt
   exact Order.le_of_lt_add_one hlt
 

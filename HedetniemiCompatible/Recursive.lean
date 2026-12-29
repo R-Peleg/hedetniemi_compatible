@@ -12,16 +12,16 @@ import HedetniemiCompatible.Robust
 `Sectional G n`: every proper `n`-colouring `φ` of `G × H`, with `H` connected and not
 `n`-colourable, has a *section*, a map `s : V(G) → V(H)` such that `x ↦ φ (x, s x)` is proper.
 
-* `Sectional.compatible`: if `χ(G) = n + 1` and `Sectional G n`, then `G` is compatible.
+* `Sectional.persistent`: if `χ(G) = n + 1` and `Sectional G n`, then `G` is persistent.
 * `sectional_of_colorable_two`, `sectional_of_le_three`, `sectional_of_colorGraph`: basic examples.
   They are bipartite graphs, connected graphs for `n ≤ 3`, and graphs whose graph `K_n ^ G` is
   `n`-colourable, such as robust graphs and those of Turzík.
 * `sectional_of_components` (**recursive theorem**): let `T` be frozen. Suppose that for each
   component `C` of `G - T` there are `j` and `Q ⊆ T`, completely joined to `C`, with `χ(G[Q]) ≥ j`
   and `Sectional C (n - j)`. Then `Sectional G n`.
-* `compatible_of_clique_neighbors`: if `Q` is a clique of size `χ(G) - 4` and the common
-  neighbourhood of `Q` is not `3`-colourable, then `G` is compatible.
-* `compatible_join_complete`: if `χ(R) = 4`, then `R ∨ K_j` is compatible for every `j`.
+* `persistent_of_clique_neighbors`: if `Q` is a clique of size `χ(G) - 4` and the common
+  neighbourhood of `Q` is not `3`-colourable, then `G` is persistent.
+* `persistent_join_complete`: if `χ(R) = 4`, then `R ∨ K_j` is persistent for every `j`.
 
 The human-readable proofs are in `docs/theorems.md`.
 -/
@@ -40,10 +40,10 @@ def Sectional (G : SimpleGraph V) (n : ℕ) : Prop :=
   ∀ ⦃W : Type u⦄ (H : SimpleGraph W) (φ : V → W → Fin n), H.Preconnected → ¬ H.Colorable n →
     IsProper G H φ → ∃ s : V → W, ∀ ⦃x y⦄, G.Adj x y → φ x (s x) ≠ φ y (s y)
 
-/-- A sectional graph of chromatic number `n + 1` is compatible. -/
-theorem Sectional.compatible (h : Sectional G n) (hG : G.chromaticNumber = (n + 1 : ℕ)) :
-    Compatible G := by
-  refine (compatible_iff_colorable hG).2 fun W _ H hGH ↦ ?_
+/-- A sectional graph of chromatic number `n + 1` is persistent. -/
+theorem Sectional.persistent (h : Sectional G n) (hG : G.chromaticNumber = (n + 1 : ℕ)) :
+    Persistent G := by
+  refine (persistent_iff_colorable hG).2 fun W _ H hGH ↦ ?_
   by_contra hH
   rw [colorable_iff_forall_connectedComponent] at hH
   push Not at hH
@@ -185,29 +185,29 @@ theorem frozen_rigidVertices : Frozen G n (rigidVertices G n) :=
 
 /-- **Strengthened main theorem.** Let `χ(G) = n + 1` and let `T` consist of vertices in
 `n`-cliques and hubs of odd wheels. If every component of `G - T` is bipartite, or completely joined
-to some `Q ⊆ T` with `χ(G[Q]) ≥ n - 3`, then `G` is compatible. -/
-theorem compatible_of_rigid_components (hG : G.chromaticNumber = (n + 1 : ℕ)) {T : Set V}
+to some `Q ⊆ T` with `χ(G[Q]) ≥ n - 3`, then `G` is persistent. -/
+theorem persistent_of_rigid_components (hG : G.chromaticNumber = (n + 1 : ℕ)) {T : Set V}
     (hT : T ⊆ rigidVertices G n)
     (hC : ∀ C : (G.induce Tᶜ).ConnectedComponent, C.toSimpleGraph.Colorable 2 ∨ ∃ Q ⊆ T,
       (∀ y : (Tᶜ : Set V), y ∈ C.supp → ∀ q ∈ Q, G.Adj y q) ∧
-        ((n - 3 : ℕ) : ℕ∞) ≤ (G.induce Q).chromaticNumber) : Compatible G := by
-  refine (sectional_of_components (frozen_rigidVertices.mono hT) fun C ↦ ?_).compatible hG
+        ((n - 3 : ℕ) : ℕ∞) ≤ (G.induce Q).chromaticNumber) : Persistent G := by
+  refine (sectional_of_components (frozen_rigidVertices.mono hT) fun C ↦ ?_).persistent hG
   rcases hC C with h | ⟨Q, hQT, hQ, hQn⟩
   · exact ⟨0, ∅, Set.empty_subset _, by simp, by simp, sectional_of_colorable_two h⟩
   · exact ⟨n - 3, Q, hQT, hQ, hQn,
       sectional_of_le_three C.connected_toSimpleGraph.preconnected (by omega)⟩
 
-/-- If `χ(R) = 4`, the join of `R` with a complete graph is compatible. There is no condition on
+/-- If `χ(R) = 4`, the join of `R` with a complete graph is persistent. There is no condition on
 the cliques of `R`. -/
-theorem compatible_join_complete {X : Type u} [Finite X] {R : SimpleGraph V}
-    (hR : R.chromaticNumber = 4) : Compatible (join R (⊤ : SimpleGraph X)) := by
+theorem persistent_join_complete {X : Type u} [Finite X] {R : SimpleGraph V}
+    (hR : R.chromaticNumber = 4) : Persistent (join R (⊤ : SimpleGraph X)) := by
   classical
   have := Fintype.ofFinite X
   have hR' := (chromaticNumber_eq_succ_iff (G := R) (n := 3)).1 (by rw [hR]; rfl)
   have hχ : (join R (⊤ : SimpleGraph X)).chromaticNumber = ((Fintype.card X + 3) + 1 : ℕ) := by
     rw [chromaticNumber_join, hR, chromaticNumber_top, add_comm]
     rfl
-  refine compatible_of_rigid_components hχ (T := Set.range Sum.inr) ?_ fun C ↦ Or.inr
+  refine persistent_of_rigid_components hχ (T := Set.range Sum.inr) ?_ fun C ↦ Or.inr
     ⟨Set.range Sum.inr, subset_rfl, ?_, ?_⟩
   · rintro _ ⟨x, rfl⟩
     refine Or.inr ⟨Finset.univ.map ⟨Sum.inr, Sum.inr_injective⟩, Set.range Sum.inl, ?_, by simp,
@@ -233,12 +233,12 @@ theorem compatible_join_complete {X : Type u} [Finite X] {R : SimpleGraph V}
     simpa using h
 
 /-- **A clique with a non-`3`-colourable common neighbourhood.** Suppose `G` has a clique `Q` with
-`χ(G) ≤ |Q| + 4` whose common neighbourhood is not `3`-colourable. Then `G` is compatible.
+`χ(G) ≤ |Q| + 4` whose common neighbourhood is not `3`-colourable. Then `G` is persistent.
 The case `Q = ∅` is the El-Zahar–Sauer theorem for `χ(G) = 4`, and any clique of size
 `χ(G) ≥ 4` provides such a `Q` by deleting four of its vertices. -/
-theorem compatible_of_clique_neighbors {Q : Finset V} (hQ : G.IsClique Q)
+theorem persistent_of_clique_neighbors {Q : Finset V} (hQ : G.IsClique Q)
     (hχ : G.chromaticNumber ≤ Q.card + 4)
-    (hN : ¬ (G.induce {x | ∀ q ∈ Q, G.Adj x q}).Colorable 3) : Compatible G := by
+    (hN : ¬ (G.induce {x | ∀ q ∈ Q, G.Adj x q}).Colorable 3) : Persistent G := by
   let R := G.induce {x | ∀ q ∈ Q, G.Adj x q}
   let f : join R (⊤ : SimpleGraph Q) →g G :=
     { toFun := Sum.elim Subtype.val Subtype.val
@@ -259,7 +259,7 @@ theorem compatible_of_clique_neighbors {Q : Finset V} (hQ : G.IsClique Q)
     · by_contra hlt
       rw [not_le, show (4 : ℕ∞) = 3 + 1 by rfl] at hlt
       exact hN (chromaticNumber_le_iff_colorable.1 (Order.le_of_lt_add_one hlt))
-  refine (compatible_join_complete (X := Q) h2).of_hom f ?_
+  refine (persistent_join_complete (X := Q) h2).of_hom f ?_
   rw [chromaticNumber_join, chromaticNumber_top, Fintype.card_coe, h2, add_comm]
   exact hχ
 

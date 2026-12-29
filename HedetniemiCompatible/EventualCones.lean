@@ -13,31 +13,31 @@ import HedetniemiCompatible.Sufficient
 import HedetniemiCompatible.Threshold
 
 /-!
-# Every graph has compatible iterated cones
+# Every graph has persistent iterated cones
 
-* `compatible_join_top_of_cubic_le`: for every finite graph `G`, the join `G ∨ K_j` is compatible
-  for all `j ≥ 64 |V(G)| ^ 3`. So every graph becomes compatible if we add enough cone vertices.
-* `compatible_join_top_of_order`: a better bound. If `χ(G) = n + 1`, then
+* `persistent_join_top_of_cubic_le`: for every finite graph `G`, the join `G ∨ K_j` is persistent
+  for all `j ≥ 64 |V(G)| ^ 3`. So every graph becomes persistent if we add enough cone vertices.
+* `persistent_join_top_of_order`: a better bound. If `χ(G) = n + 1`, then
   `j ≥ |V(G)| (|V(G)| + n) L` is enough, where `n + j < 2 ^ L`. This is about `|V(G)| ^ 2 log
   |V(G)|`.
-* `compatible_of_clique_join`: the same for a clique `Q` which is completely joined to a set `W`
+* `persistent_of_clique_join`: the same for a clique `Q` which is completely joined to a set `W`
   with `64 |W| ^ 3 ≤ |Q|`, in any graph of chromatic number at most `χ(G[W]) + |Q|`. See
-  `compatible_of_clique_join_order` for the better bound.
-* `exists_forall_compatible_join_top`: if `G` is compatible, then `G ∨ K_j` is compatible for all
+  `persistent_of_clique_join_order` for the better bound.
+* `exists_forall_persistent_join_top`: if `G` is persistent, then `G ∨ K_j` is persistent for all
   `j ≥ J`, where `J` depends only on `χ(G)`. So only a bounded number of cones is open in the
-  conjecture that cones over compatible graphs are compatible.
+  conjecture that cones over persistent graphs are persistent.
 
 For `χ(G) = 5` the bounds are much better.
 
-* `compatible_join_top_of_five`: `G ∨ K_j` is compatible for `j ≥ χ(K_4 ^ G) + 5`. It is not
-  compatible for `j < χ(K_4 ^ G) - 4`, by `Compatible.colorGraph_colorable_add`.
-* `compatible_join_top_of_five_card`: so it is compatible for `j ≥ 4 |V(G)| + 1`.
-* `Compatible.join_top_of_five`: if `G` is compatible, `G ∨ K_j` is compatible for `j ≥ 8`. So the
+* `persistent_join_top_of_five`: `G ∨ K_j` is persistent for `j ≥ χ(K_4 ^ G) + 5`. It is not
+  persistent for `j < χ(K_4 ^ G) - 4`, by `Persistent.colorGraph_colorable_add`.
+* `persistent_join_top_of_five_card`: so it is persistent for `j ≥ 4 |V(G)| + 1`.
+* `Persistent.join_top_of_five`: if `G` is persistent, `G ∨ K_j` is persistent for `j ≥ 8`. So the
   only open cases are `j ≤ 7`, for graphs in which no connected non-bipartite subgraph has the
   property that any four of its vertices have a common neighbour. In particular all neighbourhoods
-  are bipartite (`Compatible.of_not_compatible_join_top`).
+  are bipartite (`Persistent.of_not_persistent_join_top`).
 
-Finally, `exists_compatible_not_hasSelector`: a compatible graph need not have a selector at the
+Finally, `exists_persistent_not_hasSelector`: a persistent graph need not have a selector at the
 level one below its chromatic number.
 
 We did not find these statements in the literature. The human-readable proofs are in
@@ -53,42 +53,42 @@ universe u
 
 variable {V : Type u} {G : SimpleGraph V} {n j q : ℕ}
 
-/-- **Every graph has compatible iterated cones.** For every finite graph `G`, the graph `G ∨ K_j`
-is compatible for all `j ≥ 64 |V(G)| ^ 3`. -/
-theorem compatible_join_top_of_cubic_le [Fintype V] (G : SimpleGraph V)
-    (hj : 64 * Fintype.card V ^ 3 ≤ j) : Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+/-- **Every graph has persistent iterated cones.** For every finite graph `G`, the graph `G ∨ K_j`
+is persistent for all `j ≥ 64 |V(G)| ^ 3`. -/
+theorem persistent_join_top_of_cubic_le [Fintype V] (G : SimpleGraph V)
+    (hj : 64 * Fintype.card V ^ 3 ≤ j) : Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   classical
   cases isEmpty_or_nonempty V
-  · refine compatible_of_isClique (Q := Finset.univ) ?_ (colorable_of_fintype _).chromaticNumber_le
+  · refine persistent_of_isClique (Q := Finset.univ) ?_ (colorable_of_fintype _).chromaticNumber_le
     rintro (v | i) - (w | i') - h
     · exact isEmptyElim v
     · exact isEmptyElim v
     · exact isEmptyElim w
     · exact join_adj_inr.2 fun he ↦ h (by rw [he])
   · obtain ⟨n, hn⟩ := exists_chromaticNumber_eq_succ G
-    exact compatible_of_colorGraph (chromaticNumber_join_top hn j)
+    exact persistent_of_colorGraph (chromaticNumber_join_top hn j)
       (colorGraph_join_top_colorable_of_cubic_le (chromaticNumber_eq_succ_iff.1 hn).2 hj)
 
 /-- **Quadratically many cone vertices, up to a logarithm.** If `χ(G) = n + 1` and
-`|V(G)| (|V(G)| + n) L ≤ j`, where `n + j < 2 ^ L`, then `G ∨ K_j` is compatible. -/
-theorem compatible_join_top_of_order [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ)) {L : ℕ}
+`|V(G)| (|V(G)| + n) L ≤ j`, where `n + j < 2 ^ L`, then `G ∨ K_j` is persistent. -/
+theorem persistent_join_top_of_order [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ)) {L : ℕ}
     (hL : n + j < 2 ^ L) (hj : Fintype.card V * ((Fintype.card V + n) * L) ≤ j) :
-    Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+    Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
   have : Nonempty V := by
     by_contra hV
     rw [not_nonempty_iff] at hV
     exact hG0 (.of_isEmpty n)
-  exact compatible_of_colorGraph (chromaticNumber_join_top hG j)
+  exact persistent_of_colorGraph (chromaticNumber_join_top hG j)
     (colorGraph_join_top_colorable_of_order hG0 hL hj)
 
 /-- If a clique `Q` is completely joined to `W` and `χ(G) ≤ χ(G[W]) + |Q|`, it is enough to consider
 the iterated cone `G[W] ∨ K_{|Q|}`. -/
-theorem compatible_of_compatible_join_top {Q W : Finset V} (hQ : G.IsClique Q)
+theorem persistent_of_persistent_join_top {Q W : Finset V} (hQ : G.IsClique Q)
     (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q)
     (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card)
-    (h : Compatible (join (G.induce (W : Set V)) (⊤ : SimpleGraph (Fin Q.card)))) :
-    Compatible G := by
+    (h : Persistent (join (G.induce (W : Set V)) (⊤ : SimpleGraph (Fin Q.card)))) :
+    Persistent G := by
   classical
   let e := Q.equivFin.symm
   have hφ : ∀ x y, (join (G.induce (W : Set V)) (⊤ : SimpleGraph (Fin Q.card))).Adj x y →
@@ -104,15 +104,15 @@ theorem compatible_of_compatible_join_top {Q W : Finset V} (hQ : G.IsClique Q)
 
 /-- **Cliques joined to small sets**, with the better bound. Let `χ(G[W]) ≤ m`, let `Q` be a clique
 which is completely joined to `W`, and let `|W| (|W| + m) L ≤ |Q|`, where `m + |Q| ≤ 2 ^ L`. If
-`χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible. -/
-theorem compatible_of_clique_join_order {Q W : Finset V} (hQ : G.IsClique Q)
+`χ(G) ≤ χ(G[W]) + |Q|`, then `G` is persistent. -/
+theorem persistent_of_clique_join_order {Q W : Finset V} (hQ : G.IsClique Q)
     (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q) {m L : ℕ}
     (hm : (G.induce (W : Set V)).chromaticNumber ≤ m) (hL : m + Q.card ≤ 2 ^ L)
     (hcard : W.card * ((W.card + m) * L) ≤ Q.card)
-    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Compatible G := by
+    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Persistent G := by
   classical
   rcases W.eq_empty_or_nonempty with rfl | hW
-  · refine compatible_of_isClique hQ (hχ.trans_eq ?_)
+  · refine persistent_of_isClique hQ (hχ.trans_eq ?_)
     have : IsEmpty ((∅ : Finset V) : Set V) := by simp
     rw [chromaticNumber_eq_zero_of_isEmpty, zero_add]
   · have : Nonempty (W : Set V) := hW.to_subtype
@@ -120,25 +120,25 @@ theorem compatible_of_clique_join_order {Q W : Finset V} (hQ : G.IsClique Q)
     have hnm : n + 1 ≤ m := by
       rw [hn] at hm
       exact_mod_cast hm
-    refine compatible_of_compatible_join_top hQ hQW hχ
-      (compatible_join_top_of_order hn (by omega : n + Q.card < 2 ^ L) ?_)
+    refine persistent_of_persistent_join_top hQ hQW hχ
+      (persistent_join_top_of_order hn (by omega : n + Q.card < 2 ^ L) ?_)
     have h1 : Fintype.card (W : Set V) = W.card := by simp
     rw [h1]
     exact (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))).trans hcard
 
 /-- **Cliques joined to small sets.** Let `Q` be a clique which is completely joined to `W`, with
-`64 |W| ^ 3 ≤ |Q|`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible. -/
-theorem compatible_of_clique_join {Q W : Finset V} (hQ : G.IsClique Q)
+`64 |W| ^ 3 ≤ |Q|`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is persistent. -/
+theorem persistent_of_clique_join {Q W : Finset V} (hQ : G.IsClique Q)
     (hQW : ∀ w ∈ W, ∀ q ∈ Q, G.Adj w q) (hcard : 64 * W.card ^ 3 ≤ Q.card)
-    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Compatible G :=
-  compatible_of_compatible_join_top hQ hQW hχ
-    (compatible_join_top_of_cubic_le (G.induce (W : Set V)) (j := Q.card) (by simpa using hcard))
+    (hχ : G.chromaticNumber ≤ (G.induce (W : Set V)).chromaticNumber + Q.card) : Persistent G :=
+  persistent_of_persistent_join_top hQ hQW hχ
+    (persistent_join_top_of_cubic_le (G.induce (W : Set V)) (j := Q.card) (by simpa using hcard))
 
-/-- **Compatible graphs have compatible iterated cones, with boundedly many exceptions.** The bound
+/-- **Persistent graphs have persistent iterated cones, with boundedly many exceptions.** The bound
 depends only on the chromatic number. -/
-theorem exists_forall_compatible_join_top (n : ℕ) : ∃ J : ℕ, ∀ (V : Type u) [Finite V]
-    (G : SimpleGraph V), G.chromaticNumber = (n + 1 : ℕ) → Compatible G → ∀ j, J ≤ j →
-      Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+theorem exists_forall_persistent_join_top (n : ℕ) : ∃ J : ℕ, ∀ (V : Type u) [Finite V]
+    (G : SimpleGraph V), G.chromaticNumber = (n + 1 : ℕ) → Persistent G → ∀ j, J ≤ j →
+      Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   obtain ⟨J, hJ⟩ := exists_colorGraph_join_top_colorable.{u} n n
   refine ⟨J, fun V _ G hG h j hj ↦ ?_⟩
   have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
@@ -146,26 +146,26 @@ theorem exists_forall_compatible_join_top (n : ℕ) : ∃ J : ℕ, ∀ (V : Type
     by_contra hV
     rw [not_nonempty_iff] at hV
     exact hG0 (.of_isEmpty n)
-  exact compatible_of_colorGraph (chromaticNumber_join_top hG j)
-    (hJ V G hG0 ((compatible_iff_colorGraph hG).1 h) j hj)
+  exact persistent_of_colorGraph (chromaticNumber_join_top hG j)
+    (hJ V G hG0 ((persistent_iff_colorGraph hG).1 h) j hj)
 
 /-- **Iterated cones over `5`-chromatic graphs.** If `χ(G) = 5` and `χ(K_4 ^ G) ≤ q`, then `G ∨ K_j`
-is compatible for all `j ≥ q + 5`. -/
-theorem compatible_join_top_of_five [Finite V] (hG : G.chromaticNumber = 5)
+is persistent for all `j ≥ q + 5`. -/
+theorem persistent_join_top_of_five [Finite V] (hG : G.chromaticNumber = 5)
     (hq : (colorGraph 4 G).Colorable q) (hj : q + 5 ≤ j) :
-    Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+    Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   have hG : G.chromaticNumber = (4 + 1 : ℕ) := by rw [hG]; rfl
   have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
   have : Nonempty V := by
     by_contra hV
     rw [not_nonempty_iff] at hV
     exact hG0 (.of_isEmpty 4)
-  exact compatible_of_colorGraph (chromaticNumber_join_top hG j)
+  exact persistent_of_colorGraph (chromaticNumber_join_top hG j)
     (colorGraph_four_join_top_colorable hG0 hq hj)
 
-/-- If `χ(G) = 5`, then `G ∨ K_j` is compatible for all `j ≥ 4 |V(G)| + 1`. -/
-theorem compatible_join_top_of_five_card [Fintype V] (hG : G.chromaticNumber = 5)
-    (hj : 4 * Fintype.card V + 1 ≤ j) : Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+/-- If `χ(G) = 5`, then `G ∨ K_j` is persistent for all `j ≥ 4 |V(G)| + 1`. -/
+theorem persistent_join_top_of_five_card [Fintype V] (hG : G.chromaticNumber = 5)
+    (hj : 4 * Fintype.card V + 1 ≤ j) : Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   classical
   have h5 : G.chromaticNumber = (4 + 1 : ℕ) := by rw [hG]; rfl
   have hG0 := (chromaticNumber_eq_succ_iff.1 h5).2
@@ -177,35 +177,35 @@ theorem compatible_join_top_of_five_card [Fintype V] (hG : G.chromaticNumber = 5
     (meetsMonochromatic_erase hG0 (Classical.arbitrary V))
   rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ] at h1
   have := Fintype.card_pos (α := V)
-  exact compatible_join_top_of_five hG h1 (by omega)
+  exact persistent_join_top_of_five hG h1 (by omega)
 
-/-- For the Kneser graphs `K(2 k + 3, k)`, which are incompatible for large `k`, a linear number of
+/-- For the Kneser graphs `K(2 k + 3, k)`, which are nonpersistent for large `k`, a linear number of
 cone vertices is enough. -/
-theorem compatible_kneser_three_join_top_of_le {k : ℕ} (hk : 0 < k)
+theorem persistent_kneser_three_join_top_of_le {k : ℕ} (hk : 0 < k)
     (hj : 4 * (2 * k + 3).choose k + 1 ≤ j) :
-    Compatible (join (Kneser.kneser (2 * k + 3) k) (⊤ : SimpleGraph (Fin j))) := by
-  refine compatible_join_top_of_five_card (chromaticNumber_kneser_add hk) ?_
+    Persistent (join (Kneser.kneser (2 * k + 3) k) (⊤ : SimpleGraph (Fin j))) := by
+  refine persistent_join_top_of_five_card (chromaticNumber_kneser_add hk) ?_
   rwa [Fintype.card_finset_len, Fintype.card_fin]
 
-/-- **Cones over compatible `5`-chromatic graphs.** If `χ(G) = 5` and `G` is compatible, then `G ∨
-K_j` is compatible for all `j ≥ 8`. -/
-theorem Compatible.join_top_of_five [Finite V] (h : Compatible G) (hG : G.chromaticNumber = 5)
-    (hj : 8 ≤ j) : Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+/-- **Cones over persistent `5`-chromatic graphs.** If `χ(G) = 5` and `G` is persistent, then `G ∨
+K_j` is persistent for all `j ≥ 8`. -/
+theorem Persistent.join_top_of_five [Finite V] (h : Persistent G) (hG : G.chromaticNumber = 5)
+    (hj : 8 ≤ j) : Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   have hG : G.chromaticNumber = (4 + 1 : ℕ) := by rw [hG]; rfl
   have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
   have : Nonempty V := by
     by_contra hV
     rw [not_nonempty_iff] at hV
     exact hG0 (.of_isEmpty 4)
-  exact compatible_of_colorGraph (chromaticNumber_join_top hG j)
-    (colorGraph_four_join_top_colorable_of_colorable hG0 ((compatible_iff_colorGraph hG).1 h) hj)
+  exact persistent_of_colorGraph (chromaticNumber_join_top hG j)
+    (colorGraph_four_join_top_colorable_of_colorable hG0 ((persistent_iff_colorGraph hG).1 h) hj)
 
-/-- **What is open for `5`-chromatic graphs.** If `G` is compatible with `χ(G) = 5`, but some
+/-- **What is open for `5`-chromatic graphs.** If `G` is persistent with `χ(G) = 5`, but some
 iterated cone `G ∨ K_j` is not, then `j ≤ 7`, and `G` has no connected non-bipartite subgraph in
 which any four vertices have a common neighbour. In particular all neighbourhoods in `G` are
 bipartite: `G` contains no odd wheel. -/
-theorem Compatible.of_not_compatible_join_top [Finite V] (h : Compatible G)
-    (hG : G.chromaticNumber = 5) (hj : ¬ Compatible (join G (⊤ : SimpleGraph (Fin j)))) :
+theorem Persistent.of_not_persistent_join_top [Finite V] (h : Persistent G)
+    (hG : G.chromaticNumber = 5) (hj : ¬ Persistent (join G (⊤ : SimpleGraph (Fin j)))) :
     j ≤ 7 ∧ ¬ HasSharedHub G 0 ∧ ∀ x, (G.induce (G.neighborSet x)).Colorable 2 := by
   have hno : ¬ HasSharedHub G 0 := fun hhub ↦
     hj (h.join_top_of_hasSharedHub (m := 0) (by rw [hG]; rfl) hhub j)
@@ -231,10 +231,10 @@ theorem exists_join_top_not_hasSelector : ∃ (V : Type) (_ : Finite V) (G : Sim
     exact hG ((chromaticNumber_eq_succ_iff.1 hn).1.mono (by omega))
   exact ⟨V, inferInstance, G, n, hn, fun j hj ↦ h (Fin j) n h4 hj.of_join_top⟩
 
-/-- **Compatible graphs need not have selectors.** An iterated cone over a shift graph is compatible
+/-- **Persistent graphs need not have selectors.** An iterated cone over a shift graph is persistent
 but has no selector at the level one below its chromatic number. -/
-theorem exists_compatible_not_hasSelector : ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V) (n : ℕ),
-    G.chromaticNumber = (n + 1 : ℕ) ∧ Compatible G ∧ ¬ HasSelector G n Empty := by
+theorem exists_persistent_not_hasSelector : ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V) (n : ℕ),
+    G.chromaticNumber = (n + 1 : ℕ) ∧ Persistent G ∧ ¬ HasSelector G n Empty := by
   obtain ⟨V, _, G, n, hn, h⟩ := exists_join_top_not_hasSelector
   have := Fintype.ofFinite V
   have : Nonempty V := by
@@ -242,6 +242,6 @@ theorem exists_compatible_not_hasSelector : ∃ (V : Type) (_ : Finite V) (G : S
     rw [not_nonempty_iff] at hV
     exact (chromaticNumber_eq_succ_iff.1 hn).2 (.of_isEmpty n)
   exact ⟨_, inferInstance, _, _, chromaticNumber_join_top hn _,
-    compatible_join_top_of_cubic_le G le_rfl, h _⟩
+    persistent_join_top_of_cubic_le G le_rfl, h _⟩
 
 end HedetniemiCompatible

@@ -11,7 +11,7 @@ import HedetniemiCompatible.Skeleton
 # Cones
 
 The cone `cone G` is `G` with a new vertex adjacent to all others. We do not know if the cone over a
-compatible graph is compatible. The two main sufficient conditions are preserved by cones.
+persistent graph is persistent. The two main sufficient conditions are preserved by cones.
 
 * `Expanding.cone`: the hypothesis of the expansion theorem is preserved.
 * `SkeletonCondition.cone`: if `χ(G) ≥ 3`, the hypothesis of the skeleton theorem is preserved.
@@ -139,11 +139,11 @@ def SkeletonCondition [Fintype V] (G : SimpleGraph V) (n : ℕ) : Prop :=
   ∃ T : Set V, IsSkeleton G n T ∧ ∀ C : (G.induce Tᶜ).ConnectedComponent,
     C.toSimpleGraph.Colorable 2 ∨ ∀ x ∈ componentFinset C, G.degree x ≤ n
 
-theorem SkeletonCondition.compatible [Fintype V] (h : SkeletonCondition G n)
-    (hG : G.chromaticNumber = (n + 1 : ℕ)) : Compatible G := by
+theorem SkeletonCondition.persistent [Fintype V] (h : SkeletonCondition G n)
+    (hG : G.chromaticNumber = (n + 1 : ℕ)) : Persistent G := by
   classical
   obtain ⟨T, hT, hC⟩ := h
-  refine compatible_of_skeleton hG hT fun C ↦ (hC C).imp_right fun h x hx ↦ ?_
+  refine persistent_of_skeleton hG hT fun C ↦ (hC C).imp_right fun h x hx ↦ ?_
   convert h x hx
 
 /-- The skeleton condition gives a vertex in an `n`-clique if `χ(G) = n + 1 ≥ 3`. -/

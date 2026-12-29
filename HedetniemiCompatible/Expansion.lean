@@ -7,13 +7,13 @@ import HedetniemiCompatible.Robust
 import GraphCity.Spectral.ExpanderMixing
 
 /-!
-# Expanding graphs are compatible
+# Expanding graphs are persistent
 
-* `Expanding.compatible`: let `χ(G) = n + 1`, `n ≥ 1`, and let `μ` be a probability weight on the
+* `Expanding.persistent`: let `χ(G) = n + 1`, `n ≥ 1`, and let `μ` be a probability weight on the
   vertices such that any two vertex sets of weight at least `1 / n`, possibly overlapping, are
-  joined by an edge. Then `G` is compatible.
-* `compatible_of_spectralBound`: a `d`-regular graph whose eigenvalues, other than one copy of `d`,
-  have absolute value at most `lam > 0`, and with `χ(G) < 2 + d / lam`, is compatible.
+  joined by an edge. Then `G` is persistent.
+* `persistent_of_spectralBound`: a `d`-regular graph whose eigenvalues, other than one copy of `d`,
+  have absolute value at most `lam > 0`, and with `χ(G) < 2 + d / lam`, is persistent.
 -/
 
 namespace HedetniemiCompatible
@@ -32,10 +32,10 @@ def Expanding (G : SimpleGraph V) (n : ℕ) : Prop :=
       ∃ a ∈ A, ∃ b ∈ B, G.Adj a b
 
 /-- **Expansion theorem.** -/
-theorem Expanding.compatible (h : Expanding G n) (hn : 0 < n)
-    (hG : G.chromaticNumber = (n + 1 : ℕ)) : Compatible G := by
+theorem Expanding.persistent (h : Expanding G n) (hn : 0 < n)
+    (hG : G.chromaticNumber = (n + 1 : ℕ)) : Persistent G := by
   obtain ⟨μ, -, hμ, h⟩ := h
-  exact compatible_of_colorGraph hG (Touching.colorGraph_colorable_of_weight hn μ hμ h)
+  exact persistent_of_colorGraph hG (Touching.colorGraph_colorable_of_weight hn μ hμ h)
 
 /-- An expanding graph is not `n`-colourable. -/
 theorem Expanding.not_colorable (h : Expanding G n) (hn : 0 < n) : ¬ G.Colorable n := by
@@ -73,10 +73,10 @@ theorem expanding_of_card [Nonempty V] (hn : 0 < n)
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one_div, div_self hN.ne']
 
 /-- **Spectral condition.** -/
-theorem compatible_of_spectralBound [DecidableRel G.Adj] {d : ℕ} {lam : ℝ}
+theorem persistent_of_spectralBound [DecidableRel G.Adj] {d : ℕ} {lam : ℝ}
     (hd : G.IsRegularOfDegree d) (hlam : 0 < lam) (h : ExpanderMixing.SpectralBound G lam)
     (hn : 0 < n) (hG : G.chromaticNumber = (n + 1 : ℕ)) (hχ : (n + 1 : ℝ) < 2 + d / lam) :
-    Compatible G := by
+    Persistent G := by
   have : Nonempty V := by
     by_contra hV
     rw [not_nonempty_iff] at hV
@@ -85,7 +85,7 @@ theorem compatible_of_spectralBound [DecidableRel G.Adj] {d : ℕ} {lam : ℝ}
   have hsum : ∀ A : Finset V, ∑ _v ∈ A, 1 / (Fintype.card V : ℝ) = A.card / Fintype.card V := by
     intro A
     rw [Finset.sum_const, nsmul_eq_mul, mul_one_div]
-  refine Expanding.compatible (n := n) ⟨fun _ ↦ 1 / Fintype.card V, fun _ ↦ by positivity, ?_, ?_⟩
+  refine Expanding.persistent (n := n) ⟨fun _ ↦ 1 / Fintype.card V, fun _ ↦ by positivity, ?_, ?_⟩
     hn hG
   · rw [hsum, Finset.card_univ, div_self hN.ne']
   · intro A B hA hB

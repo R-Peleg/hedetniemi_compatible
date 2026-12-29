@@ -8,12 +8,12 @@ import GraphCity.Extremal.SparseExpander
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-!
-# Compatible graphs of large girth
+# Persistent graphs of large girth
 
-* `exists_compatible_large_girth`: for all `n ≥ 2` and `g` there is a finite compatible graph with
+* `exists_persistent_large_girth`: for all `n ≥ 2` and `g` there is a finite persistent graph with
   chromatic number `n` and no cycle of length at most `g`.
 * `no_finite_basis`: so for `n ≥ 3` there is no finite set of `n`-chromatic graphs such that an
-  `n`-chromatic graph is compatible iff one of them maps to it.
+  `n`-chromatic graph is persistent iff one of them maps to it.
 -/
 
 namespace HedetniemiCompatible
@@ -22,26 +22,26 @@ open SimpleGraph GraphCity
 
 universe u
 
-/-- There are compatible graphs of any chromatic number `n ≥ 2` and arbitrarily large girth. -/
-theorem exists_compatible_large_girth {n : ℕ} (hn : 2 ≤ n) (g : ℕ) :
-    ∃ (V : Type u) (_ : Fintype V) (G : SimpleGraph V), Compatible G ∧ G.chromaticNumber = n ∧
+/-- There are persistent graphs of any chromatic number `n ≥ 2` and arbitrarily large girth. -/
+theorem exists_persistent_large_girth {n : ℕ} (hn : 2 ≤ n) (g : ℕ) :
+    ∃ (V : Type u) (_ : Fintype V) (G : SimpleGraph V), Persistent G ∧ G.chromaticNumber = n ∧
       ∀ (x : V) (p : G.Walk x x), p.IsCycle → g < p.length := by
   obtain ⟨V, _, G, _, hcol, hg, h⟩ := SparseExpander.exists_sparse_expander.{u} hn g
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   have hE : Expanding G m := expanding_of_card (by omega) h
   have hχ : G.chromaticNumber = (m + 1 : ℕ) :=
     chromaticNumber_eq_succ_iff.2 ⟨hcol, hE.not_colorable (by omega)⟩
-  exact ⟨V, inferInstance, G, hE.compatible (by omega) hχ, hχ, hg⟩
+  exact ⟨V, inferInstance, G, hE.persistent (by omega) hχ, hχ, hg⟩
 
 /-- **No finite basis.** Let `n ≥ 3`. For any finite family of finite `n`-chromatic graphs there is
-a finite compatible `n`-chromatic graph to which no member of the family maps. -/
+a finite persistent `n`-chromatic graph to which no member of the family maps. -/
 theorem no_finite_basis {n : ℕ} (hn : 3 ≤ n) {ι : Type*} [Finite ι] (B : ι → Type u)
     [∀ i, Finite (B i)] (K : ∀ i, SimpleGraph (B i)) (hK : ∀ i, (K i).chromaticNumber = n) :
-    ∃ (V : Type u) (_ : Fintype V) (G : SimpleGraph V), Compatible G ∧ G.chromaticNumber = n ∧
+    ∃ (V : Type u) (_ : Fintype V) (G : SimpleGraph V), Persistent G ∧ G.chromaticNumber = n ∧
       ∀ i, IsEmpty (K i →g G) := by
   classical
   have := Fintype.ofFinite ι
-  obtain ⟨V, _, G, hG, hχ, hg⟩ := exists_compatible_large_girth.{u} (n := n) (by omega)
+  obtain ⟨V, _, G, hG, hχ, hg⟩ := exists_persistent_large_girth.{u} (n := n) (by omega)
     (∑ i, Nat.card (B i))
   refine ⟨V, inferInstance, G, hG, hχ, fun i ↦ ⟨fun f ↦ ?_⟩⟩
   let s := Set.range f

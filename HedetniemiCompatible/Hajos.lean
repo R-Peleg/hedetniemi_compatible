@@ -3,28 +3,28 @@ Copyright (c) 2026 Reuven Peleg. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Reuven Peleg
 -/
-import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Nonpersistent
 import HedetniemiCompatible.Rigidity
 
 /-!
-# Which Hajós sums are compatible?
+# Which Hajós sums are persistent?
 
 Let `F` and `R` be graphs of chromatic number `n + 1`, let `xy` and `ab` be edges, and let `S` be
-the Hajós sum in which `x` and `a` are identified. We assume that `R` is compatible and that `a` and
+the Hajós sum in which `x` and `a` are identified. We assume that `R` is persistent and that `a` and
 `b` are *frozen* in `R - ab` (see `Rigidity.lean`). This holds for `R = K_{n + 1}`.
 
-* `compatible_hajosSum_of_frozen`: if `F` is compatible, then so is `S`.
-* `compatible_hajosSum_iff`: more precisely, `S` is compatible iff `F` is not pinned-incompatible at
+* `persistent_hajosSum_of_frozen`: if `F` is persistent, then so is `S`.
+* `persistent_hajosSum_iff`: more precisely, `S` is persistent iff `F` is not pinned-incompatible at
   `x`.
-* `compatible_hajosSum_top_iff`: the case `R = K_{n + 1}`.
+* `persistent_hajosSum_top_iff`: the case `R = K_{n + 1}`.
 * `pinnedIncompatible_iff_of_frozen`: at a frozen vertex, for instance in an `n`-clique, pinned
-  incompatibility is the same as incompatibility.
+  nonpersistence is the same as nonpersistence.
 * `exists_pinned_iff_exists_clique`: for `n ≥ 2`, there is an `(n + 1)`-critical graph which is
-  pinned-incompatible at some vertex iff there is an incompatible `(n + 1)`-critical graph with a
+  pinned-incompatible at some vertex iff there is a nonpersistent `(n + 1)`-critical graph with a
   clique of size `n`.
 
 N. W. Sauer and X. Zhu, *An approach to Hedetniemi's conjecture*, J. Graph Theory 16 (1992) 423–436,
-prove that graphs built from copies of `K_n` by Hajós sums and similar operations are compatible. We
+prove that graphs built from copies of `K_n` by Hajós sums and similar operations are persistent. We
 did not find the statements for general `F` in the literature. The human-readable proofs are in
 `docs/theorems.md`.
 -/
@@ -51,18 +51,18 @@ theorem colorable_of_not_pinned (h : ¬ PinnedIncompatible n F x) {W : Type u} {
   intro u v huv he
   exact hφ huv hw ((Equiv.swap α β).injective he)
 
-/-- At a frozen vertex, pinned incompatibility is the same as incompatibility. -/
+/-- At a frozen vertex, pinned incompatibility is the same as nonpersistence. -/
 theorem pinnedIncompatible_iff_of_frozen [Finite V] (hn : 0 < n)
     (hF : F.chromaticNumber = (n + 1 : ℕ)) (hx : Frozen F n {x}) :
-    PinnedIncompatible n F x ↔ ¬ Compatible F := by
+    PinnedIncompatible n F x ↔ ¬ Persistent F := by
   constructor
   · intro hpin hc
     have : NeZero n := ⟨hn.ne'⟩
     exact hpin.not_colorable (chromaticNumber_eq_succ_iff.1 hF).2
-      ((compatible_iff_colorGraph hF).1 hc)
+      ((persistent_iff_colorGraph hF).1 hc)
   · intro hc
     by_contra hpin
-    refine hc ((compatible_iff_colorable hF).2 fun W _ H hFH ↦ ?_)
+    refine hc ((persistent_iff_colorable hF).2 fun W _ H hFH ↦ ?_)
     by_contra hH
     rw [colorable_iff_forall_connectedComponent] at hH
     push Not at hH
@@ -106,19 +106,19 @@ theorem colorable_hajosSum (hn : 2 ≤ n) (hF : F.Colorable (n + 1)) (hR : R.Col
   · intro u _ _ he
     exact hβ.2 (h4.symm.trans he.symm)
 
-/-- **Compatible Hajós sums.** Let `F`, `R` have chromatic number `n + 1`, let `R` be compatible,
+/-- **Persistent Hajós sums.** Let `F`, `R` have chromatic number `n + 1`, let `R` be persistent,
 and let `a`, `b` be frozen in `R - ab`. If `F` is not pinned-incompatible at `x`, the Hajós sum of
-`F` and `R` which identifies `x` and `a` is compatible. The graph `F` need not be compatible. -/
-theorem compatible_hajosSum_of_not_pinned (hn : 2 ≤ n) (hF : F.chromaticNumber = (n + 1 : ℕ))
-    (hR : R.chromaticNumber = (n + 1 : ℕ)) (hRc : Compatible R) (hab : R.Adj a b)
+`F` and `R` which identifies `x` and `a` is persistent. The graph `F` need not be persistent. -/
+theorem persistent_hajosSum_of_not_pinned (hn : 2 ≤ n) (hF : F.chromaticNumber = (n + 1 : ℕ))
+    (hR : R.chromaticNumber = (n + 1 : ℕ)) (hRc : Persistent R) (hab : R.Adj a b)
     (hfr : Frozen (R.deleteEdges {s(a, b)}) n {a, b}) (hpin : ¬ PinnedIncompatible n F x) :
-    Compatible (hajosSum F R x y a b) := by
+    Persistent (hajosSum F R x y a b) := by
   classical
   obtain ⟨hF1, hF0⟩ := chromaticNumber_eq_succ_iff.1 hF
   obtain ⟨hR1, hR0⟩ := chromaticNumber_eq_succ_iff.1 hR
   have hS : (hajosSum F R x y a b).chromaticNumber = (n + 1 : ℕ) := chromaticNumber_eq_succ_iff.2
     ⟨colorable_hajosSum hn hF1 hR1 hab, not_colorable_hajosSum hF0 hR0 hab⟩
-  refine (compatible_iff_colorable hS).2 fun W _ H hSH ↦ ?_
+  refine (persistent_iff_colorable hS).2 fun W _ H hSH ↦ ?_
   by_contra hH
   rw [colorable_iff_forall_connectedComponent] at hH
   push Not at hH
@@ -169,7 +169,7 @@ theorem compatible_hajosSum_of_not_pinned (hn : 2 ≤ n) (hF : F.chromaticNumber
       · exact (hxy hw.symm).symm
     · exact hφ (v := .inl v) (v' := .inl v') ⟨hvv', he⟩ hw
   · -- then `R × D` is properly coloured
-    refine hD ((compatible_iff_colorable hR).1 hRc D D.toSimpleGraph
+    refine hD ((persistent_iff_colorable hR).1 hRc D D.toSimpleGraph
       (Categorical.colorable_iff.2 ⟨ρ, fun u v huv w w' hw ↦ ?_⟩))
     by_cases he : s(u, v) = s(a, b)
     · rcases Sym2.eq_iff.1 he with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -181,32 +181,32 @@ theorem compatible_hajosSum_of_not_pinned (hn : 2 ≤ n) (hF : F.chromaticNumber
       rw [deleteEdges_adj]
       exact ⟨huv, he⟩
 
-/-- If `F` is compatible, then so are its Hajós sums with a compatible graph `R` of the same
+/-- If `F` is persistent, then so are its Hajós sums with a persistent graph `R` of the same
 chromatic number, provided `a` and `b` are frozen in `R - ab`. -/
-theorem compatible_hajosSum_of_frozen [Finite V] (hn : 2 ≤ n)
-    (hF : F.chromaticNumber = (n + 1 : ℕ)) (hFc : Compatible F)
-    (hR : R.chromaticNumber = (n + 1 : ℕ)) (hRc : Compatible R) (hab : R.Adj a b)
-    (hfr : Frozen (R.deleteEdges {s(a, b)}) n {a, b}) : Compatible (hajosSum F R x y a b) := by
-  refine compatible_hajosSum_of_not_pinned hn hF hR hRc hab hfr fun hpin ↦ ?_
+theorem persistent_hajosSum_of_frozen [Finite V] (hn : 2 ≤ n)
+    (hF : F.chromaticNumber = (n + 1 : ℕ)) (hFc : Persistent F)
+    (hR : R.chromaticNumber = (n + 1 : ℕ)) (hRc : Persistent R) (hab : R.Adj a b)
+    (hfr : Frozen (R.deleteEdges {s(a, b)}) n {a, b}) : Persistent (hajosSum F R x y a b) := by
+  refine persistent_hajosSum_of_not_pinned hn hF hR hRc hab hfr fun hpin ↦ ?_
   have : NeZero n := ⟨by omega⟩
   exact hpin.not_colorable (chromaticNumber_eq_succ_iff.1 hF).2
-    ((compatible_iff_colorGraph hF).1 hFc)
+    ((persistent_iff_colorGraph hF).1 hFc)
 
 /-- **Pinned incompatibility decides Hajós sums.** Let `F`, `R` have chromatic number `n + 1 ≥ 3`,
-let `R` be compatible and `R - ab` be `n`-colourable, and let `a`, `b` be frozen in `R - ab`. The
-Hajós sum of `F` and `R` which identifies `x` and `a` is compatible iff `F` is not
+let `R` be persistent and `R - ab` be `n`-colourable, and let `a`, `b` be frozen in `R - ab`. The
+Hajós sum of `F` and `R` which identifies `x` and `a` is persistent iff `F` is not
 pinned-incompatible at `x`. -/
-theorem compatible_hajosSum_iff [Finite V] [Finite U] (hn : 2 ≤ n)
+theorem persistent_hajosSum_iff [Finite V] [Finite U] (hn : 2 ≤ n)
     (hF : F.chromaticNumber = (n + 1 : ℕ)) (hR : R.chromaticNumber = (n + 1 : ℕ))
-    (hRc : Compatible R) (hxy : F.Adj x y) (hab : R.Adj a b)
+    (hRc : Persistent R) (hxy : F.Adj x y) (hab : R.Adj a b)
     (hR' : (R.deleteEdges {s(a, b)}).Colorable n)
     (hfr : Frozen (R.deleteEdges {s(a, b)}) n {a, b}) :
-    Compatible (hajosSum F R x y a b) ↔ ¬ PinnedIncompatible n F x := by
-  refine ⟨fun h hpin ↦ ?_, compatible_hajosSum_of_not_pinned hn hF hR hRc hab hfr⟩
+    Persistent (hajosSum F R x y a b) ↔ ¬ PinnedIncompatible n F x := by
+  refine ⟨fun h hpin ↦ ?_, persistent_hajosSum_of_not_pinned hn hF hR hRc hab hfr⟩
   obtain ⟨hF1, hF0⟩ := chromaticNumber_eq_succ_iff.1 hF
   obtain ⟨hR1, hR0⟩ := chromaticNumber_eq_succ_iff.1 hR
   exact not_colorable_colorGraph_hajosSum hF0 hpin hR0 hR' hxy hab
-    ((compatible_iff_colorGraph (chromaticNumber_eq_succ_iff.2
+    ((persistent_iff_colorGraph (chromaticNumber_eq_succ_iff.2
       ⟨colorable_hajosSum hn hF1 hR1 hab, not_colorable_hajosSum hF0 hR0 hab⟩)).1 h)
 
 /-- In a complete graph on `n + 1` vertices minus an edge `ab`, the vertices `a` and `b` lie in
@@ -233,28 +233,28 @@ theorem frozen_top_deleteEdges {a b : ULift.{u} (Fin (n + 1))} (hab : a ≠ b) :
   · exact key _ _ hab rfl
   · exact key _ _ hab.symm Sym2.eq_swap
 
-/-- The Hajós sum of `F` with the complete graph `K_{n + 1}` at `x` is compatible iff `F` is not
+/-- The Hajós sum of `F` with the complete graph `K_{n + 1}` at `x` is persistent iff `F` is not
 pinned-incompatible at `x`. -/
-theorem compatible_hajosSum_top_iff [Finite V] (hn : 2 ≤ n) (hF : F.chromaticNumber = (n + 1 : ℕ))
+theorem persistent_hajosSum_top_iff [Finite V] (hn : 2 ≤ n) (hF : F.chromaticNumber = (n + 1 : ℕ))
     (hxy : F.Adj x y) {a b : ULift.{u} (Fin (n + 1))} (hab : a ≠ b) :
-    Compatible (hajosSum F (⊤ : SimpleGraph (ULift.{u} (Fin (n + 1)))) x y a b) ↔
+    Persistent (hajosSum F (⊤ : SimpleGraph (ULift.{u} (Fin (n + 1)))) x y a b) ↔
       ¬ PinnedIncompatible n F x := by
   classical
   have hcr : IsCritical (⊤ : SimpleGraph (ULift.{u} (Fin (n + 1)))) n :=
     isCritical_top (by omega)
   have hχ := IsCritical.chromaticNumber hcr
-  refine compatible_hajosSum_iff hn hF hχ ?_ hxy hab (hcr.delete hab) (frozen_top_deleteEdges hab)
-  refine compatible_of_isClique (Q := Finset.univ) (fun s _ t _ hst ↦ hst) ?_
+  refine persistent_hajosSum_iff hn hF hχ ?_ hxy hab (hcr.delete hab) (frozen_top_deleteEdges hab)
+  refine persistent_of_isClique (Q := Finset.univ) (fun s _ t _ hst ↦ hst) ?_
   rw [hχ, Finset.card_univ, Fintype.card_ulift, Fintype.card_fin]
 
 /-- **Two forms of a conjecture.** For `n ≥ 2` there is an `(n + 1)`-critical graph which is
-pinned-incompatible at some vertex iff there is an incompatible `(n + 1)`-critical graph containing
+pinned-incompatible at some vertex iff there is a nonpersistent `(n + 1)`-critical graph containing
 a clique of size `n`. -/
 theorem exists_pinned_iff_exists_clique (hn : 2 ≤ n) :
     (∃ (V : Type u) (_ : Finite V) (G : SimpleGraph V) (x : V),
       IsCritical G n ∧ PinnedIncompatible n G x) ↔
     ∃ (V : Type u) (_ : Finite V) (G : SimpleGraph V),
-      IsCritical G n ∧ ¬ Compatible G ∧ ∃ Q : Finset V, G.IsNClique n Q := by
+      IsCritical G n ∧ ¬ Persistent G ∧ ∃ Q : Finset V, G.IsNClique n Q := by
   classical
   constructor
   · rintro ⟨V, _, F, x, hF, hpin⟩
@@ -269,7 +269,7 @@ theorem exists_pinned_iff_exists_clique (hn : 2 ≤ n) :
       simp [a, b] at this
       omega
     refine ⟨_, inferInstance, hajosSum F ⊤ x y a b, hF.hajosSum hn hcr hxy hab,
-      not_compatible_hajosSum hn hF hpin hcr hxy hab,
+      not_persistent_hajosSum hn hF hpin hcr hxy hab,
       Finset.univ.map Function.Embedding.inr, fun s hs t ht hst ↦ ?_, ?_⟩
     · simp only [Finset.coe_map, Set.mem_image, Finset.mem_coe, Finset.mem_univ, true_and] at hs ht
       obtain ⟨s, rfl⟩ := hs

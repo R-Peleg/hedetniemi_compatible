@@ -9,20 +9,20 @@ import HedetniemiCompatible.Skeleton
 import HedetniemiCompatible.ThreeSets
 
 /-!
-# Conjecture: graphs with independence number two are compatible
+# Conjecture: graphs with independence number two are persistent
 
 **Status: open.** This is Conjecture 4 of the note *Hedetniemi compatible graphs*.
 
-* `IndependenceTwoConjecture`: if `α(G) ≤ 2`, then `G` is compatible.
+* `IndependenceTwoConjecture`: if `α(G) ≤ 2`, then `G` is persistent.
 
 Partial results:
-* `compatible_of_independence_two`: it holds if any two disjoint triangles of `G` are joined by an
-  edge. In terms of the complement (`compatible_compl`): `G` is the complement of a graph without
+* `persistent_of_independence_two`: it holds if any two disjoint triangles of `G` are joined by an
+  edge. In terms of the complement (`persistent_compl`): `G` is the complement of a graph without
   triangles and without `K_{3,3}`. In this case `G` has a selector, so joins of `G` with robust
-  graphs are compatible as well.
-* `compatible_of_independence_two_of_card_le_eight`: every such graph with `|V(G)| ≤ 8` is
-  compatible. The proof reduces to a vertex-critical `5`-chromatic graph on eight vertices and uses
-  the degree criterion `compatible_of_degree`. A vertex of degree at least six lies in a `4`-clique
+  graphs are persistent as well.
+* `persistent_of_independence_two_of_card_le_eight`: every such graph with `|V(G)| ≤ 8` is
+  persistent. The proof reduces to a vertex-critical `5`-chromatic graph on eight vertices and uses
+  the degree criterion `persistent_of_degree`. A vertex of degree at least six lies in a `4`-clique
   by `R(3,3) = 6`; a vertex of degree five outside all `4`-cliques yields either four disjoint
   nonedges covering the vertices, hence a `4`-colouring, or a contradiction to `α(G) ≤ 2`.
 
@@ -30,7 +30,7 @@ Partial results:
 common vertex `z`, all other vertices of `X ∪ Y` would be pairwise adjacent, and this gives an edge
 between `X` and `Y`. So they are disjoint. As `α(G) ≤ 2`, both are cliques, and there are two
 disjoint triangles without edges between them. So any two sets of three vertices are joined by an
-edge, and we can use `compatible_of_threeSets`, which is a consequence of Tutte's theorem.
+edge, and we can use `persistent_of_threeSets`, which is a consequence of Tutte's theorem.
 -/
 
 namespace HedetniemiCompatible.Conjectures
@@ -43,9 +43,9 @@ universe u
 def IndependenceTwo {V : Type*} (G : SimpleGraph V) : Prop :=
   ∀ ⦃a b c⦄, a ≠ b → a ≠ c → b ≠ c → G.Adj a b ∨ G.Adj a c ∨ G.Adj b c
 
-/-- **Conjecture (open).** Finite graphs without independent sets of size three are compatible. -/
+/-- **Conjecture (open).** Finite graphs without independent sets of size three are persistent. -/
 def IndependenceTwoConjecture : Prop :=
-  ∀ (V : Type) [Finite V] (G : SimpleGraph V), IndependenceTwo G → Compatible G
+  ∀ (V : Type) [Finite V] (G : SimpleGraph V), IndependenceTwo G → Persistent G
 
 variable {V : Type u} {G : SimpleGraph V} {n : ℕ}
 
@@ -576,14 +576,14 @@ private theorem mem_cliqueVertices_of_degree_eq_five [Fintype V] [DecidableEq V]
     · exact hno hu1N hu3N (heq1.trans heq3.symm) h
     · exact hno hu2N hu3N (heq2.trans heq3.symm) h
 
-/-- Every `5`-chromatic graph without independent triples on at most eight vertices is compatible.
+/-- Every `5`-chromatic graph without independent triples on at most eight vertices is persistent.
 -/
-private theorem compatible_of_card_le_eight_of_chromaticNumber_eq_five [Fintype V]
+private theorem persistent_of_card_le_eight_of_chromaticNumber_eq_five [Fintype V]
     (hα : IndependenceTwo G) (hχ : G.chromaticNumber = 5)
-    (hcard : Fintype.card V ≤ 8) : Compatible G := by
+    (hcard : Fintype.card V ≤ 8) : Persistent G := by
   classical
   by_cases hsmall : Fintype.card V ≤ 7
-  · exact compatible_of_card_le_add_two hχ (by omega)
+  · exact persistent_of_card_le_add_two hχ (by omega)
   have hcard8 : Fintype.card V = 8 := by omega
   -- Choose an induced subgraph of chromatic number `5` with as few vertices as possible.
   let P : Finset V → Prop := fun U ↦ (G.induce (U : Set V)).chromaticNumber = 5
@@ -637,41 +637,41 @@ private theorem compatible_of_card_le_eight_of_chromaticNumber_eq_five [Fintype 
       have hmut := hcritU v hvU
       rw [hUeq] at hmut
       exact hmut
-    refine compatible_of_degree (n := 4) (by simpa using hχ) ?_
+    refine persistent_of_degree (n := 4) (by simpa using hχ) ?_
     intro v hdeg
     rcases Nat.lt_or_ge (G.degree v) 6 with hlt6 | hge6
     · have hdeg5 : G.degree v = 5 := by omega
       exact mem_cliqueVertices_of_degree_eq_five hα (by simpa using hχ) hcard8 hcrit hdeg5
     · exact mem_cliqueVertices_of_six_le_degree hα hge6
-  · -- `U` has at most seven vertices, so it is compatible by the small-order theorem.
+  · -- `U` has at most seven vertices, so it is persistent by the small-order theorem.
     have hUcard7 : U.card ≤ 7 := by
       have hle8 : U.card ≤ 8 := by
         calc
           U.card ≤ Fintype.card V := Finset.card_le_univ U
           _ ≤ 8 := hcard
       omega
-    have hcompU : Compatible (G.induce (U : Set V)) := by
-      refine compatible_of_card_le_add_two (k := 5) hUP ?_
+    have hcompU : Persistent (G.induce (U : Set V)) := by
+      refine persistent_of_card_le_add_two (k := 5) hUP ?_
       simpa [Fintype.card_coe] using hUcard7
     exact hcompU.of_hom (Embedding.induce (U : Set V)).toHom (by rw [hχ, hUP])
 
 /-- **Partial case of the conjecture.** Every graph without independent sets of size three on at
-most eight vertices is compatible. -/
-theorem compatible_of_independence_two_of_card_le_eight [Fintype V]
-    (hα : IndependenceTwo G) (hcard : Fintype.card V ≤ 8) : Compatible G := by
+most eight vertices is persistent. -/
+theorem persistent_of_independence_two_of_card_le_eight [Fintype V]
+    (hα : IndependenceTwo G) (hcard : Fintype.card V ≤ 8) : Persistent G := by
   classical
   obtain ⟨k, hk⟩ := ENat.ne_top_iff_exists.1
     (chromaticNumber_ne_top_iff_exists.2 ⟨_, G.colorable_of_fintype⟩)
   by_cases hk4 : k ≤ 4
-  · exact compatible_of_chromaticNumber_le_four
+  · exact persistent_of_chromaticNumber_le_four
       (by rw [← hk]; exact_mod_cast hk4)
   by_cases hk5 : k = 5
   · have hχ : G.chromaticNumber = 5 := by
       rw [← hk]
       exact_mod_cast hk5
-    exact compatible_of_card_le_eight_of_chromaticNumber_eq_five hα hχ hcard
+    exact persistent_of_card_le_eight_of_chromaticNumber_eq_five hα hχ hcard
   · have hk6 : 6 ≤ k := by omega
-    exact compatible_of_card_le_add_two hk.symm (by omega)
+    exact persistent_of_card_le_add_two hk.symm (by omega)
 
 /-- If `α(G) ≤ 2` and any two disjoint triangles are joined by an edge, then any two sets of at
 least three vertices are joined by an edge. -/
@@ -733,20 +733,20 @@ theorem hasSelector_of_independence_two [Finite V] (hα : IndependenceTwo G)
     exists_adj_of_three_le hα h hX.ge hY.ge).hasSelector
 
 /-- The conjecture holds if any two disjoint triangles are joined by an edge. -/
-theorem compatible_of_independence_two [Finite V] (hα : IndependenceTwo G)
+theorem persistent_of_independence_two [Finite V] (hα : IndependenceTwo G)
     (h : ∀ S T : Finset V, G.IsNClique 3 S → G.IsNClique 3 T → Disjoint S T →
-      ∃ s ∈ S, ∃ t ∈ T, G.Adj s t) : Compatible G :=
-  compatible_of_threeSets fun _ _ hX hY ↦ exists_adj_of_three_le hα h hX.ge hY.ge
+      ∃ s ∈ S, ∃ t ∈ T, G.Adj s t) : Persistent G :=
+  persistent_of_threeSets fun _ _ hX hY ↦ exists_adj_of_three_le hα h hX.ge hY.ge
 
 /-- **Complements.** Let `F` be a graph without triangles which does not contain `K_{3,3}`. Then the
-complement of `F` is compatible. This includes all graphs `F` of girth at least five, and all
+complement of `F` is persistent. This includes all graphs `F` of girth at least five, and all
 triangle-free planar graphs. -/
-theorem compatible_compl [Finite V] {F : SimpleGraph V} (hF : F.CliqueFree 3)
+theorem persistent_compl [Finite V] {F : SimpleGraph V} (hF : F.CliqueFree 3)
     (h : ∀ S T : Finset V, S.card = 3 → T.card = 3 → Disjoint S T →
       ∃ s ∈ S, ∃ t ∈ T, ¬ F.Adj s t) :
-    Compatible Fᶜ := by
+    Persistent Fᶜ := by
   classical
-  refine compatible_of_independence_two ?_ fun S T hS hT hST ↦ ?_
+  refine persistent_of_independence_two ?_ fun S T hS hT hST ↦ ?_
   · intro x y z hxy hxz hyz
     by_contra hno
     simp only [compl_adj, not_or, not_and, not_not] at hno

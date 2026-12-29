@@ -9,22 +9,22 @@ import GraphCity.Extremal.SparseExpander
 import GraphCity.Products.Pinned
 
 /-!
-# Incompatible graphs with large cliques
+# Nonpersistent graphs with large cliques
 
 Let `n` be the number of colours, so that the graphs below have chromatic number `n + 1`.
 
-* `not_compatible_hajosSum`: let `F` and `R` be `(n + 1)`-critical, and let `F` be
+* `not_persistent_hajosSum`: let `F` and `R` be `(n + 1)`-critical, and let `F` be
   pinned-incompatible at `x`. Then each Hajós sum of `F` and `R` which identifies `x` with a vertex
-  of `R` is incompatible.
+  of `R` is nonpersistent.
 * `exists_critical_pinnedIncompatible`: for all large `n` there is an `(n + 1)`-critical graph which
   is pinned-incompatible at some vertex.
-* `exists_critical_not_compatible_containing`: for all large `n`, and each `(n + 1)`-critical `R`
-  with an edge `ab`, some `(n + 1)`-critical incompatible graph contains `R` minus `ab`.
-* `exists_critical_not_compatible_clique`: for all large `n` some `(n + 1)`-critical incompatible
+* `exists_critical_not_persistent_containing`: for all large `n`, and each `(n + 1)`-critical `R`
+  with an edge `ab`, some `(n + 1)`-critical nonpersistent graph contains `R` minus `ab`.
+* `exists_critical_not_persistent_clique`: for all large `n` some `(n + 1)`-critical nonpersistent
   graph has clique number `n`.
 
-So `ω(G) = χ(G) - 1` is not sufficient for compatibility, even for critical graphs. In
-`compatible_of_bipartite_compl` and its extensions one has to control the vertices outside the
+So `ω(G) = χ(G) - 1` is not sufficient for persistence, even for critical graphs. In
+`persistent_of_bipartite_compl` and its extensions one has to control the vertices outside the
 cliques.
 -/
 
@@ -102,12 +102,12 @@ end
 
 variable {V U : Type u} {F : SimpleGraph V} {R : SimpleGraph U} {x y : V} {a b : U} {n : ℕ}
 
-/-- **Hajós sums at a pinned vertex are incompatible.** -/
-theorem not_compatible_hajosSum [Finite V] [Finite U] (hn : 2 ≤ n) (hF : IsCritical F n)
+/-- **Hajós sums at a pinned vertex are nonpersistent.** -/
+theorem not_persistent_hajosSum [Finite V] [Finite U] (hn : 2 ≤ n) (hF : IsCritical F n)
     (hpin : PinnedIncompatible n F x) (hR : IsCritical R n) (hxy : F.Adj x y) (hab : R.Adj a b) :
-    ¬ Compatible (hajosSum F R x y a b) := fun h ↦
+    ¬ Persistent (hajosSum F R x y a b) := fun h ↦
   not_colorable_colorGraph_hajosSum hF.not_colorable hpin hR.not_colorable (hR.delete hab) hxy hab
-    ((compatible_iff_colorGraph
+    ((persistent_iff_colorGraph
       (IsCritical.chromaticNumber (hF.hajosSum hn hR hxy hab))).1 h)
 
 /-- A graph without cycles of length at most `5` has no closed walk of length `5`. -/
@@ -174,10 +174,10 @@ theorem exists_critical_pinnedIncompatible : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃
   exact ⟨V, hV, G, x, h1, h2⟩
 
 /-- For all large `n`: every `(n + 1)`-critical graph minus an edge is contained in an
-`(n + 1)`-critical incompatible graph. -/
-theorem exists_critical_not_compatible_containing : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (U : Type u) [Finite U]
+`(n + 1)`-critical nonpersistent graph. -/
+theorem exists_critical_not_persistent_containing : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (U : Type u) [Finite U]
     (R : SimpleGraph U) (a b : U), IsCritical R n → R.Adj a b →
-      ∃ (V : Type u) (_ : Finite V) (G : SimpleGraph V), IsCritical G n ∧ ¬ Compatible G ∧
+      ∃ (V : Type u) (_ : Finite V) (G : SimpleGraph V), IsCritical G n ∧ ¬ Persistent G ∧
         ∃ f : R.deleteEdges {s(a, b)} →g G, Function.Injective f := by
   classical
   obtain ⟨n₀, h⟩ := exists_critical_pinnedIncompatible.{u}
@@ -191,7 +191,7 @@ theorem exists_critical_not_compatible_containing : ∃ n₀ : ℕ, ∀ n ≥ n�
     rw [deleteEdges_adj] at hu
     exact Or.inl ⟨rfl, hu.1, fun hub ↦ hu.2 (by rw [hub]; rfl)⟩
   refine ⟨V ⊕ {u : U // u ≠ a}, inferInstance, hajosSum F R x y a b, hF.hajosSum hn2 hR hxy hab,
-    not_compatible_hajosSum hn2 hF hpin hR hxy hab,
+    not_persistent_hajosSum hn2 hF hpin hR hxy hab,
     ⟨fun u ↦ if h : u = a then .inl x else .inr ⟨u, h⟩, fun {u v} huv ↦ ?_⟩, fun u v huv ↦ ?_⟩
   · by_cases hu : u = a <;> by_cases hv : v = a <;> simp only [hu, hv, dite_true, dite_false]
     · exact absurd (hu.trans hv.symm) huv.ne
@@ -240,12 +240,12 @@ theorem isCritical_top (hn : 0 < n) :
     have := hc.colorable
     rwa [h1] at this
 
-/-- For all large `n` there is an `(n + 1)`-critical incompatible graph with clique number `n`. -/
-theorem exists_critical_not_compatible_clique : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (V : Type u) (_ : Finite V)
-    (G : SimpleGraph V), IsCritical G n ∧ G.chromaticNumber = (n + 1 : ℕ) ∧ ¬ Compatible G ∧
+/-- For all large `n` there is an `(n + 1)`-critical nonpersistent graph with clique number `n`. -/
+theorem exists_critical_not_persistent_clique : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∃ (V : Type u) (_ : Finite V)
+    (G : SimpleGraph V), IsCritical G n ∧ G.chromaticNumber = (n + 1 : ℕ) ∧ ¬ Persistent G ∧
       (∃ Q : Finset V, G.IsNClique n Q) ∧ ∀ Q : Finset V, ¬ G.IsNClique (n + 1) Q := by
   classical
-  obtain ⟨n₀, h⟩ := exists_critical_not_compatible_containing.{u}
+  obtain ⟨n₀, h⟩ := exists_critical_not_persistent_containing.{u}
   refine ⟨max n₀ 1, fun n hn ↦ ?_⟩
   have hn1 : 0 < n := (le_max_right _ _).trans hn
   let a : ULift.{u} (Fin (n + 1)) := ⟨0⟩
@@ -270,7 +270,7 @@ theorem exists_critical_not_compatible_clique : ∃ n₀ : ℕ, ∀ n ≥ n₀, 
     · exact hs h
     · exact ht h
   · simp
-  · refine compatible_of_isClique hQ.isClique ?_
+  · refine persistent_of_isClique hQ.isClique ?_
     rw [IsCritical.chromaticNumber hG, hQ.card_eq]
 
 end HedetniemiCompatible

@@ -12,17 +12,17 @@ import HedetniemiCompatible.Hajos
 
 * `PinningConjecture`: for every `n ≥ 4` some `(n + 1)`-critical graph is pinned-incompatible at
   some vertex.
-* `CliqueConjecture`: for every `n ≥ 4` some `(n + 1)`-critical incompatible graph contains `K_n`.
+* `CliqueConjecture`: for every `n ≥ 4` some `(n + 1)`-critical nonpersistent graph contains `K_n`.
   The note derives it from the first conjecture.
 
 Partial results:
 
 * the two conjectures are equivalent, for each `n` (`pinningConjecture_iff_cliqueConjecture`);
 * both hold for all large `n` (`exists_critical_pinnedIncompatible`,
-  `exists_critical_not_compatible_clique`).
+  `exists_critical_not_persistent_clique`).
 
 So the first open case, `n = 4`, asks if every `5`-critical graph which contains `K_4` is
-compatible.
+persistent.
 -/
 
 namespace HedetniemiCompatible.Conjectures
@@ -34,10 +34,10 @@ open SimpleGraph GraphCity GraphCity.HajosSum GraphCity.Pinned
 def PinningConjecture : Prop := ∀ n ≥ 4, ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V) (x : V),
   IsCritical G n ∧ PinnedIncompatible n G x
 
-/-- **Conjecture (open).** For every `n ≥ 4` some `(n + 1)`-critical incompatible graph contains an
+/-- **Conjecture (open).** For every `n ≥ 4` some `(n + 1)`-critical nonpersistent graph contains an
 `n`-clique. -/
 def CliqueConjecture : Prop := ∀ n ≥ 4, ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V),
-  IsCritical G n ∧ ¬ Compatible G ∧ ∃ Q : Finset V, G.IsNClique n Q
+  IsCritical G n ∧ ¬ Persistent G ∧ ∃ Q : Finset V, G.IsNClique n Q
 
 /-- The two conjectures are equivalent. -/
 theorem pinningConjecture_iff_cliqueConjecture : PinningConjecture ↔ CliqueConjecture :=

@@ -11,19 +11,19 @@ import HedetniemiCompatible.Selector
 /-!
 # Subgraphs of the Kneser graph `K(m, 2)`
 
-`K(m, 2)` is compatible with chromatic number `m - 2` (Section 18 of `docs/theorems.md`). We
-determine all compatible induced subgraphs with the same chromatic number: all of them are.
+`K(m, 2)` is persistent with chromatic number `m - 2` (Section 18 of `docs/theorems.md`). We
+determine all persistent induced subgraphs with the same chromatic number: all of them are.
 
-* `compatible_induce_kneser`: if `m ≥ 5` and an induced subgraph of `K(m, 2)` has chromatic number
-  `m - 2`, then it is compatible.
+* `persistent_induce_kneser`: if `m ≥ 5` and an induced subgraph of `K(m, 2)` has chromatic number
+  `m - 2`, then it is persistent.
 * `tfae_kneser_deletion`: let `D` be the set of deleted vertices, seen as a graph on `m` points. The
-  subgraph is compatible with chromatic number `m - 2` iff `D` has maximum degree at most `2` and no
+  subgraph is persistent with chromatic number `m - 2` iff `D` has maximum degree at most `2` and no
   cycle of length `3` or `4`.
-* `compatible_stableKneser_two`: the stable Kneser graph `SG(m, 2)` is compatible. Here `D` is a
+* `persistent_stableKneser_two`: the stable Kneser graph `SG(m, 2)` is persistent. Here `D` is a
   path with `m` vertices, because `stableKneser` excludes pairs of consecutive numbers. If `m` and
-  `1` are excluded too, then `D` is a cycle, and the graph is compatible for the same reason.
+  `1` are excluded too, then `D` is a cycle, and the graph is persistent for the same reason.
 * `hasTouchingFamily_disjointness`: these graphs also have a selector, and their joins are
-  compatible.
+  persistent.
 
 The first two are from the notes at https://github.com/elazarg/fresh,
 `algebra/hedetniemi/CLASSIFICATION.md`, commit `cdb07b9`, Section 5, which were written by a
@@ -39,13 +39,13 @@ variable {V : Type*} {F : SimpleGraph V} {m : ℕ}
 /-- **Deletions from `K(m, 2)`.** Here `F` is the graph of the remaining pairs. -/
 theorem tfae_kneser_deletion [Fintype V] (hV : 5 ≤ Fintype.card V) : List.TFAE [Thin Fᶜ,
     (disjointness F).chromaticNumber = (Fintype.card V - 2 : ℕ),
-    (disjointness F).chromaticNumber = (Fintype.card V - 2 : ℕ) ∧ Compatible (disjointness F)] := by
+    (disjointness F).chromaticNumber = (Fintype.card V - 2 : ℕ) ∧ Persistent (disjointness F)] := by
   have h1 := KneserDeletion.tfae_kneser_deletion (F := F) hV
   have h2 : (Fintype.card V - 2 : ℕ) = Fintype.card V - 3 + 1 := by omega
   tfae_have 1 ↔ 2 := h1.out 0 1
   tfae_have 2 → 3 := fun h ↦ by
     have h3 := h1.out 1 2
-    exact ⟨h, (compatible_iff_persistent (by rw [h, h2])).2 (h3.1 h).2⟩
+    exact ⟨h, (persistent_iff_persistentAt (by rw [h, h2])).2 (h3.1 h).2⟩
   tfae_have 3 → 2 := fun h ↦ h.1
   tfae_finish
 
@@ -55,10 +55,10 @@ theorem hasTouchingFamily_disjointness [Fintype V] (hD : Thin Fᶜ) {n : ℕ}
   ⟨{X | Good F (Subtype.val '' X)}, fun _ hX _ hY ↦ touch_good_classes hX hY,
     fun _ f S hf hS ↦ exists_good_class hD f S hf (by omega)⟩
 
-/-- **Induced subgraphs of `K(m, 2)` with the same chromatic number are compatible.** -/
-theorem compatible_induce_kneser (hm : 5 ≤ m) (S : Set {A : Finset (Fin m) // A.card = 2})
+/-- **Induced subgraphs of `K(m, 2)` with the same chromatic number are persistent.** -/
+theorem persistent_induce_kneser (hm : 5 ≤ m) (S : Set {A : Finset (Fin m) // A.card = 2})
     (hS : ((kneser m 2).induce S).chromaticNumber = (m - 2 : ℕ)) :
-    Compatible ((kneser m 2).induce S) := by
+    Persistent ((kneser m 2).induce S) := by
   classical
   let F : SimpleGraph (Fin m) :=
     { Adj := fun x y ↦ x ≠ y ∧ ∃ A ∈ S, A.1 = {x, y}
@@ -88,8 +88,8 @@ theorem compatible_induce_kneser (hm : 5 ≤ m) (S : Set {A : Finset (Fin m) // 
   rw [Fintype.card_fin] at h2
   exact (h2.1 h1).2.of_hom g (by rw [hS, h1])
 
-/-- **The stable Kneser graph `SG(m, 2)` is compatible.** -/
-theorem compatible_stableKneser_two (hm : 5 ≤ m) : Compatible (stableKneser m 2) := by
+/-- **The stable Kneser graph `SG(m, 2)` is persistent.** -/
+theorem persistent_stableKneser_two (hm : 5 ≤ m) : Persistent (stableKneser m 2) := by
   let S : Set {A : Finset (Fin m) // A.card = 2} := {A | IsStable A.1}
   let f : stableKneser m 2 →g (kneser m 2).induce S := ⟨fun A ↦ ⟨⟨A.1, A.2.1⟩, A.2.2⟩, fun h ↦ h⟩
   let g : (kneser m 2).induce S →g stableKneser m 2 := ⟨fun A ↦ ⟨A.1.1, A.1.2, A.2⟩, fun h ↦ h⟩
@@ -104,6 +104,6 @@ theorem compatible_stableKneser_two (hm : 5 ≤ m) : Compatible (stableKneser m 
       (toKneser m 2)
   have h4 : ((kneser m 2).induce S).chromaticNumber = (m - 2 : ℕ) :=
     h3 ▸ le_antisymm (chromaticNumber_mono_of_hom g) (chromaticNumber_mono_of_hom f)
-  exact (compatible_induce_kneser hm S h4).of_hom g (by rw [h3, h4])
+  exact (persistent_induce_kneser hm S h4).of_hom g (by rw [h3, h4])
 
 end HedetniemiCompatible

@@ -11,15 +11,15 @@ import GraphCity.Products.ListRigidity
 
 Let `χ(G) = n + 1`.
 
-* `compatible_of_frozen_components`: let `T` be frozen for `n`. If each component of `G - T` either
+* `persistent_of_frozen_components`: let `T` be frozen for `n`. If each component of `G - T` either
   satisfies the condition of the recursive theorem, or only has vertices of degree at most `n` in
-  `G`, then `G` is compatible.
-* `compatible_of_skeleton` (**skeleton theorem**): the case where `T` is a *skeleton* and the
+  `G`, then `G` is persistent.
+* `persistent_of_skeleton` (**skeleton theorem**): the case where `T` is a *skeleton* and the
   components are bipartite or of low degree. A skeleton is obtained from the set of vertices in
   `n`-cliques by repeatedly adding vertices whose neighbours in the set show at least `n - 1`
   colours in every `n`-colouring.
-* `compatible_of_degree`: if every vertex of degree at least `χ(G)` lies in an `n`-clique, then `G`
-  is compatible.
+* `persistent_of_degree`: if every vertex of degree at least `χ(G)` lies in an `n`-clique, then `G`
+  is persistent.
 
 The low degree case uses the theorem of Borodin and Erdős–Rubin–Taylor on list colourings with lists
 as large as the degrees; see `GraphCity.Products.ListRigidity`.
@@ -107,13 +107,13 @@ theorem exists_coloring_of_low_degree (C : (G.induce Tᶜ).ConnectedComponent) [
 
 /-- **Frozen sets with small components.** Let `χ(G) = n + 1` and let `T` be frozen. If every
 component of `G - T` satisfies the condition of the recursive theorem, or consists of vertices of
-degree at most `n` in `G`, then `G` is compatible. -/
-theorem compatible_of_frozen_components [DecidableRel G.Adj] (hG : G.chromaticNumber = (n + 1 : ℕ))
+degree at most `n` in `G`, then `G` is persistent. -/
+theorem persistent_of_frozen_components [DecidableRel G.Adj] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (hT : Frozen G n T)
     (hC : ∀ C : (G.induce Tᶜ).ConnectedComponent, SectionalComponent G n T C ∨
-      ∀ x ∈ componentFinset C, G.degree x ≤ n) : Compatible G := by
+      ∀ x ∈ componentFinset C, G.degree x ≤ n) : Persistent G := by
   classical
-  refine (compatible_iff_colorable hG).2 fun W _ H hGH ↦ ?_
+  refine (persistent_iff_colorable hG).2 fun W _ H hGH ↦ ?_
   by_contra hH
   rw [colorable_iff_forall_connectedComponent] at hH
   push Not at hH
@@ -176,19 +176,19 @@ theorem IsSkeleton.frozen (h : IsSkeleton G n T) : Frozen G n T := by
   | insert x _ hx ih => exact ih.insert hx
 
 /-- **Skeleton theorem.** Let `χ(G) = n + 1` and let `T` be a skeleton. If each component of `G - T`
-is bipartite or has only vertices of degree at most `n` in `G`, then `G` is compatible. -/
-theorem compatible_of_skeleton [DecidableRel G.Adj] (hG : G.chromaticNumber = (n + 1 : ℕ))
+is bipartite or has only vertices of degree at most `n` in `G`, then `G` is persistent. -/
+theorem persistent_of_skeleton [DecidableRel G.Adj] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (hT : IsSkeleton G n T)
     (hC : ∀ C : (G.induce Tᶜ).ConnectedComponent, C.toSimpleGraph.Colorable 2 ∨
-      ∀ x ∈ componentFinset C, G.degree x ≤ n) : Compatible G :=
-  compatible_of_frozen_components hG hT.frozen fun C ↦ (hC C).imp_left fun h ↦
+      ∀ x ∈ componentFinset C, G.degree x ≤ n) : Persistent G :=
+  persistent_of_frozen_components hG hT.frozen fun C ↦ (hC C).imp_left fun h ↦
     ⟨0, ∅, Set.empty_subset _, by simp, by simp, sectional_of_colorable_two h⟩
 
 /-- If `χ(G) = n + 1` and every vertex of degree at least `n + 1` lies in an `n`-clique, then `G` is
-compatible. -/
-theorem compatible_of_degree [DecidableRel G.Adj] (hG : G.chromaticNumber = (n + 1 : ℕ))
-    (h : ∀ x, n + 1 ≤ G.degree x → x ∈ cliqueVertices G n) : Compatible G :=
-  compatible_of_skeleton hG .base fun C ↦ Or.inr fun x hx ↦ by
+persistent. -/
+theorem persistent_of_degree [DecidableRel G.Adj] (hG : G.chromaticNumber = (n + 1 : ℕ))
+    (h : ∀ x, n + 1 ≤ G.degree x → x ∈ cliqueVertices G n) : Persistent G :=
+  persistent_of_skeleton hG .base fun C ↦ Or.inr fun x hx ↦ by
     by_contra hlt
     exact (mem_componentFinset.1 hx).1 (h x (by omega))
 

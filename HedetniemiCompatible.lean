@@ -14,9 +14,9 @@ import HedetniemiCompatible.EdgeCount
 import HedetniemiCompatible.EventualCones
 import HedetniemiCompatible.Expansion
 import HedetniemiCompatible.ExpansionMeasures
-import HedetniemiCompatible.ExplicitIncompatible
+import HedetniemiCompatible.ExplicitNonpersistent
 import HedetniemiCompatible.Hajos
-import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Nonpersistent
 import HedetniemiCompatible.Joins
 import HedetniemiCompatible.Kneser
 import HedetniemiCompatible.KneserDeletions

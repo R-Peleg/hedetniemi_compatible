@@ -7,34 +7,34 @@ import GraphCity.Coloring.TouchingSharp
 import GraphCity.Spectral.CliqueBlowup
 import GraphCity.Spectral.HoffmanTight
 import HedetniemiCompatible.Expansion
-import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Nonpersistent
 
 /-!
-# Compatibility and standard measures of expansion
+# Persistence and standard measures of expansion
 
 Let `χ(G) = n + 1` and let `N` be the number of vertices.
 
 *Sufficient conditions.* They include the boundary cases.
-* `compatible_of_weight_le`: for some positive probability weight, two sets which are not joined by
+* `persistent_of_weight_le`: for some positive probability weight, two sets which are not joined by
   an edge never have weights `≥ 1 / n` and `> 1 / n`.
-* `compatible_of_card_neighbors`: vertex expansion. Each set with at least `N / n` vertices has at
+* `persistent_of_card_neighbors`: vertex expansion. Each set with at least `N / n` vertices has at
   least `(1 - 1 / n) N` neighbours.
-* `compatible_of_expansion_factor`: each set with exactly `⌈N / n⌉` vertices has at least `n - 1`
+* `persistent_of_expansion_factor`: each set with exactly `⌈N / n⌉` vertices has at least `n - 1`
   times as many neighbours.
-* `compatible_of_walkEigenvalue`: normalised spectral gap. All eigenvalues of the random walk on
+* `persistent_of_walkEigenvalue`: normalised spectral gap. All eigenvalues of the random walk on
   `G`, except the trivial one, have absolute value at most `1 / (n - 1)`. The graph need not be
   regular, and we may use any weights on the edges.
-* `compatible_of_spectralBound_le`: if `G` is `d`-regular, `λ ≤ d / (n - 1)` is enough.
-* `compatible_of_bijumbled`: `G` is `(p, β)`-bijumbled with `n β ≤ p N`.
+* `persistent_of_spectralBound_le`: if `G` is `d`-regular, `λ ≤ d / (n - 1)` is enough.
+* `persistent_of_bijumbled`: `G` is `(p, β)`-bijumbled with `n β ≤ p N`.
 
 *These bounds are sharp.*
-* `exists_not_compatible_expander`: for all large `n` and each `ε > 0` there is an incompatible
+* `exists_not_persistent_expander`: for all large `n` and each `ε > 0` there is a nonpersistent
   graph for which the eigenvalues are at most `ε` and at least `-1 / (n - 1) - ε`, the conductance
   is at least `(1 - ε) / 2`, and any two sets with at least `(1 / n + ε) N` vertices are joined.
 
 So no upper bound `ε > 0` for the second eigenvalue is sufficient, and no lower bound smaller than
 `1 / 2` for the conductance. The least eigenvalue alone is not sufficient either.
-* `exists_not_compatible_hoffman`: there are incompatible graphs with arbitrarily large chromatic
+* `exists_not_persistent_hoffman`: there are nonpersistent graphs with arbitrarily large chromatic
   number for which Hoffman's bound, for a weighted adjacency matrix, is equal to the chromatic
   number. So the vector chromatic number is equal to the chromatic number, and so is every parameter
   between them, like Lovász's `ϑ` of the complement and the fractional chromatic number.
@@ -52,11 +52,11 @@ universe u
 variable {V : Type u} {G : SimpleGraph V} {n : ℕ}
 
 /-- **The expansion theorem, with the boundary case.** The weight has to be positive. -/
-theorem compatible_of_weight_le [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ)) (hn : 0 < n)
+theorem persistent_of_weight_le [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ)) (hn : 0 < n)
     (μ : V → ℝ) (hpos : ∀ v, 0 < μ v) (hμ : ∑ v, μ v = 1)
     (h : ∀ A B : Finset V, (∀ a ∈ A, ∀ b ∈ B, ¬ G.Adj a b) → 1 / (n : ℝ) ≤ ∑ v ∈ A, μ v →
-      ∑ v ∈ B, μ v ≤ 1 / (n : ℝ)) : Compatible G :=
-  compatible_of_colorGraph hG (Touching.colorGraph_colorable_of_weight_le hn μ hpos hμ h)
+      ∑ v ∈ B, μ v ≤ 1 / (n : ℝ)) : Persistent G :=
+  persistent_of_colorGraph hG (Touching.colorGraph_colorable_of_weight_le hn μ hpos hμ h)
 
 theorem nonempty_of_chromaticNumber (hG : G.chromaticNumber = (n + 1 : ℕ)) : Nonempty V := by
   by_contra hV
@@ -64,13 +64,13 @@ theorem nonempty_of_chromaticNumber (hG : G.chromaticNumber = (n + 1 : ℕ)) : N
   exact (chromaticNumber_eq_succ_iff.1 hG).2 (.of_isEmpty n)
 
 /-- The same for the uniform weight. -/
-theorem compatible_of_card_le [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ)) (hn : 0 < n)
+theorem persistent_of_card_le [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ)) (hn : 0 < n)
     (h : ∀ A B : Finset V, (∀ a ∈ A, ∀ b ∈ B, ¬ G.Adj a b) → Fintype.card V ≤ n * A.card →
-      n * B.card ≤ Fintype.card V) : Compatible G := by
+      n * B.card ≤ Fintype.card V) : Persistent G := by
   have := nonempty_of_chromaticNumber hG
   have hN : (0 : ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  refine compatible_of_weight_le hG hn (fun _ ↦ 1 / Fintype.card V) (fun _ ↦ by positivity) ?_ ?_
+  refine persistent_of_weight_le hG hn (fun _ ↦ 1 / Fintype.card V) (fun _ ↦ by positivity) ?_ ?_
   · rw [sum_const, card_univ, nsmul_eq_mul, mul_one_div, div_self hN.ne']
   · intro A B hAB hA
     rw [sum_const, nsmul_eq_mul, mul_one_div] at hA ⊢
@@ -81,13 +81,13 @@ theorem compatible_of_card_le [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ
     exact_mod_cast this
 
 /-- **Vertex expansion.** -/
-theorem compatible_of_card_neighbors [Fintype V] [DecidableRel G.Adj]
+theorem persistent_of_card_neighbors [Fintype V] [DecidableRel G.Adj]
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hn : 0 < n)
     (h : ∀ A : Finset V, Fintype.card V ≤ n * A.card →
       (n - 1) * Fintype.card V ≤ n * (univ.filter fun v ↦ ∃ a ∈ A, G.Adj a v).card) :
-    Compatible G := by
+    Persistent G := by
   classical
-  refine compatible_of_card_le hG hn fun A B hAB hA ↦ ?_
+  refine persistent_of_card_le hG hn fun A B hAB hA ↦ ?_
   have h1 : Disjoint (univ.filter fun v ↦ ∃ a ∈ A, G.Adj a v) B := by
     rw [Finset.disjoint_left]
     intro v hv hvB
@@ -104,12 +104,12 @@ theorem compatible_of_card_neighbors [Fintype V] [DecidableRel G.Adj]
   omega
 
 /-- **Expansion factor `χ(G) - 2`** for the sets with `⌈N / (χ(G) - 1)⌉` vertices. -/
-theorem compatible_of_expansion_factor [Fintype V] [DecidableRel G.Adj]
+theorem persistent_of_expansion_factor [Fintype V] [DecidableRel G.Adj]
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hn : 0 < n)
     (h : ∀ A : Finset V, A.card = (Fintype.card V + n - 1) / n →
-      (n - 1) * A.card ≤ (univ.filter fun v ↦ ∃ a ∈ A, G.Adj a v).card) : Compatible G := by
+      (n - 1) * A.card ≤ (univ.filter fun v ↦ ∃ a ∈ A, G.Adj a v).card) : Persistent G := by
   classical
-  refine compatible_of_card_neighbors hG hn fun A hA ↦ ?_
+  refine persistent_of_card_neighbors hG hn fun A hA ↦ ?_
   have h0 : (Fintype.card V + n - 1) / n ≤ A.card := by
     rw [Nat.div_le_iff_le_mul_add_pred hn]
     omega
@@ -129,14 +129,14 @@ theorem compatible_of_expansion_factor [Fintype V] [DecidableRel G.Adj]
 
 /-- **Normalised spectral gap.** Here `W` is any symmetric weight on the edges of `G` with positive
 weighted degrees, for example the adjacency matrix. -/
-theorem compatible_of_walkEigenvalue [Fintype V] {W : Matrix V V ℝ} {lam : ℝ}
+theorem persistent_of_walkEigenvalue [Fintype V] {W : Matrix V V ℝ} {lam : ℝ}
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hW : W.IsSymm) (hWG : ∀ v u, W v u ≠ 0 → G.Adj v u)
     (hd : ∀ v, 0 < deg W v) (h : ∀ θ, IsWalkEigenvalue W θ → |θ| ≤ lam) (hlam : 0 ≤ lam)
-    (hn : (n - 1) * lam ≤ 1) : Compatible G := by
+    (hn : (n - 1) * lam ≤ 1) : Persistent G := by
   classical
   have := nonempty_of_chromaticNumber hG
   rcases Nat.lt_or_ge n 2 with h2 | h2
-  · exact compatible_of_chromaticNumber_le_four (by
+  · exact persistent_of_chromaticNumber_le_four (by
       rw [hG]
       exact_mod_cast (by omega : n + 1 ≤ 4))
   have hD := vol_univ_pos hd
@@ -144,7 +144,7 @@ theorem compatible_of_walkEigenvalue [Fintype V] {W : Matrix V V ℝ} {lam : ℝ
   have hn0 : (0 : ℝ) < n := by linarith
   have hsum : ∀ A : Finset V, ∑ v ∈ A, deg W v / vol W univ = vol W A / vol W univ := fun A ↦
     (sum_div _ _ _).symm
-  refine compatible_of_weight_le hG (by omega) (fun v ↦ deg W v / vol W univ)
+  refine persistent_of_weight_le hG (by omega) (fun v ↦ deg W v / vol W univ)
     (fun v ↦ div_pos (hd v) hD) (by rw [hsum, div_self hD.ne']) fun A B hAB hA ↦ ?_
   rw [hsum] at hA ⊢
   refine vol_le_of_cut_eq_zero hW hd hlam h ?_ (by positivity) ?_ ?_ hA
@@ -158,11 +158,11 @@ theorem compatible_of_walkEigenvalue [Fintype V] {W : Matrix V V ℝ} {lam : ℝ
       _ ≤ 1 := hn
 
 /-- The adjacency matrix of `G`, for graphs which need not be regular. -/
-theorem compatible_of_walkEigenvalue_adjMatrix [Fintype V] [DecidableRel G.Adj] {lam : ℝ}
+theorem persistent_of_walkEigenvalue_adjMatrix [Fintype V] [DecidableRel G.Adj] {lam : ℝ}
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hd : ∀ v, 0 < G.degree v)
     (h : ∀ θ, IsWalkEigenvalue (G.adjMatrix ℝ) θ → |θ| ≤ lam) (hlam : 0 ≤ lam)
-    (hn : (n - 1) * lam ≤ 1) : Compatible G := by
-  refine compatible_of_walkEigenvalue hG G.isSymm_adjMatrix (fun v u h0 ↦ ?_) (fun v ↦ ?_) h hlam hn
+    (hn : (n - 1) * lam ≤ 1) : Persistent G := by
+  refine persistent_of_walkEigenvalue hG G.isSymm_adjMatrix (fun v u h0 ↦ ?_) (fun v ↦ ?_) h hlam hn
   · by_contra hne
     exact h0 (by rw [adjMatrix_apply, if_neg hne])
   · have : deg (G.adjMatrix ℝ) v = G.degree v := by
@@ -175,10 +175,10 @@ theorem compatible_of_walkEigenvalue_adjMatrix [Fintype V] [DecidableRel G.Adj] 
     exact_mod_cast hd v
 
 /-- **Regular graphs:** `λ ≤ d / (χ(G) - 2)` is sufficient. -/
-theorem compatible_of_spectralBound_le [Fintype V] [DecidableRel G.Adj] {d : ℕ} {lam : ℝ}
+theorem persistent_of_spectralBound_le [Fintype V] [DecidableRel G.Adj] {d : ℕ} {lam : ℝ}
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hd : G.IsRegularOfDegree d) (hd0 : 0 < d)
     (h : ExpanderMixing.SpectralBound G lam) (hlam : 0 ≤ lam) (hn : (n - 1) * lam ≤ d) :
-    Compatible G := by
+    Persistent G := by
   have hd' : (0 : ℝ) < d := by exact_mod_cast hd0
   have hdeg : ∀ v, deg (G.adjMatrix ℝ) v = d := by
     intro v
@@ -187,7 +187,7 @@ theorem compatible_of_spectralBound_le [Fintype V] [DecidableRel G.Adj] {d : ℕ
     congr 2
     ext u
     simp
-  refine compatible_of_walkEigenvalue_adjMatrix hG (lam := lam / d)
+  refine persistent_of_walkEigenvalue_adjMatrix hG (lam := lam / d)
     (fun v ↦ by rw [hd v]; exact hd0)
     ?_ (by positivity) (by rw [mul_div_assoc', div_le_one hd']; exact hn)
   rintro θ ⟨x, hx, hx0, hθ⟩
@@ -202,12 +202,12 @@ theorem compatible_of_spectralBound_le [Fintype V] [DecidableRel G.Adj] {d : ℕ
 
 /-- **Bijumbled graphs.** The number of pairs in `A × B` which are edges differs from `p |A| |B|` by
 at most `β √(|A| |B|)`. This notion goes back to Thomason. -/
-theorem compatible_of_bijumbled [Fintype V] [DecidableRel G.Adj] {p β : ℝ}
+theorem persistent_of_bijumbled [Fintype V] [DecidableRel G.Adj] {p β : ℝ}
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hn : 0 < n) (hp : 0 < p)
     (h : ∀ A B : Finset V, |(∑ a ∈ A, ∑ b ∈ B, if G.Adj a b then (1 : ℝ) else 0) -
       p * A.card * B.card| ≤ β * √(A.card * B.card))
-    (hβ : n * β ≤ p * Fintype.card V) : Compatible G := by
-  refine compatible_of_card_le hG hn fun A B hAB hA ↦ ?_
+    (hβ : n * β ≤ p * Fintype.card V) : Persistent G := by
+  refine persistent_of_card_le hG hn fun A B hAB hA ↦ ?_
   by_contra hB
   push Not at hB
   have := nonempty_of_chromaticNumber hG
@@ -258,22 +258,22 @@ theorem connected_of_isCritical (h : IsCritical G n) : G.Connected := by
     · exact hx (h1 ▸ hw)
   exact ConnectedComponent.exact ((key a).trans (key b).symm)
 
-/-- **The expansion theorems are sharp.** For all large `n` and each `ε > 0` there is an
-incompatible graph with chromatic number `n + 1` such that
+/-- **The expansion theorems are sharp.** For all large `n` and each `ε > 0` there is a
+nonpersistent graph with chromatic number `n + 1` such that
 * all eigenvalues of the random walk, except the trivial one, are within `ε` of `0` or of
   `-1 / (n - 1)`;
 * the conductance is at least `(1 - ε) / 2`;
 * any two sets with at least `(1 / n + ε) N` of the `N` vertices are joined by an edge. -/
-theorem exists_not_compatible_expander : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ ε : ℝ, 0 < ε → ∃ (V : Type u)
+theorem exists_not_persistent_expander : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ ε : ℝ, 0 < ε → ∃ (V : Type u)
     (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
-    G.chromaticNumber = (n + 1 : ℕ) ∧ ¬ Compatible G ∧ (∀ v, 0 < deg (G.adjMatrix ℝ) v) ∧
+    G.chromaticNumber = (n + 1 : ℕ) ∧ ¬ Persistent G ∧ (∀ v, 0 < deg (G.adjMatrix ℝ) v) ∧
       (∀ θ, IsWalkEigenvalue (G.adjMatrix ℝ) θ → |θ| ≤ ε ∨ |θ + 1 / (n - 1)| ≤ ε) ∧
       (∀ A : Finset V, vol (G.adjMatrix ℝ) A ≤ vol (G.adjMatrix ℝ) univ / 2 →
         (1 - ε) / 2 * vol (G.adjMatrix ℝ) A ≤ cut (G.adjMatrix ℝ) A Aᶜ) ∧
       ∀ A B : Finset V, (1 / n + ε) * Fintype.card V ≤ A.card →
         (1 / n + ε) * Fintype.card V ≤ B.card → ∃ a ∈ A, ∃ b ∈ B, G.Adj a b := by
   classical
-  obtain ⟨n₀, h⟩ := exists_critical_not_compatible_clique.{u}
+  obtain ⟨n₀, h⟩ := exists_critical_not_persistent_clique.{u}
   refine ⟨max n₀ 2, fun n hn ε hε ↦ ?_⟩
   have hn2 : 2 ≤ n := (le_max_right _ _).trans hn
   obtain ⟨X, hX, H, hcrit, hχ, hinc, ⟨Q, hQ⟩, -⟩ := h n ((le_max_left _ _).trans hn)
@@ -316,11 +316,11 @@ theorem exists_not_compatible_expander : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ ε 
       positivity
     nlinarith
 
-/-- **Tight Hoffman bound.** There are vertex-transitive incompatible graphs with arbitrarily large
+/-- **Tight Hoffman bound.** There are vertex-transitive nonpersistent graphs with arbitrarily large
 chromatic number `χ` which have a weighted adjacency matrix with row sums `χ - 1` and least
 eigenvalue `-1`. The last statement says that the vector chromatic number is `χ`. -/
-theorem exists_not_compatible_hoffman (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
-    (G : SimpleGraph V) (χ : ℕ), N ≤ χ ∧ G.chromaticNumber = χ ∧ ¬ Compatible G ∧
+theorem exists_not_persistent_hoffman (N : ℕ) : ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
+    (G : SimpleGraph V) (χ : ℕ), N ≤ χ ∧ G.chromaticNumber = χ ∧ ¬ Persistent G ∧
       (∀ v u, ∃ φ : G ≃g G, φ v = u) ∧ (∃ w, IsHoffmanWeight G w (χ - 1)) ∧
       ∀ (ι : Type) [Fintype ι] (x : V → ι → ℝ) (κ : ℝ), 1 < κ → (∀ v, ∑ i, x v i ^ 2 = 1) →
         (∀ v u, G.Adj v u → ∑ i, x v i * x u i ≤ -(1 / (κ - 1))) → (χ : ℝ) ≤ κ := by
@@ -346,7 +346,7 @@ theorem exists_not_compatible_hoffman (N : ℕ) : ∃ (V : Type) (_ : Fintype V)
     have : NeZero n := ⟨by omega⟩
     intro hc
     exact (pinnedIncompatible_blowup hF (by omega) (x₀, ⟨0, hq⟩)).not_colorable
-      (chromaticNumber_eq_succ_iff.1 hχ).2 ((compatible_iff_colorGraph hχ).1 hc)
+      (chromaticNumber_eq_succ_iff.1 hχ).2 ((persistent_iff_colorGraph hχ).1 hc)
   · have h1 := hw'.mul_le x hx hadj
     rw [mul_one_div, div_le_one (by linarith)] at h1
     linarith

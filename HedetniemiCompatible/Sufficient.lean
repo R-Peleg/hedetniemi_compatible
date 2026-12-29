@@ -9,27 +9,27 @@ import GraphCity.Products.ElZaharSauer
 import Mathlib.Data.ZMod.Basic
 
 /-!
-# Broad sufficient conditions for compatibility
+# Broad sufficient conditions for persistence
 
 Let `χ(G) = n + 1` and let `T` be a set of vertices, each lying in an `n`-clique of `G`.
 
-**Main theorem** (`compatible_of_components`). Suppose that every connected component `C` of
+**Main theorem** (`persistent_of_components`). Suppose that every connected component `C` of
 `G - T` satisfies one of:
 
 * `C` is bipartite;
 * some `Q ⊆ T` is completely joined to `C` and has `χ(G[Q]) ≥ n - 3`.
 
-Then `G` is compatible.
+Then `G` is persistent.
 
 It contains both classical one-sided theorems:
 
 * `T = V`: S. A. Burr, P. Erdős, L. Lovász (1976) and D. Duffus, B. Sands, R. E. Woodrow (1985),
-  "every vertex in an `n`-clique" (`compatible_of_forall_mem_clique`);
+  "every vertex in an `n`-clique" (`persistent_of_forall_mem_clique`);
 * `n = 3`, `T = Q = ∅`: M. El-Zahar, N. Sauer (1985), `χ(G) = 4`.
 
 Two consequences are essentially due to I. Broere, M. D. V. Matsoha, *Applications of Hajós-type
 constructions to the Hedetniemi conjecture*, J. Graph Theory 85 (2017) 585–594:
-`colorable_of_hom` is their main theorem (Theorem 4), and `compatible_of_bipartite_compl` slightly
+`colorable_of_hom` is their main theorem (Theorem 4), and `persistent_of_bipartite_compl` slightly
 extends their Theorem 3.
 
 We have not found the combined statement in the literature. It is strengthened in
@@ -209,38 +209,38 @@ variable {V : Type u} {G : SimpleGraph V} {n : ℕ}
 
 /-- **Main theorem.** Let `χ(G) = n + 1` and let `T` be a set of vertices lying in `n`-cliques. If
 every component of `G - T` is bipartite, or is completely joined to some `Q ⊆ T` with
-`χ(G[Q]) ≥ n - 3`, then `G` is compatible. -/
-theorem compatible_of_components (hG : G.chromaticNumber = (n + 1 : ℕ)) (T : Set V)
+`χ(G[Q]) ≥ n - 3`, then `G` is persistent. -/
+theorem persistent_of_components (hG : G.chromaticNumber = (n + 1 : ℕ)) (T : Set V)
     (hT : T ⊆ cliqueVertices G n)
     (hC : ∀ C : (G.induce Tᶜ).ConnectedComponent, C.toSimpleGraph.Colorable 2 ∨ ∃ Q ⊆ T,
       (∀ y : (Tᶜ : Set V), y ∈ C.supp → ∀ q ∈ Q, G.Adj y q) ∧
-        (n : ℕ∞) ≤ (G.induce Q).chromaticNumber + 3) : Compatible G :=
-  (compatible_iff_colorable hG).2 fun _ _ _ h ↦
+        (n : ℕ∞) ≤ (G.induce Q).chromaticNumber + 3) : Persistent G :=
+  (persistent_iff_colorable hG).2 fun _ _ _ h ↦
     colorable_of_product_colorable (chromaticNumber_eq_succ_iff.1 hG).2 hT hC h
 
 /-- If `χ(G) = n + 1` and the vertices lying in no `n`-clique induce a bipartite graph, then `G` is
-compatible. Broere–Matsoha (2017, Theorem 3) prove this when some `(n + 1)`-colouring of `G` uses
+persistent. Broere–Matsoha (2017, Theorem 3) prove this when some `(n + 1)`-colouring of `G` uses
 only two colours on those vertices. -/
-theorem compatible_of_bipartite_compl (hG : G.chromaticNumber = (n + 1 : ℕ))
-    (h : (G.induce (cliqueVertices G n)ᶜ).Colorable 2) : Compatible G :=
-  compatible_of_components hG _ subset_rfl fun C ↦ Or.inl (h.of_hom C.toSimpleGraph_hom)
+theorem persistent_of_bipartite_compl (hG : G.chromaticNumber = (n + 1 : ℕ))
+    (h : (G.induce (cliqueVertices G n)ᶜ).Colorable 2) : Persistent G :=
+  persistent_of_components hG _ subset_rfl fun C ↦ Or.inl (h.of_hom C.toSimpleGraph_hom)
 
 /-- **Burr–Erdős–Lovász 1976, Duffus–Sands–Woodrow 1985.** If `χ(G) = n + 1` and every vertex of
-`G` lies in an `n`-clique, then `G` is compatible. -/
-theorem compatible_of_forall_mem_clique (hG : G.chromaticNumber = (n + 1 : ℕ))
-    (h : ∀ x, ∃ Q : Finset V, G.IsNClique n Q ∧ x ∈ Q) : Compatible G := by
-  refine compatible_of_bipartite_compl hG ?_
+`G` lies in an `n`-clique, then `G` is persistent. -/
+theorem persistent_of_forall_mem_clique (hG : G.chromaticNumber = (n + 1 : ℕ))
+    (h : ∀ x, ∃ Q : Finset V, G.IsNClique n Q ∧ x ∈ Q) : Persistent G := by
+  refine persistent_of_bipartite_compl hG ?_
   have : IsEmpty ((cliqueVertices G n)ᶜ : Set V) := ⟨fun x ↦ x.2 (h x)⟩
   exact .of_isEmpty 2
 
-/-- A graph containing a clique of size `χ(G)` is compatible (folklore). This covers all perfect
+/-- A graph containing a clique of size `χ(G)` is persistent (folklore). This covers all perfect
 graphs. -/
-theorem compatible_of_isClique {Q : Finset V} (hQ : G.IsClique Q)
-    (h : G.chromaticNumber ≤ Q.card) : Compatible G := by
+theorem persistent_of_isClique {Q : Finset V} (hQ : G.IsClique Q)
+    (h : G.chromaticNumber ≤ Q.card) : Persistent G := by
   classical
   rcases Nat.lt_or_ge Q.card 2 with h2 | h2
   · have h4 : Q.card ≤ 4 := by omega
-    exact compatible_of_chromaticNumber_le_four (h.trans (by exact_mod_cast h4))
+    exact persistent_of_chromaticNumber_le_four (h.trans (by exact_mod_cast h4))
   obtain ⟨n, hn⟩ : ∃ n, Q.card = n + 1 := ⟨Q.card - 1, by omega⟩
   have htop : G.induce (Q : Set V) = ⊤ := by
     ext x y
@@ -249,9 +249,9 @@ theorem compatible_of_isClique {Q : Finset V} (hQ : G.IsClique Q)
   have hχ : (G.induce (Q : Set V)).chromaticNumber = (n + 1 : ℕ) := by
     rw [htop, chromaticNumber_top, ← hn]
     simp
-  refine Compatible.of_hom (G := G.induce (Q : Set V)) ?_ (Embedding.induce _).toHom
+  refine Persistent.of_hom (G := G.induce (Q : Set V)) ?_ (Embedding.induce _).toHom
     (by rw [hχ, ← hn]; exact h)
-  refine compatible_of_forall_mem_clique hχ fun x ↦ ?_
+  refine persistent_of_forall_mem_clique hχ fun x ↦ ?_
   have hcard : Fintype.card (Q : Set V) = n + 1 := by simp [hn]
   obtain ⟨y, hy⟩ : ∃ y, y ≠ x := by
     have : Nontrivial (Q : Set V) := Fintype.one_lt_card_iff_nontrivial.1 (by omega)
@@ -263,20 +263,20 @@ theorem compatible_of_isClique {Q : Finset V} (hQ : G.IsClique Q)
     rfl
 
 /-- Joins: if `χ(R) = 4`, `R` contains a triangle and every vertex of `K` lies in a clique of size
-`χ(K)` (e.g. `K` complete or complete multipartite), then the join of `R` and `K` is compatible.
+`χ(K)` (e.g. `K` complete or complete multipartite), then the join of `R` and `K` is persistent.
 Vertices of `R` outside its triangles need not lie in any large clique of the join, so the clique
-theorem `compatible_of_forall_mem_clique` does not apply directly. -/
-theorem compatible_join {X : Type u} {R : SimpleGraph V} {K : SimpleGraph X} {j : ℕ}
+theorem `persistent_of_forall_mem_clique` does not apply directly. -/
+theorem persistent_join {X : Type u} {R : SimpleGraph V} {K : SimpleGraph X} {j : ℕ}
     (hR : R.chromaticNumber = 4) {t : Finset V} (ht : R.IsNClique 3 t)
     (hK : K.chromaticNumber = j) (hKc : ∀ x, ∃ Q : Finset X, K.IsNClique j Q ∧ x ∈ Q) :
-    Compatible (join R K) := by
+    Persistent (join R K) := by
   classical
   have hχ : (join R K).chromaticNumber = ((j + 3) + 1 : ℕ) := by
     rw [chromaticNumber_join, hR, hK]
     push_cast
     rw [add_comm, add_assoc]
     norm_num
-  refine compatible_of_components hχ (Set.range Sum.inr) ?_ fun C ↦ Or.inr
+  refine persistent_of_components hχ (Set.range Sum.inr) ?_ fun C ↦ Or.inr
     ⟨Set.range Sum.inr, subset_rfl, ?_, ?_⟩
   · rintro _ ⟨x, rfl⟩
     obtain ⟨Q, hQ, hx⟩ := hKc x
@@ -300,8 +300,8 @@ theorem compatible_join {X : Type u} {R : SimpleGraph V} {K : SimpleGraph X} {j 
     exact chromaticNumber_mono_of_hom f
 
 /-- El-Zahar–Sauer's theorem for `χ(G) = 4` is the case `T = Q = ∅` of the main theorem. -/
-example (hG : G.chromaticNumber = (3 + 1 : ℕ)) : Compatible G :=
-  compatible_of_components hG ∅ (Set.empty_subset _) fun _ ↦
+example (hG : G.chromaticNumber = (3 + 1 : ℕ)) : Persistent G :=
+  persistent_of_components hG ∅ (Set.empty_subset _) fun _ ↦
     Or.inr ⟨∅, subset_rfl, by simp, by simp⟩
 
 end HedetniemiCompatible

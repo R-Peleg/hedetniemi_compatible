@@ -8,20 +8,20 @@ import GraphCity.Coloring.SelectorHub
 import HedetniemiCompatible.Selector
 
 /-!
-# How many cone vertices make a graph compatible?
+# How many cone vertices make a graph persistent?
 
 Let `χ(G) = n + 1`.
 
-* `Compatible.colorGraph_colorable_add`: if `G ∨ K_j` is compatible, then `χ(K_n ^ G) ≤ n + j`.
+* `Persistent.colorGraph_colorable_add`: if `G ∨ K_j` is persistent, then `χ(K_n ^ G) ≤ n + j`.
 * `colorGraph_colorable_add_iff`: `χ(K_n ^ G) ≤ n + j` means that `χ(G × H) = χ(G)` for all finite
   `H` with `χ(H) ≥ χ(G) + j`.
-* `compatible_join_top_iff_of_hasHub`: the converse of the first statement holds if `G` contains a
+* `persistent_join_top_iff_of_hasHub`: the converse of the first statement holds if `G` contains a
   clique of size `n - 3` completely joined to a connected non-bipartite subgraph, for example a
   clique of size `n`, or, if `χ(G) = 5`, an odd wheel. For such graphs `χ(K_n ^ G) - n` is the exact
-  number of cone vertices needed. In particular it is finite, and all larger cones are compatible
+  number of cone vertices needed. In particular it is finite, and all larger cones are persistent
   too.
-* `Compatible.join_top_of_hasHub`, `Compatible.join_robust_of_hasHub`: for these graphs
-  compatibility passes to cones, and to joins with robust graphs.
+* `Persistent.join_top_of_hasHub`, `Persistent.join_robust_of_hasHub`: for these graphs
+  persistence passes to cones, and to joins with robust graphs.
 
 We did not find these statements in the literature. The human-readable proofs are in
 `docs/theorems.md`.
@@ -53,14 +53,14 @@ def colorGraphJoin (G : SimpleGraph V) (n j : ℕ) :
     · exact (hne _ _).symm
     · exact fun he ↦ join_adj_inr.1 huv (Fin.natAdd_injective j n he)
 
-/-- If the iterated cone `G ∨ K_j` is compatible and `χ(G) = n + 1`, then `χ(K_n ^ G) ≤ n + j`. -/
-theorem Compatible.colorGraph_colorable_add [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ))
-    (h : Compatible (join G (⊤ : SimpleGraph (Fin j)))) : (colorGraph n G).Colorable (n + j) := by
+/-- If the iterated cone `G ∨ K_j` is persistent and `χ(G) = n + 1`, then `χ(K_n ^ G) ≤ n + j`. -/
+theorem Persistent.colorGraph_colorable_add [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ))
+    (h : Persistent (join G (⊤ : SimpleGraph (Fin j)))) : (colorGraph n G).Colorable (n + j) := by
   have : Nonempty V := by
     by_contra hV
     rw [not_nonempty_iff] at hV
     exact (chromaticNumber_eq_succ_iff.1 hG).2 (.of_isEmpty n)
-  exact ((compatible_iff_colorGraph (chromaticNumber_join_top hG j)).1 h).of_hom
+  exact ((persistent_iff_colorGraph (chromaticNumber_join_top hG j)).1 h).of_hom
     (colorGraphJoin G n j)
 
 /-- `χ(K_n ^ G) ≤ n + j` iff `χ(G × H) = χ(G)` for all finite `H` with `χ(H) ≥ χ(G) + j`. -/
@@ -92,28 +92,28 @@ theorem colorGraph_colorable_add_iff [Finite V] (hG : G.chromaticNumber = (n + 1
     exact (chromaticNumber_eq_succ_iff.1 h1).2 (product_colorGraph_colorable n G)
 
 /-- **The exact number of cone vertices.** Let `χ(G) = m + 4`, and suppose `G` contains a clique of
-size `m` completely joined to a connected non-bipartite subgraph. Then `G ∨ K_j` is compatible iff
+size `m` completely joined to a connected non-bipartite subgraph. Then `G ∨ K_j` is persistent iff
 `χ(K_{m + 3} ^ G) ≤ m + 3 + j`. -/
-theorem compatible_join_top_iff_of_hasHub [Finite V] (hG : G.chromaticNumber = (m + 3 + 1 : ℕ))
-    (hhub : HasHub G m) : Compatible (join G (⊤ : SimpleGraph (Fin j))) ↔
+theorem persistent_join_top_iff_of_hasHub [Finite V] (hG : G.chromaticNumber = (m + 3 + 1 : ℕ))
+    (hhub : HasHub G m) : Persistent (join G (⊤ : SimpleGraph (Fin j))) ↔
       (colorGraph (m + 3) G).Colorable (m + 3 + j) :=
-  ⟨Compatible.colorGraph_colorable_add hG, fun h ↦ compatible_join_top_of_hasSelector hG
+  ⟨Persistent.colorGraph_colorable_add hG, fun h ↦ persistent_join_top_of_hasSelector hG
     (hhub.hasSelector (chromaticNumber_eq_succ_iff.1 hG).2 h) (by simp)⟩
 
-/-- The same without exponential graphs: `G ∨ K_j` is compatible iff `χ(G × H) = χ(G)` for all
+/-- The same without exponential graphs: `G ∨ K_j` is persistent iff `χ(G × H) = χ(G)` for all
 finite `H` with `χ(H) ≥ χ(G) + j`. -/
-theorem compatible_join_top_iff_product_of_hasHub [Finite V]
+theorem persistent_join_top_iff_product_of_hasHub [Finite V]
     (hG : G.chromaticNumber = (m + 3 + 1 : ℕ)) (hhub : HasHub G m) :
-    Compatible (join G (⊤ : SimpleGraph (Fin j))) ↔ ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
+    Persistent (join G (⊤ : SimpleGraph (Fin j))) ↔ ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
       G.chromaticNumber + j ≤ H.chromaticNumber →
         (product G H).chromaticNumber = G.chromaticNumber :=
-  (compatible_join_top_iff_of_hasHub hG hhub).trans (colorGraph_colorable_add_iff hG)
+  (persistent_join_top_iff_of_hasHub hG hhub).trans (colorGraph_colorable_add_iff hG)
 
-/-- Graphs with such a subgraph have compatible iterated cones. A linear number of cone vertices is
+/-- Graphs with such a subgraph have persistent iterated cones. A linear number of cone vertices is
 enough. -/
-theorem compatible_join_top_of_hasHub [Fintype V] (hG : G.chromaticNumber = (m + 3 + 1 : ℕ))
+theorem persistent_join_top_of_hasHub [Fintype V] (hG : G.chromaticNumber = (m + 3 + 1 : ℕ))
     (hhub : HasHub G m) (hj : (Fintype.card V - 1) * (m + 3) ≤ m + 3 + j) :
-    Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+    Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   classical
   have hG0 := (chromaticNumber_eq_succ_iff.1 hG).2
   have : Nonempty V := by
@@ -123,26 +123,26 @@ theorem compatible_join_top_of_hasHub [Fintype V] (hG : G.chromaticNumber = (m +
   have h1 := ConeCode.colorGraph_colorable_of_monochromatic
     (ConeCode.meetsMonochromatic_erase hG0 (Classical.arbitrary V))
   rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ] at h1
-  exact (compatible_join_top_iff_of_hasHub hG hhub).2 (h1.mono hj)
+  exact (persistent_join_top_iff_of_hasHub hG hhub).2 (h1.mono hj)
 
-/-- If a compatible graph with `χ(G) = m + 4` contains a clique of size `m` completely joined to a
+/-- If a persistent graph with `χ(G) = m + 4` contains a clique of size `m` completely joined to a
 connected non-bipartite subgraph, then it has a selector. -/
-theorem Compatible.hasSelector_of_hasHub [Finite V] (h : Compatible G)
+theorem Persistent.hasSelector_of_hasHub [Finite V] (h : Persistent G)
     (hG : G.chromaticNumber = (m + 3 + 1 : ℕ)) (hhub : HasHub G m) : HasSelector G (m + 3) E := by
   have h1 : HasSelector G (m + 3) (Fin 0) := hhub.hasSelector (chromaticNumber_eq_succ_iff.1 hG).2
-    ((compatible_iff_colorGraph hG).1 h)
+    ((persistent_iff_colorGraph hG).1 h)
   exact h1.map ⟨fun i ↦ i.elim0, fun i ↦ i.elim0⟩
 
-/-- Compatibility passes to all iterated cones, for graphs with such a subgraph. -/
-theorem Compatible.join_top_of_hasHub [Finite V] (h : Compatible G)
+/-- Persistence passes to all iterated cones, for graphs with such a subgraph. -/
+theorem Persistent.join_top_of_hasHub [Finite V] (h : Persistent G)
     (hG : G.chromaticNumber = (m + 3 + 1 : ℕ)) (hhub : HasHub G m) (j : ℕ) :
-    Compatible (join G (⊤ : SimpleGraph (Fin j))) :=
-  compatible_join_top_of_hasSelector (E := Empty) hG (h.hasSelector_of_hasHub hG hhub) (by simp)
+    Persistent (join G (⊤ : SimpleGraph (Fin j))) :=
+  persistent_join_top_of_hasSelector (E := Empty) hG (h.hasSelector_of_hasHub hG hhub) (by simp)
 
-/-- Compatibility passes to joins with robust graphs, for graphs with such a subgraph. -/
-theorem Compatible.join_robust_of_hasHub [Finite V] [Nonempty W] (h : Compatible G)
+/-- Persistence passes to joins with robust graphs, for graphs with such a subgraph. -/
+theorem Persistent.join_robust_of_hasHub [Finite V] [Nonempty W] (h : Persistent G)
     (hG : G.chromaticNumber = (m + 3 + 1 : ℕ)) (hhub : HasHub G m)
-    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Compatible (join G H) :=
-  compatible_join_of_hasSelector (E := Empty) hG (h.hasSelector_of_hasHub hG hhub) hH hr
+    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Persistent (join G H) :=
+  persistent_join_of_hasSelector (E := Empty) hG (h.hasSelector_of_hasHub hG hhub) hH hr
 
 end HedetniemiCompatible

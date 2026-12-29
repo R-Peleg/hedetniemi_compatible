@@ -15,14 +15,19 @@ disproved by Y. Shitov, *Counterexamples to Hedetniemi's conjecture*, Ann. of Ma
 
 Two formulations are given:
 
-* `Compatible G`: `χ(G × H) = min (χ G) (χ H)` for *every* finite `H`.
-* `WeaklyCompatible G`: `χ(G × H) = χ G` for every finite `H` with `χ H ≥ χ G`.
+* `Persistent G`: `χ(G × H) = min (χ G) (χ H)` for *every* finite `H`.
+* `WeaklyPersistent G`: `χ(G × H) = χ G` for every finite `H` with `χ H ≥ χ G`.
 
-They are equivalent for finite `G`: see `weaklyCompatible_iff_compatible` in
-`Characterization.lean`. The second only looks at `H` of chromatic number at least `χ G`. Sauer and
-Zhu call this property *persistent*.
+They are equivalent for finite `G`: see `weaklyPersistent_iff_persistent` in
+`Characterization.lean`. The second only looks at `H` of chromatic number at least `χ G`.
 
-Which graphs are compatible is raised as an open problem in Section 6 of X. Zhu, *A survey on
+The term *persistent* is due to N. W. Sauer and X. Zhu, *An approach to Hedetniemi's conjecture*, J.
+Graph Theory 16 (1992). They fix `n` and call a graph `G` with `χ G > n` persistent if `χ(G × H) =
+n + 1` for all `H` with `χ H = n + 1`. This is `GraphCity.Persistence.Persistent G n`. For `n = χ G -
+1` it is equivalent to `Persistent G`: see `persistent_iff_persistentAt` in `RandomGraphs.lean`.
+Earlier versions of this project said *compatible* instead of *persistent*.
+
+Which graphs are persistent is raised as an open problem in Section 6 of X. Zhu, *A survey on
 Hedetniemi's conjecture*, arXiv:2502.16078 (2025).
 -/
 
@@ -33,16 +38,16 @@ open SimpleGraph GraphCity.Categorical
 universe u
 
 /-- `G` never takes part in a counterexample to Hedetniemi's conjecture. -/
-def Compatible {V : Type u} (G : SimpleGraph V) : Prop :=
+def Persistent {V : Type u} (G : SimpleGraph V) : Prop :=
   ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
     (product G H).chromaticNumber = min G.chromaticNumber H.chromaticNumber
 
 /-- For every finite `H` with `χ H ≥ χ G`, `χ(G × H) = χ G`. -/
-def WeaklyCompatible {V : Type u} (G : SimpleGraph V) : Prop :=
+def WeaklyPersistent {V : Type u} (G : SimpleGraph V) : Prop :=
   ∀ (W : Type u) [Finite W] (H : SimpleGraph W), G.chromaticNumber ≤ H.chromaticNumber →
     (product G H).chromaticNumber = G.chromaticNumber
 
-theorem Compatible.weaklyCompatible {V : Type u} {G : SimpleGraph V} (h : Compatible G) :
-    WeaklyCompatible G := fun W _ H hle ↦ by rw [h W H, min_eq_left hle]
+theorem Persistent.weaklyPersistent {V : Type u} {G : SimpleGraph V} (h : Persistent G) :
+    WeaklyPersistent G := fun W _ H hle ↦ by rw [h W H, min_eq_left hle]
 
 end HedetniemiCompatible

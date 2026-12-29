@@ -17,8 +17,8 @@ at most `b` values in total at least one gets a value.
   expanding graphs; choose a value on a member on which `f` is constant.
 * `HasSelector.join_partial`: if `G` has a selector at level `a` and `H` has a partial selector at
   level `b`, then `G ∨ H` has a selector at level `a + b + 1`.
-* `compatible_join_of_partialSelector`, `compatible_join_four_of_partialSelector`: so `G ∨ H` is
-  compatible if `a = χ(G) - 1` and `b = χ(H) - 1`, for example if `χ(G) = 4`.
+* `persistent_join_of_partialSelector`, `persistent_join_four_of_partialSelector`: so `G ∨ H` is
+  persistent if `a = χ(G) - 1` and `b = χ(H) - 1`, for example if `χ(G) = 4`.
 
 This contains the theorem on joins with robust graphs in `HedetniemiCompatible.Selector`. The case
 of a `4`-chromatic graph and graphs with touching families is the join theorem in Section 2 of the
@@ -181,35 +181,35 @@ end
 variable {V W : Type u} {G : SimpleGraph V} {H : SimpleGraph W} {n b : ℕ} {E : Type*}
 
 /-- Let `G` have a selector at level `χ(G) - 1` and let `H` have a partial selector at level
-`χ(H) - 1`. Then `G ∨ H` is compatible. -/
-theorem compatible_join_of_partialSelector [IsEmpty E] (hG : G.chromaticNumber = (n + 1 : ℕ))
+`χ(H) - 1`. Then `G ∨ H` is persistent. -/
+theorem persistent_join_of_partialSelector [IsEmpty E] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (h : HasSelector G n E) (hH : H.chromaticNumber = (b + 1 : ℕ))
-    (hr : HasPartialSelector H b) : Compatible (join G H) := by
-  refine compatible_of_hasSelector (n := n + b + 1) ?_ (h.join_partial hr)
+    (hr : HasPartialSelector H b) : Persistent (join G H) := by
+  refine persistent_of_hasSelector (n := n + b + 1) ?_ (h.join_partial hr)
   rw [chromaticNumber_join, hG, hH]
   push_cast
   ring
 
 /-- **Joins with a `4`-chromatic graph.** If `G` is finite with `χ(G) = 4` and `H` has a partial
-selector at level `χ(H) - 1`, for example a touching family of sets, then `G ∨ H` is compatible. -/
-theorem compatible_join_four_of_partialSelector [Finite V] (hG : G.chromaticNumber = 4)
+selector at level `χ(H) - 1`, for example a touching family of sets, then `G ∨ H` is persistent. -/
+theorem persistent_join_four_of_partialSelector [Finite V] (hG : G.chromaticNumber = 4)
     (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : HasPartialSelector H b) :
-    Compatible (join G H) := by
+    Persistent (join G H) := by
   have hG : G.chromaticNumber = (3 + 1 : ℕ) := by rw [hG]; rfl
-  exact compatible_join_of_partialSelector hG
+  exact persistent_join_of_partialSelector hG
     (hasSelector_three (chromaticNumber_eq_succ_iff.1 hG).2) hH hr
 
-/-- The join of a compatible graph `G` which has a clique of size `χ(G) - 1` with a graph which has
-a partial selector is compatible. -/
-theorem Compatible.join_partial [Finite V] (h : Compatible G)
+/-- The join of a persistent graph `G` which has a clique of size `χ(G) - 1` with a graph which has
+a partial selector is persistent. -/
+theorem Persistent.join_partial [Finite V] (h : Persistent G)
     (hG : G.chromaticNumber = (n + 1 : ℕ)) {Q : Finset V} (hQ : G.IsNClique n Q)
     (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : HasPartialSelector H b) :
-    Compatible (join G H) :=
-  compatible_join_of_partialSelector (E := Empty) hG (h.hasSelector hG hQ) hH hr
+    Persistent (join G H) :=
+  persistent_join_of_partialSelector (E := Empty) hG (h.hasSelector hG hQ) hH hr
 
-/-- The join of a `4`-chromatic graph and an expanding graph is compatible. -/
-theorem compatible_join_four_of_expanding [Finite V] [Fintype W] (hG : G.chromaticNumber = 4)
-    (hH : H.chromaticNumber = (b + 1 : ℕ)) (h : Expanding H b) : Compatible (join G H) :=
-  compatible_join_four_of_partialSelector hG hH h.hasTouchingFamily.hasPartialSelector
+/-- The join of a `4`-chromatic graph and an expanding graph is persistent. -/
+theorem persistent_join_four_of_expanding [Finite V] [Fintype W] (hG : G.chromaticNumber = 4)
+    (hH : H.chromaticNumber = (b + 1 : ℕ)) (h : Expanding H b) : Persistent (join G H) :=
+  persistent_join_four_of_partialSelector hG hH h.hasTouchingFamily.hasPartialSelector
 
 end HedetniemiCompatible

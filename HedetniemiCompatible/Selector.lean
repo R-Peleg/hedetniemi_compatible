@@ -13,21 +13,21 @@ import HedetniemiCompatible.Expansion
 A *selector* for `G` at level `n` colours the maps from `V(G)` to all palettes at once. It gives
 each map one of its values, or one of a fixed set `E` of extra colours, and co-proper maps with at
 most `n` values in total get different colours (`GraphCity.Selector.HasSelector`). A selector
-without extra colours, at level `χ(G) - 1`, implies that `G` is compatible. Unlike for
-compatibility, we can show that it passes to cones.
+without extra colours, at level `χ(G) - 1`, implies that `G` is persistent. Unlike for
+persistence, we can show that it passes to cones.
 
-* `compatible_of_hasSelector`, `compatible_join_top_of_hasSelector`: a graph with a selector is
-  compatible, and so are its iterated cones. With extra colours, all iterated cones with at least
-  `|E|` new vertices are compatible.
+* `persistent_of_hasSelector`, `persistent_join_top_of_hasSelector`: a graph with a selector is
+  persistent, and so are its iterated cones. With extra colours, all iterated cones with at least
+  `|E|` new vertices are persistent.
 * `HasSelector.join_robust`: the join of a graph with a selector and a robust graph has a selector.
 * `Robust.hasSelector`, `Expanding.hasSelector`, `hasSelector_of_edges`: robust graphs, expanding
   graphs, and graphs with Turzík's condition have selectors.
-* `Compatible.hasSelector`: if `G` contains a clique of size `χ(G) - 1`, then `G` is compatible iff
+* `Persistent.hasSelector`: if `G` contains a clique of size `χ(G) - 1`, then `G` is persistent iff
   it has a selector.
-* `Compatible.join_top`: so if `G` is compatible and `ω(G) ≥ χ(G) - 1`, all iterated cones over `G`
-  are compatible.
-* `compatible_join_of_four`: `R ∨ S` is compatible if `χ(R) = 4` and `S` is `(χ(S) - 1)`-robust, for
-  example `S = C_5` or `S = C_5 ∨ C_7` (`compatible_join_four_three`).
+* `Persistent.join_top`: so if `G` is persistent and `ω(G) ≥ χ(G) - 1`, all iterated cones over `G`
+  are persistent.
+* `persistent_join_of_four`: `R ∨ S` is persistent if `χ(R) = 4` and `S` is `(χ(S) - 1)`-robust, for
+  example `S = C_5` or `S = C_5 ∨ C_7` (`persistent_join_four_three`).
 
 We did not find these statements in the literature. The human-readable proofs are in
 `docs/theorems.md`.
@@ -230,10 +230,10 @@ end
 
 variable {V W : Type u} {G : SimpleGraph V} {H : SimpleGraph W} {n b j : ℕ} {E : Type*}
 
-/-- A graph with a selector at level `χ(G) - 1`, without extra colours, is compatible. -/
-theorem compatible_of_hasSelector [IsEmpty E] (hG : G.chromaticNumber = (n + 1 : ℕ))
-    (h : HasSelector G n E) : Compatible G :=
-  compatible_of_colorGraph hG h.colorGraph_colorable
+/-- A graph with a selector at level `χ(G) - 1`, without extra colours, is persistent. -/
+theorem persistent_of_hasSelector [IsEmpty E] (hG : G.chromaticNumber = (n + 1 : ℕ))
+    (h : HasSelector G n E) : Persistent G :=
+  persistent_of_colorGraph hG h.colorGraph_colorable
 
 theorem chromaticNumber_join_top [Nonempty V] (hG : G.chromaticNumber = (n + 1 : ℕ)) (j : ℕ) :
     (join G (⊤ : SimpleGraph (Fin j))).chromaticNumber = (n + j + 1 : ℕ) := by
@@ -242,57 +242,57 @@ theorem chromaticNumber_join_top [Nonempty V] (hG : G.chromaticNumber = (n + 1 :
   ring
 
 /-- **Iterated cones.** If `G` has a selector at level `χ(G) - 1` with extra colours `E`, then the
-join of `G` with a complete graph on at least `|E|` vertices is compatible. -/
-theorem compatible_join_top_of_hasSelector [Fintype E] (hG : G.chromaticNumber = (n + 1 : ℕ))
+join of `G` with a complete graph on at least `|E|` vertices is persistent. -/
+theorem persistent_join_top_of_hasSelector [Fintype E] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (h : HasSelector G n E) (hj : Fintype.card E ≤ j) :
-    Compatible (join G (⊤ : SimpleGraph (Fin j))) := by
+    Persistent (join G (⊤ : SimpleGraph (Fin j))) := by
   have := h.nonempty
-  exact compatible_of_hasSelector (chromaticNumber_join_top hG j) (h.join_complete_of_card_le hj)
+  exact persistent_of_hasSelector (chromaticNumber_join_top hG j) (h.join_complete_of_card_le hj)
 
-/-- A compatible graph with a clique of size `χ(G) - 1` has a selector. -/
-theorem Compatible.hasSelector [Finite V] (h : Compatible G) (hG : G.chromaticNumber = (n + 1 : ℕ))
+/-- A persistent graph with a clique of size `χ(G) - 1` has a selector. -/
+theorem Persistent.hasSelector [Finite V] (h : Persistent G) (hG : G.chromaticNumber = (n + 1 : ℕ))
     {Q : Finset V} (hQ : G.IsNClique n Q) : HasSelector G n E :=
   hasSelector_of_isNClique hQ (chromaticNumber_eq_succ_iff.1 hG).2
-    ((compatible_iff_colorGraph hG).1 h)
+    ((persistent_iff_colorGraph hG).1 h)
 
-/-- **Cones over graphs with a large clique.** If `G` is compatible and contains a clique of size
-`χ(G) - 1`, then all iterated cones over `G` are compatible. -/
-theorem Compatible.join_top [Finite V] (h : Compatible G) (hG : G.chromaticNumber = (n + 1 : ℕ))
+/-- **Cones over graphs with a large clique.** If `G` is persistent and contains a clique of size
+`χ(G) - 1`, then all iterated cones over `G` are persistent. -/
+theorem Persistent.join_top [Finite V] (h : Persistent G) (hG : G.chromaticNumber = (n + 1 : ℕ))
     {Q : Finset V} (hQ : G.IsNClique n Q) (j : ℕ) :
-    Compatible (join G (⊤ : SimpleGraph (Fin j))) :=
-  compatible_join_top_of_hasSelector (E := Empty) hG (h.hasSelector hG hQ) (by simp)
+    Persistent (join G (⊤ : SimpleGraph (Fin j))) :=
+  persistent_join_top_of_hasSelector (E := Empty) hG (h.hasSelector hG hQ) (by simp)
 
-/-- If `G` has a selector and `H` is `(χ(H) - 1)`-robust, then `G ∨ H` is compatible. -/
-theorem compatible_join_of_hasSelector [IsEmpty E] [Nonempty W]
+/-- If `G` has a selector and `H` is `(χ(H) - 1)`-robust, then `G ∨ H` is persistent. -/
+theorem persistent_join_of_hasSelector [IsEmpty E] [Nonempty W]
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (h : HasSelector G n E)
-    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Compatible (join G H) := by
+    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Persistent (join G H) := by
   have := h.nonempty
-  refine compatible_of_hasSelector (n := n + b + 1) ?_ (h.join_robust hr)
+  refine persistent_of_hasSelector (n := n + b + 1) ?_ (h.join_robust hr)
   rw [chromaticNumber_join, hG, hH]
   push_cast
   ring
 
-/-- If `G` is compatible with `ω(G) ≥ χ(G) - 1` and `H` is `(χ(H) - 1)`-robust, then `G ∨ H` is
-compatible. -/
-theorem Compatible.join_robust [Finite V] [Nonempty W] (h : Compatible G)
+/-- If `G` is persistent with `ω(G) ≥ χ(G) - 1` and `H` is `(χ(H) - 1)`-robust, then `G ∨ H` is
+persistent. -/
+theorem Persistent.join_robust [Finite V] [Nonempty W] (h : Persistent G)
     (hG : G.chromaticNumber = (n + 1 : ℕ)) {Q : Finset V} (hQ : G.IsNClique n Q)
-    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Compatible (join G H) :=
-  compatible_join_of_hasSelector (E := Empty) hG (h.hasSelector hG hQ) hH hr
+    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Persistent (join G H) :=
+  persistent_join_of_hasSelector (E := Empty) hG (h.hasSelector hG hQ) hH hr
 
 /-- **Joins with a `4`-chromatic graph.** If `R` is finite with `χ(R) = 4` and `S` is
-`(χ(S) - 1)`-robust, then `R ∨ S` is compatible. -/
-theorem compatible_join_of_four [Finite V] [Nonempty W] (hG : G.chromaticNumber = 4)
-    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Compatible (join G H) := by
+`(χ(S) - 1)`-robust, then `R ∨ S` is persistent. -/
+theorem persistent_join_of_four [Finite V] [Nonempty W] (hG : G.chromaticNumber = 4)
+    (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Persistent (join G H) := by
   have hG : G.chromaticNumber = (3 + 1 : ℕ) := by rw [hG]; rfl
-  exact compatible_join_of_hasSelector hG
+  exact persistent_join_of_hasSelector hG
     (hasSelector_three (chromaticNumber_eq_succ_iff.1 hG).2) hH hr
 
-/-- The join of a finite `4`-chromatic graph and a connected `3`-chromatic graph is compatible. -/
-theorem compatible_join_four_three [Finite V] (hG : G.chromaticNumber = 4)
-    (hH : H.Connected) (hH3 : H.chromaticNumber = 3) : Compatible (join G H) := by
+/-- The join of a finite `4`-chromatic graph and a connected `3`-chromatic graph is persistent. -/
+theorem persistent_join_four_three [Finite V] (hG : G.chromaticNumber = 4)
+    (hH : H.Connected) (hH3 : H.chromaticNumber = 3) : Persistent (join G H) := by
   have := hH.nonempty
   have hH3 : H.chromaticNumber = (2 + 1 : ℕ) := by rw [hH3]; rfl
-  exact compatible_join_of_four hG hH3
+  exact persistent_join_of_four hG hH3
     (robust_two hH.preconnected (chromaticNumber_eq_succ_iff.1 hH3).2)
 
 end HedetniemiCompatible

@@ -9,18 +9,18 @@ import GraphCity.Products.Join
 import Mathlib.Data.Finite.Sum
 
 /-!
-# Characterizations of compatibility
+# Characterizations of persistence
 
 Let `G` be a finite graph with `χ(G) = n + 1`.
 
-* `compatible_iff_colorable`: `G` is compatible iff `G × H` `n`-colourable implies `H`
+* `persistent_iff_colorable`: `G` is persistent iff `G × H` `n`-colourable implies `H`
   `n`-colourable, for finite `H`. So only the single number `n` of colours has to be examined; the
   counterexamples with `χ(H) < χ(G)` need no separate treatment. The proof joins `H` with a complete
   graph.
-* `compatible_iff_forall_chromaticNumber_eq`: only `H` with `χ(H) = χ(G)` matter.
-* `compatible_iff_colorGraph`: `G` is compatible iff `χ(K_n ^ G) ≤ n` (El-Zahar–Sauer 1985).
-* `weaklyCompatible_iff_compatible`: it is enough to consider `H` with `χ(H) ≥ χ(G)`.
-* `Compatible.of_hom`: if `G → G'`, `χ(G) = χ(G')` and `G` is compatible, then so is `G'`.
+* `persistent_iff_forall_chromaticNumber_eq`: only `H` with `χ(H) = χ(G)` matter.
+* `persistent_iff_colorGraph`: `G` is persistent iff `χ(K_n ^ G) ≤ n` (El-Zahar–Sauer 1985).
+* `weaklyPersistent_iff_persistent`: it is enough to consider `H` with `χ(H) ≥ χ(G)`.
+* `Persistent.of_hom`: if `G → G'`, `χ(G) = χ(G')` and `G` is persistent, then so is `G'`.
 -/
 
 namespace HedetniemiCompatible
@@ -43,8 +43,8 @@ theorem chromaticNumber_eq_succ_iff :
     push_cast
     exact Order.add_one_le_of_lt h2
 
-/-- The empty graph and, more generally, every graph with no vertices is compatible. -/
-theorem compatible_of_isEmpty [IsEmpty V] : Compatible G := fun W _ H ↦ by
+/-- The empty graph and, more generally, every graph with no vertices is persistent. -/
+theorem persistent_of_isEmpty [IsEmpty V] : Persistent G := fun W _ H ↦ by
   simp
 
 /-- A nonempty finite graph has chromatic number `n + 1` for some `n`. -/
@@ -70,9 +70,9 @@ def productJoinHom {V W X : Type*} (G : SimpleGraph V) (H : SimpleGraph W) (K : 
     · exact join_adj_inr_inl
     · exact join_adj_inr.2 (join_adj_inr.1 h.2)
 
-/-- Compatibility in terms of `n`-colourability, for all `n < χ(G)` at once. -/
-theorem compatible_iff_forall_colorable :
-    Compatible G ↔ ∀ n, ¬ G.Colorable n → ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
+/-- Persistence in terms of `n`-colourability, for all `n < χ(G)` at once. -/
+theorem persistent_iff_forall_colorable :
+    Persistent G ↔ ∀ n, ¬ G.Colorable n → ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
       (product G H).Colorable n → H.Colorable n := by
   constructor
   · intro h n hG W _ H hGH
@@ -90,13 +90,13 @@ theorem compatible_iff_forall_colorable :
     · exact (min_le_left _ _).trans hG.chromaticNumber_le
     · exact (min_le_right _ _).trans (h n hG W H hn).chromaticNumber_le
 
-/-- **One number of colours suffices.** If `χ(G) = n + 1`, then `G` is compatible iff
+/-- **One number of colours suffices.** If `χ(G) = n + 1`, then `G` is persistent iff
 `n`-colourability of `G × H` implies `n`-colourability of `H`, for every finite `H`. -/
-theorem compatible_iff_colorable (hG : G.chromaticNumber = (n + 1 : ℕ)) :
-    Compatible G ↔ ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
+theorem persistent_iff_colorable (hG : G.chromaticNumber = (n + 1 : ℕ)) :
+    Persistent G ↔ ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
       (product G H).Colorable n → H.Colorable n := by
   obtain ⟨hG1, hG0⟩ := chromaticNumber_eq_succ_iff.1 hG
-  rw [compatible_iff_forall_colorable]
+  rw [persistent_iff_forall_colorable]
   refine ⟨fun h ↦ h n hG0, fun h k hk W _ H hGH ↦ ?_⟩
   have hkn : k ≤ n := by
     by_contra hlt
@@ -115,16 +115,16 @@ theorem compatible_iff_colorable (hG : G.chromaticNumber = (n + 1 : ℕ)) :
   exact hHa.mono (by omega)
 
 /-- Only graphs `H` of the *same* chromatic number have to be tested. -/
-theorem compatible_iff_forall_chromaticNumber_eq [Finite V] :
-    Compatible G ↔ ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
+theorem persistent_iff_forall_chromaticNumber_eq [Finite V] :
+    Persistent G ↔ ∀ (W : Type u) [Finite W] (H : SimpleGraph W),
       H.chromaticNumber = G.chromaticNumber →
         (product G H).chromaticNumber = G.chromaticNumber := by
   refine ⟨fun h W _ H hH ↦ by rw [h W H, hH, min_self], fun h ↦ ?_⟩
   cases isEmpty_or_nonempty V
-  · exact compatible_of_isEmpty
+  · exact persistent_of_isEmpty
   obtain ⟨n, hn⟩ := exists_chromaticNumber_eq_succ G
   obtain ⟨hG1, hG0⟩ := chromaticNumber_eq_succ_iff.1 hn
-  rw [compatible_iff_colorable hn]
+  rw [persistent_iff_colorable hn]
   intro W _ H hGH
   by_contra hH
   -- `H` may have larger chromatic number than `G`; pass to an induced subgraph of chromatic
@@ -139,40 +139,40 @@ theorem compatible_iff_forall_chromaticNumber_eq [Finite V] :
   rw [h1, hn] at h3
   exact absurd (by exact_mod_cast h3 : n + 1 ≤ n) (by omega)
 
-/-- **El-Zahar–Sauer 1985.** For `χ(G) = n + 1`, `G` is compatible iff the graph `K_n ^ G` of all
-`n`-colourings of `G` is `n`-colourable. In particular compatibility is a finite check. -/
-theorem compatible_iff_colorGraph [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ)) :
-    Compatible G ↔ (colorGraph n G).Colorable n := by
+/-- **El-Zahar–Sauer 1985.** For `χ(G) = n + 1`, `G` is persistent iff the graph `K_n ^ G` of all
+`n`-colourings of `G` is `n`-colourable. In particular persistence is a finite check. -/
+theorem persistent_iff_colorGraph [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ)) :
+    Persistent G ↔ (colorGraph n G).Colorable n := by
   obtain ⟨-, hG0⟩ := chromaticNumber_eq_succ_iff.1 hG
-  rw [compatible_iff_colorable hG]
+  rw [persistent_iff_colorable hG]
   exact ⟨fun h ↦ h _ _ (product_colorGraph_colorable n G),
     fun h W _ H hGH ↦ (colorGraph_colorable_iff hG0).1 h W H hGH⟩
 
 /-- It is enough to consider `H` with `χ(H) ≥ χ(G)`: the two formulations of the question agree. -/
-theorem weaklyCompatible_iff_compatible [Finite V] : WeaklyCompatible G ↔ Compatible G :=
-  ⟨fun h ↦ compatible_iff_forall_chromaticNumber_eq.2 fun W _ H hH ↦ h W H hH.ge,
-    Compatible.weaklyCompatible⟩
+theorem weaklyPersistent_iff_persistent [Finite V] : WeaklyPersistent G ↔ Persistent G :=
+  ⟨fun h ↦ persistent_iff_forall_chromaticNumber_eq.2 fun W _ H hH ↦ h W H hH.ge,
+    Persistent.weaklyPersistent⟩
 
-/-- **Monotonicity.** A graph of the same chromatic number above a compatible graph in the
-homomorphism order is compatible. In particular it suffices to find a compatible subgraph with the
+/-- **Monotonicity.** A graph of the same chromatic number above a persistent graph in the
+homomorphism order is persistent. In particular it suffices to find a persistent subgraph with the
 same chromatic number. -/
-theorem Compatible.of_hom (h : Compatible G) (f : G →g G')
-    (hχ : G'.chromaticNumber ≤ G.chromaticNumber) : Compatible G' := fun W _ H ↦ by
+theorem Persistent.of_hom (h : Persistent G) (f : G →g G')
+    (hχ : G'.chromaticNumber ≤ G.chromaticNumber) : Persistent G' := fun W _ H ↦ by
   refine le_antisymm chromaticNumber_le_min ?_
   calc min G'.chromaticNumber H.chromaticNumber
       ≤ min G.chromaticNumber H.chromaticNumber := min_le_min_right _ hχ
     _ = (product G H).chromaticNumber := (h W H).symm
     _ ≤ _ := Categorical.chromaticNumber_mono f Hom.id
 
-/-- Compatibility depends only on the homomorphic-equivalence class; e.g. a graph is compatible
+/-- Persistence depends only on the homomorphic-equivalence class; e.g. a graph is persistent
 iff its core is. -/
-theorem compatible_congr (f : G →g G') (g : G' →g G) : Compatible G ↔ Compatible G' :=
+theorem persistent_congr (f : G →g G') (g : G' →g G) : Persistent G ↔ Persistent G' :=
   ⟨fun h ↦ h.of_hom f (chromaticNumber_mono_of_hom g),
     fun h ↦ h.of_hom g (chromaticNumber_mono_of_hom f)⟩
 
-/-- The product of two finite compatible graphs is compatible. -/
-theorem Compatible.product [Finite V'] (h : Compatible G) (h' : Compatible G') :
-    Compatible (Categorical.product G G') := fun W _ H ↦ by
+/-- The product of two finite persistent graphs is persistent. -/
+theorem Persistent.product [Finite V'] (h : Persistent G) (h' : Persistent G') :
+    Persistent (Categorical.product G G') := fun W _ H ↦ by
   let e : Categorical.product (Categorical.product G G') H →g
       Categorical.product G (Categorical.product G' H) :=
     ⟨fun p ↦ (p.1.1, p.1.2, p.2), fun h ↦ ⟨h.1.1, h.1.2, h.2⟩⟩

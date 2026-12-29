@@ -11,21 +11,21 @@ import GraphCity.Walks.Periodic
 # Frozen sets and lists of colours
 
 Let `χ(G) = n + 1`, and let `T` be a frozen set of vertices, for example a set of vertices in
-`n`-cliques. Compatibility of `G` can be tested on the rest of `G`, with lists of colours.
+`n`-cliques. Persistence of `G` can be tested on the rest of `G`, with lists of colours.
 
 ## Main results
 
-* `compatible_iff_extensions`: an exact reduction. For a map `d : T → [n]`, take the maps
+* `persistent_iff_extensions`: an exact reduction. For a map `d : T → [n]`, take the maps
   `f : V → [n]` which extend `d` and for which no edge that meets `T` is monochromatic. `G` is
-  compatible iff these maps induce an `n`-colourable subgraph of `K_n ^ G`, for every `d`.
-* `compatible_of_lists`: let `L_d(x)` be the set of colours which do not occur in `d` on the
+  persistent iff these maps induce an `n`-colourable subgraph of `K_n ^ G`, for every `d`.
+* `persistent_of_lists`: let `L_d(x)` be the set of colours which do not occur in `d` on the
   neighbours of `x` in `T`. If for each proper colouring `d` of `G[T]` there is a set `C` which has
-  no proper colouring from the lists `L_d`, and `C` is *list sectional*, then `G` is compatible.
-* `compatible_of_list_tests`: `G` is compatible if for all `d` every component `C` of `G - T`
+  no proper colouring from the lists `L_d`, and `C` is *list sectional*, then `G` is persistent.
+* `persistent_of_list_tests`: `G` is persistent if for all `d` every component `C` of `G - T`
   satisfies one of the following conditions, which may depend on `d`:
   `C` is bipartite; all lists on `C` have at most two colours; the union of the lists on `C` has at
   most three colours; every list on `C` has at least as many colours as the degree in `C`.
-* `compatible_of_list_touching`: another condition is that `G` has a family of pairwise touching
+* `persistent_of_list_touching`: another condition is that `G` has a family of pairwise touching
   sets such that every map with values in the lists on `C` is constant on one of them.
 
 Human-readable proofs are in `docs/theorems.md`, Section 27. The exact reduction, for the set of all
@@ -47,11 +47,11 @@ monochromatic. -/
 def extensions (G : SimpleGraph V) (T : Set V) (d : V → Fin n) : Set (V → Fin n) :=
   {f | (∀ y ∈ T, f y = d y) ∧ ∀ ⦃x y⦄, y ∈ T → G.Adj x y → f x ≠ f y}
 
-/-- A finite graph which refutes compatibility may be taken connected. -/
-theorem compatible_of_forall_preconnected (hG : G.chromaticNumber = (n + 1 : ℕ))
+/-- A finite graph which refutes persistence may be taken connected. -/
+theorem persistent_of_forall_preconnected (hG : G.chromaticNumber = (n + 1 : ℕ))
     (h : ∀ ⦃W : Type u⦄ (H : SimpleGraph W) (φ : V → W → Fin n), H.Preconnected →
-      ¬ H.Colorable n → ¬ IsProper G H φ) : Compatible G := by
-  refine (compatible_iff_colorable hG).2 fun W _ H hGH ↦ ?_
+      ¬ H.Colorable n → ¬ IsProper G H φ) : Persistent G := by
+  refine (persistent_iff_colorable hG).2 fun W _ H hGH ↦ ?_
   by_contra hH
   rw [colorable_iff_forall_connectedComponent] at hH
   push Not at hH
@@ -60,16 +60,16 @@ theorem compatible_of_forall_preconnected (hG : G.chromaticNumber = (n + 1 : ℕ
   exact h D.toSimpleGraph (fun v w ↦ φ v w.1) D.connected_toSimpleGraph.preconnected h2
     fun _ _ hx _ _ hw ↦ hφ hx hw
 
-/-- **Exact reduction.** Let `χ(G) = n + 1` and let `T` be frozen. Then `G` is compatible iff for
+/-- **Exact reduction.** Let `χ(G) = n + 1` and let `T` be frozen. Then `G` is persistent iff for
 every `d` the maps in `extensions G T d` induce an `n`-colourable subgraph of `K_n ^ G`. -/
-theorem compatible_iff_extensions [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ))
+theorem persistent_iff_extensions [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (hT : Frozen G n T) :
-    Compatible G ↔ ∀ d : V → Fin n, ((colorGraph n G).induce (extensions G T d)).Colorable n := by
+    Persistent G ↔ ∀ d : V → Fin n, ((colorGraph n G).induce (extensions G T d)).Colorable n := by
   constructor
   · intro h d
-    exact ((compatible_iff_colorGraph hG).1 h).of_hom (Embedding.induce _).toHom
+    exact ((persistent_iff_colorGraph hG).1 h).of_hom (Embedding.induce _).toHom
   · intro h
-    refine compatible_of_forall_preconnected hG fun W H φ h1 h2 h3 ↦ h2 ?_
+    refine persistent_of_forall_preconnected hG fun W H φ h1 h2 h3 ↦ h2 ?_
     have hTc := hT H φ h1 h2 h3
     have ⟨w₀⟩ := nonempty_of_not_colorable h2
     have := isEmpty_hom_iff.2 (chromaticNumber_eq_succ_iff.1 hG).2
@@ -109,12 +109,12 @@ theorem not_listColorable_compl (hG : ¬ G.Colorable n) {d : V → Fin n}
 
 /-- **Reduction to lists.** Let `χ(G) = n + 1` and let `T` be frozen. Suppose that for every proper
 `n`-colouring `d` of `G[T]` some set `C` is list sectional for the lists of free colours, but has no
-proper colouring from these lists. Then `G` is compatible. -/
-theorem compatible_of_lists (hG : G.chromaticNumber = (n + 1 : ℕ)) (hT : Frozen G n T)
+proper colouring from these lists. Then `G` is persistent. -/
+theorem persistent_of_lists (hG : G.chromaticNumber = (n + 1 : ℕ)) (hT : Frozen G n T)
     (h : ∀ d : V → Fin n, (∀ x ∈ T, ∀ y ∈ T, G.Adj x y → d x ≠ d y) →
       ∃ C : Set V, ListSectional G C (freeColors G T d) ∧
-        ¬ ListColorable G C (freeColors G T d)) : Compatible G := by
-  refine compatible_of_forall_preconnected hG fun W H φ h1 h2 h3 ↦ ?_
+        ¬ ListColorable G C (freeColors G T d)) : Persistent G := by
+  refine persistent_of_forall_preconnected hG fun W H φ h1 h2 h3 ↦ ?_
   have hTc := hT H φ h1 h2 h3
   have ⟨w₀⟩ := nonempty_of_not_colorable h2
   have hd : ∀ x, ∀ y ∈ T, G.Adj x y → ∀ w, φ y w₀ ≠ φ x w := by
@@ -135,13 +135,13 @@ theorem mem_carrier {C : (G.induce Tᶜ).ConnectedComponent} {x : V} (hx : x ∈
     exact hy
   · exact fun h ↦ ⟨⟨x, hx⟩, h, rfl⟩
 
-/-- If all components of `G - T` are list sectional for all `d`, then `G` is compatible. -/
-theorem compatible_of_component_lists (hG : G.chromaticNumber = (n + 1 : ℕ)) (hT : Frozen G n T)
+/-- If all components of `G - T` are list sectional for all `d`, then `G` is persistent. -/
+theorem persistent_of_component_lists (hG : G.chromaticNumber = (n + 1 : ℕ)) (hT : Frozen G n T)
     (h : ∀ d : V → Fin n, (∀ x ∈ T, ∀ y ∈ T, G.Adj x y → d x ≠ d y) →
       ∀ C : (G.induce Tᶜ).ConnectedComponent, ListSectional G (carrier C) (freeColors G T d)) :
-    Compatible G := by
+    Persistent G := by
   classical
-  refine compatible_of_lists hG hT fun d hd ↦ ?_
+  refine persistent_of_lists hG hT fun d hd ↦ ?_
   by_contra hne
   push Not at hne
   choose c hc1 hc2 using fun C ↦ hne (carrier C) (h d hd C)
@@ -298,8 +298,8 @@ theorem preconnected_carrier (C : (G.induce Tᶜ).ConnectedComponent) :
 `n`-colouring `d` of `G[T]`, with lists `L` of free colours, every component `C` of `G - T` is
 bipartite, or has at most two colours in each list, or has at most three colours in all its lists
 together, or has at least as many colours in each list as the degree in `C`. Then `G` is
-compatible. -/
-theorem compatible_of_list_tests [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ))
+persistent. -/
+theorem persistent_of_list_tests [Fintype V] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (hT : Frozen G n T)
     (h : ∀ d : V → Fin n, (∀ x ∈ T, ∀ y ∈ T, G.Adj x y → d x ≠ d y) →
       ∀ C : (G.induce Tᶜ).ConnectedComponent,
@@ -307,8 +307,8 @@ theorem compatible_of_list_tests [Fintype V] (hG : G.chromaticNumber = (n + 1 : 
         (∀ x ∈ carrier C, ∃ a b, freeColors G T d x ⊆ {a, b}) ∨
         (∃ S : Finset (Fin n), S.card ≤ 3 ∧ ∀ x ∈ carrier C, freeColors G T d x ⊆ S) ∨
         ∀ x ∈ componentFinset C, (nb G (componentFinset C) x).card ≤ (freeColors G T d x).ncard) :
-    Compatible G := by
-  refine compatible_of_component_lists hG hT fun d hd C ↦ ?_
+    Persistent G := by
+  refine persistent_of_component_lists hG hT fun d hd C ↦ ?_
   rcases h d hd C with h | h | ⟨S, hS, h⟩ | h
   · refine listSectional_of_colorable_two (h.of_hom (⟨fun x ↦ ⟨⟨x.1, ?_⟩, ?_⟩, fun h ↦ h⟩ :
       G.induce (carrier C) →g C.toSimpleGraph))
@@ -332,13 +332,13 @@ theorem compatible_of_list_tests [Fintype V] (hG : G.chromaticNumber = (n + 1 : 
 /-- **Touching families for lists.** Let `χ(G) = n + 1` and let `T` be frozen. Suppose that for each
 proper `n`-colouring `d` of `G[T]` there is a family of pairwise touching sets in `G` such that
 every map with values in the lists of free colours outside `T` is constant on a member. Then `G` is
-compatible. -/
-theorem compatible_of_list_touching (hG : G.chromaticNumber = (n + 1 : ℕ)) (hT : Frozen G n T)
+persistent. -/
+theorem persistent_of_list_touching (hG : G.chromaticNumber = (n + 1 : ℕ)) (hT : Frozen G n T)
     (h : ∀ d : V → Fin n, (∀ x ∈ T, ∀ y ∈ T, G.Adj x y → d x ≠ d y) →
       ∃ D : Set (Set V), (∀ X ∈ D, ∀ Y ∈ D, Touching.Touch G X Y) ∧
         ∀ f : V → Fin n, (∀ x ∈ Tᶜ, f x ∈ freeColors G T d x) → ∃ X ∈ D, ∃ a, ∀ x ∈ X, f x = a) :
-    Compatible G := by
-  refine compatible_of_lists hG hT fun d hd ↦ ?_
+    Persistent G := by
+  refine persistent_of_lists hG hT fun d hd ↦ ?_
   obtain ⟨D, hD, h⟩ := h d hd
   exact ⟨Tᶜ, listSectional_of_touching D hD h,
     not_listColorable_compl (chromaticNumber_eq_succ_iff.1 hG).2 hd⟩

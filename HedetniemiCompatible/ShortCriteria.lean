@@ -6,7 +6,7 @@ Authors: Reuven Peleg
 import HedetniemiCompatible.Obstructions
 import HedetniemiCompatible.RandomGraphs
 import HedetniemiCompatible.Skeleton
-import HedetniemiCompatible.Incompatible
+import HedetniemiCompatible.Nonpersistent
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.LineGraph
 import Mathlib.Data.ZMod.Basic
@@ -16,16 +16,16 @@ import Mathlib.Data.ZMod.Basic
 
 Consequences of the earlier theorems which have short proofs, for all values of `χ(G)`.
 
-* `compatible_of_vertexTransitive`: vertex-transitive graphs with a clique of size `χ(G) - 1`.
-* `compatible_of_circularClique`: graphs to which a circular clique `K_{p/q}` with
-  `p / q > χ(G) - 1` maps. `chromaticNumber_circularClique`, `compatible_circularClique`: the circular
+* `persistent_of_vertexTransitive`: vertex-transitive graphs with a clique of size `χ(G) - 1`.
+* `persistent_of_circularClique`: graphs to which a circular clique `K_{p/q}` with
+  `p / q > χ(G) - 1` maps. `chromaticNumber_circularClique`, `persistent_circularClique`: the circular
   cliques themselves.
-* `compatible_lineGraph`, `compatible_lineGraph_of_regular`: line graphs of regular graphs, and more
+* `persistent_lineGraph`, `persistent_lineGraph_of_regular`: line graphs of regular graphs, and more
   generally of graphs in which each edge `xy` has an end of maximum degree `Δ` or satisfies
   `deg x + deg y ≤ Δ + 2`. Vizing's theorem is a hypothesis, as it is not in Mathlib.
-* `persistent_product_iff`, `compatible_product_iff`: the converse of closure under products.
-* `persistent_sum_iff`: when a disjoint union is compatible.
-* `exists_not_compatible_free`, `exists_not_compatible_isIndContained`: which conditions on subgraphs
+* `persistentAt_product_iff`, `persistent_product_iff`: the converse of closure under products.
+* `persistentAt_sum_iff`: when a disjoint union is persistent.
+* `exists_not_persistent_free`, `exists_not_persistent_isIndContained`: which conditions on subgraphs
   cannot be sufficient.
 
 The human-readable proofs are in `docs/theorems.md`, Section 30.
@@ -44,11 +44,11 @@ section Transitive
 variable {V : Type u} {G : SimpleGraph V} {n : ℕ}
 
 /-- Let `Q` be a clique of size `χ(G) - 1`. If every vertex is the image of a vertex of `Q` under an
-endomorphism of `G`, then `G` is compatible. -/
-theorem compatible_of_endomorphisms (hG : G.chromaticNumber = (n + 1 : ℕ)) {Q : Finset V}
-    (hQ : G.IsNClique n Q) (h : ∀ x, ∃ φ : G →g G, ∃ q ∈ Q, φ q = x) : Compatible G := by
+endomorphism of `G`, then `G` is persistent. -/
+theorem persistent_of_endomorphisms (hG : G.chromaticNumber = (n + 1 : ℕ)) {Q : Finset V}
+    (hQ : G.IsNClique n Q) (h : ∀ x, ∃ φ : G →g G, ∃ q ∈ Q, φ q = x) : Persistent G := by
   classical
-  refine compatible_of_forall_mem_clique hG fun x ↦ ?_
+  refine persistent_of_forall_mem_clique hG fun x ↦ ?_
   obtain ⟨φ, q, hq, rfl⟩ := h x
   have hinj : Set.InjOn φ Q := fun a ha b hb hab ↦ by
     by_contra hne
@@ -59,15 +59,15 @@ theorem compatible_of_endomorphisms (hG : G.chromaticNumber = (n + 1 : ℕ)) {Q 
   rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab
   exact φ.map_adj (hQ.1 ha hb fun h ↦ hab (h ▸ rfl))
 
-/-- **Vertex-transitive graphs** with a clique of size `χ(G) - 1` are compatible. -/
-theorem compatible_of_vertexTransitive (hG : G.chromaticNumber = (n + 1 : ℕ))
+/-- **Vertex-transitive graphs** with a clique of size `χ(G) - 1` are persistent. -/
+theorem persistent_of_vertexTransitive (hG : G.chromaticNumber = (n + 1 : ℕ))
     (ht : ∀ x y : V, ∃ φ : G ≃g G, φ x = y) {Q : Finset V} (hQ : G.IsNClique n Q) :
-    Compatible G := by
+    Persistent G := by
   rcases Q.eq_empty_or_nonempty with rfl | ⟨q, hq⟩
   · have h0 : n = 0 := by simpa using hQ.2.symm
     subst h0
-    exact compatible_of_chromaticNumber_le_four (by rw [hG]; norm_num)
-  · refine compatible_of_endomorphisms hG hQ fun x ↦ ?_
+    exact persistent_of_chromaticNumber_le_four (by rw [hG]; norm_num)
+  · refine persistent_of_endomorphisms hG hQ fun x ↦ ?_
     obtain ⟨φ, hφ⟩ := ht q x
     exact ⟨φ.toHom, q, hq, hφ⟩
 
@@ -199,11 +199,11 @@ theorem colorable_of_product_circularClique {W : Type*} {H : SimpleGraph W} (hq 
       exact absurd (Set.mem_univ x.1) x.2) hH
 
 /-- **Circular cliques.** If `χ(G) = n + 1` and some circular clique `K_{p/q}` with `p / q > n` maps
-to `G`, then `G` is compatible. For `q = 1` this is the case of a clique of size `χ(G)`. -/
-theorem compatible_of_circularClique {V : Type u} {G : SimpleGraph V}
+to `G`, then `G` is persistent. For `q = 1` this is the case of a clique of size `χ(G)`. -/
+theorem persistent_of_circularClique {V : Type u} {G : SimpleGraph V}
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hq : 0 < q) (h2 : 2 * q ≤ p) (h : n * q < p)
-    (f : circularClique p q →g G) : Compatible G :=
-  (compatible_iff_colorable hG).2 fun _ _ _ hH ↦
+    (f : circularClique p q →g G) : Persistent G :=
+  (persistent_iff_colorable hG).2 fun _ _ _ hH ↦
     colorable_of_product_circularClique hq h2 h (hH.of_hom (Categorical.map f Hom.id))
 
 theorem chromaticNumber_circularClique (hq : 0 < q) (h2 : 2 * q ≤ p) (h : n * q < p)
@@ -230,9 +230,9 @@ theorem chromaticNumber_circularClique (hq : 0 < q) (h2 : 2 * q ≤ p) (h : n * 
     rw [← he] at h8
     omega
 
-/-- All circular cliques are compatible. -/
-theorem compatible_circularClique (hq : 0 < q) (h2 : 2 * q ≤ p) :
-    Compatible (circularClique p q) := by
+/-- All circular cliques are persistent. -/
+theorem persistent_circularClique (hq : 0 < q) (h2 : 2 * q ≤ p) :
+    Persistent (circularClique p q) := by
   obtain ⟨n, h, h'⟩ : ∃ n, n * q < p ∧ p ≤ (n + 1) * q := by
     refine ⟨(p - 1) / q, ?_, ?_⟩
     · have := Nat.div_mul_le_self (p - 1) q
@@ -240,7 +240,7 @@ theorem compatible_circularClique (hq : 0 < q) (h2 : 2 * q ≤ p) :
     · have := Nat.lt_div_mul_add (a := p - 1) hq
       rw [Nat.succ_mul]
       omega
-  exact compatible_of_circularClique (chromaticNumber_circularClique hq h2 h h') hq h2 h Hom.id
+  exact persistent_of_circularClique (chromaticNumber_circularClique hq h2 h h') hq h2 h Hom.id
 
 end Circular
 
@@ -296,16 +296,16 @@ theorem degree_lineGraph_add_two_le [DecidableRel H.lineGraph.Adj] {x y : V} (h 
 /-- **Line graphs.** Let `H` have a vertex of degree `Δ`, and let the edges of `H` be colourable with
 `Δ + 1` colours (by Vizing's theorem this holds if `Δ` is the maximum degree). Suppose that each edge
 `xy` has an end of degree `Δ`, or satisfies `deg x + deg y ≤ Δ + 2`. Then the line graph of `H` is
-compatible. -/
-theorem compatible_lineGraph (hV : H.lineGraph.Colorable (Δ + 1)) {z : V} (hz : H.degree z = Δ)
+persistent. -/
+theorem persistent_lineGraph (hV : H.lineGraph.Colorable (Δ + 1)) {z : V} (hz : H.degree z = Δ)
     (h : ∀ x y, H.Adj x y → H.degree x = Δ ∨ H.degree y = Δ ∨ H.degree x + H.degree y ≤ Δ + 2) :
-    Compatible H.lineGraph := by
+    Persistent H.lineGraph := by
   classical
   by_cases hc : H.lineGraph.Colorable Δ
-  · refine compatible_of_isClique (isNClique_star z).1 ?_
+  · refine persistent_of_isClique (isNClique_star z).1 ?_
     rw [(isNClique_star z).2, hz]
     exact hc.chromaticNumber_le
-  · refine compatible_of_degree (n := Δ) (chromaticNumber_eq_succ_iff.2 ⟨hV, hc⟩) ?_
+  · refine persistent_of_degree (n := Δ) (chromaticNumber_eq_succ_iff.2 ⟨hV, hc⟩) ?_
     rintro ⟨e, he⟩ hd
     induction e using Sym2.ind with | _ x y
     have h1 : H.lineGraph.degree ⟨s(x, y), he⟩ + 2 ≤ H.degree x + H.degree y :=
@@ -315,10 +315,10 @@ theorem compatible_lineGraph (hV : H.lineGraph.Colorable (Δ + 1)) {z : V} (hz :
     · exact ⟨star H y, hx ▸ isNClique_star y, by simp [star]⟩
     · omega
 
-/-- The line graph of a regular graph is compatible (given Vizing's theorem for this graph). -/
-theorem compatible_lineGraph_of_regular [Nonempty V] (h : H.IsRegularOfDegree Δ)
-    (hV : H.lineGraph.Colorable (Δ + 1)) : Compatible H.lineGraph :=
-  compatible_lineGraph hV (h (Classical.arbitrary V)) fun x _ _ ↦ .inl (h x)
+/-- The line graph of a regular graph is persistent (given Vizing's theorem for this graph). -/
+theorem persistent_lineGraph_of_regular [Nonempty V] (h : H.IsRegularOfDegree Δ)
+    (hV : H.lineGraph.Colorable (Δ + 1)) : Persistent H.lineGraph :=
+  persistent_lineGraph hV (h (Classical.arbitrary V)) fun x _ _ ↦ .inl (h x)
 
 end Line
 
@@ -329,30 +329,32 @@ section Operations
 variable {V V' : Type u} {G : SimpleGraph V} {G' : SimpleGraph V'} {n q : ℕ}
 
 /-- A product is persistent at `q` iff both factors are. -/
-theorem persistent_product_iff [Finite V'] :
-    Persistent (product G G') q ↔ Persistent G q ∧ Persistent G' q := by
+theorem persistentAt_product_iff [Finite V'] :
+    Persistence.Persistent (product G G') q ↔
+      Persistence.Persistent G q ∧ Persistence.Persistent G' q := by
   refine ⟨fun h ↦ ⟨h.of_hom (fst _ _), h.of_hom (snd _ _)⟩, fun ⟨h, h'⟩ W _ H hH ↦ ?_⟩
   exact h' W H (h (V' × W) _ (hH.of_hom (assoc G G' H).symm.toHom))
 
-/-- Let `χ(G) = χ(G') = n + 1`. The product is compatible with chromatic number `n + 1` iff `G` and
-`G'` are both compatible. -/
-theorem compatible_product_iff [Finite V'] (hG : G.chromaticNumber = (n + 1 : ℕ))
+/-- Let `χ(G) = χ(G') = n + 1`. The product is persistent with chromatic number `n + 1` iff `G` and
+`G'` are both persistent. -/
+theorem persistent_product_iff [Finite V'] (hG : G.chromaticNumber = (n + 1 : ℕ))
     (hG' : G'.chromaticNumber = (n + 1 : ℕ)) :
-    (product G G').chromaticNumber = (n + 1 : ℕ) ∧ Compatible (product G G') ↔
-      Compatible G ∧ Compatible G' := by
-  rw [compatible_iff_persistent hG, compatible_iff_persistent hG', ← persistent_product_iff]
+    (product G G').chromaticNumber = (n + 1 : ℕ) ∧ Persistent (product G G') ↔
+      Persistent G ∧ Persistent G' := by
+  rw [persistent_iff_persistentAt hG, persistent_iff_persistentAt hG', ← persistentAt_product_iff]
   constructor
   · rintro ⟨h1, h2⟩
-    exact (compatible_iff_persistent h1).1 h2
+    exact (persistent_iff_persistentAt h1).1 h2
   · intro h
     have h1 : (product G G').chromaticNumber = (n + 1 : ℕ) := chromaticNumber_eq_succ_iff.2
       ⟨(chromaticNumber_eq_succ_iff.1 hG).1.of_hom (fst _ _), h.not_colorable⟩
-    exact ⟨h1, (compatible_iff_persistent h1).2 h⟩
+    exact ⟨h1, (persistent_iff_persistentAt h1).2 h⟩
 
 /-- A disjoint union is persistent at `q` iff the product of the two graphs of `q`-colourings is
 `q`-colourable. -/
-theorem persistent_sum_iff [Finite V] [Finite V'] (hG : ¬ G.Colorable q) (hG' : ¬ G'.Colorable q) :
-    Persistent (G ⊕g G') q ↔ (product (colorGraph q G) (colorGraph q G')).Colorable q := by
+theorem persistentAt_sum_iff [Finite V] [Finite V'] (hG : ¬ G.Colorable q)
+    (hG' : ¬ G'.Colorable q) : Persistence.Persistent (G ⊕g G') q ↔
+      (product (colorGraph q G) (colorGraph q G')).Colorable q := by
   constructor
   · intro h
     refine h _ _ ?_
@@ -375,26 +377,26 @@ end Operations
 
 /-! ### Conditions on subgraphs -/
 
-/-- **Excluding a subgraph.** Let `F` contain a cycle. For every `n ≥ 5` there is an incompatible
+/-- **Excluding a subgraph.** Let `F` contain a cycle. For every `n ≥ 5` there is a nonpersistent
 graph with chromatic number `n` which does not contain `F`. -/
-theorem exists_not_compatible_free {U : Type*} {F : SimpleGraph U} (hF : ¬ F.IsAcyclic) {n : ℕ}
-    (hn : 5 ≤ n) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), ¬ Compatible G ∧
+theorem exists_not_persistent_free {U : Type*} {F : SimpleGraph U} (hF : ¬ F.IsAcyclic) {n : ℕ}
+    (hn : 5 ≤ n) : ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), ¬ Persistent G ∧
       G.chromaticNumber = n ∧ F.Free G := by
   simp only [IsAcyclic, not_forall, not_not] at hF
   obtain ⟨x, p, hp⟩ := hF
-  obtain ⟨V, hV, G, h1, h2, h3⟩ := exists_not_compatible_large_girth hn p.length
+  obtain ⟨V, hV, G, h1, h2, h3⟩ := exists_not_persistent_large_girth hn p.length
   refine ⟨V, hV, G, h1, h2, fun ⟨f⟩ ↦ ?_⟩
   have h4 := h3 _ (p.map f.toHom) (hp.map f.injective)
   rw [Walk.length_map] at h4
   exact lt_irrefl _ h4
 
-/-- **Requiring a subgraph.** For all large `n` and every finite `n`-colourable graph `F` there is an
-incompatible graph with chromatic number `n + 1` which contains `F` as an induced subgraph. -/
-theorem exists_not_compatible_isIndContained : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ {U : Type u} [Finite U]
+/-- **Requiring a subgraph.** For all large `n` and every finite `n`-colourable graph `F` there is a
+nonpersistent graph with chromatic number `n + 1` which contains `F` as an induced subgraph. -/
+theorem exists_not_persistent_isIndContained : ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ {U : Type u} [Finite U]
     (F : SimpleGraph U), F.Colorable n → ∃ (V : Type u) (_ : Finite V) (G : SimpleGraph V),
-      ¬ Compatible G ∧ G.chromaticNumber = (n + 1 : ℕ) ∧ F.IsIndContained G := by
+      ¬ Persistent G ∧ G.chromaticNumber = (n + 1 : ℕ) ∧ F.IsIndContained G := by
   classical
-  obtain ⟨n₀, h⟩ := exists_critical_not_compatible_clique.{u}
+  obtain ⟨n₀, h⟩ := exists_critical_not_persistent_clique.{u}
   refine ⟨n₀, fun n hn U _ F ⟨c⟩ ↦ ?_⟩
   obtain ⟨V, _, A, -, hA, hA', ⟨Q, hQ⟩, -⟩ := h n hn
   let e : Fin n ≃ Q := (Fintype.equivFinOfCardEq (by simpa using hQ.2)).symm
@@ -407,7 +409,7 @@ theorem exists_not_compatible_isIndContained : ∃ n₀ : ℕ, ∀ n ≥ n₀, �
     · simp at hxy
     · exact f.map_adj (by simpa using hxy)⟩
   let i : A →g A ⊕g F := (Embedding.sumInl (H := F)).toHom
-  refine ⟨V ⊕ U, inferInstance, A ⊕g F, fun hc ↦ hA' ((compatible_congr i g).2 hc), ?_,
+  refine ⟨V ⊕ U, inferInstance, A ⊕g F, fun hc ↦ hA' ((persistent_congr i g).2 hc), ?_,
     ⟨Embedding.sumInr⟩⟩
   rw [← hA]
   exact le_antisymm (chromaticNumber_mono_of_hom g) (chromaticNumber_mono_of_hom i)

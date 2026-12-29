@@ -9,10 +9,12 @@ novelty.
 
 ## 1. Definitions
 
-* `G` is **compatible** if `χ(G × H) = min(χ(G), χ(H))` for every finite `H`.
-* `G` is **weakly compatible** if `χ(G × H) = χ(G)` for every finite `H` with `χ(H) ≥ χ(G)`.
+* `G` is **persistent** if `χ(G × H) = min(χ(G), χ(H))` for every finite `H`.
+* `G` is **weakly persistent** if `χ(G × H) = χ(G)` for every finite `H` with `χ(H) ≥ χ(G)`.
 
-The two are equivalent for finite `G`, by 2.2 (3 ⇒ 1). Sauer and Zhu call this property *persistent*.
+The two are equivalent for finite `G`, by 2.2 (3 ⇒ 1). The term is due to Sauer and Zhu (1992). They fix `n` and call `G` with
+`χ(G) > n` persistent if `χ(G × H) = n + 1` for all `H` with `χ(H) = n + 1`. For `n = χ(G) - 1` this is the same. Earlier versions of
+these notes said *compatible* instead of *persistent*.
 
 ## 2. Characterizations
 
@@ -22,7 +24,7 @@ Let `G` be finite, `χ(G) = n + 1`. Let `K_n^G` have all maps `V(G) → [n]` as 
 **2.1 (known, El-Zahar–Sauer 1985).** `G × H` is `n`-colourable iff `H → K_n^G`.
 
 **2.2 (not found; likely folklore).** The following are equivalent.
-1. `G` is compatible.
+1. `G` is persistent.
 2. For every finite `H`: if `G × H` is `n`-colourable, so is `H`.
 3. `χ(G × H) = χ(G)` for every finite `H` with `χ(H) = χ(G)`.
 4. `χ(K_n^G) ≤ n`.
@@ -35,17 +37,17 @@ The `n - k` joined vertices use up `n - k` colours, so `H` is `k`-colourable.
 3 ⇒ 2: if `H` is not `n`-colourable, the first `n + 1` classes of an optimal colouring of `H` induce
 a subgraph `H₀` with `χ(H₀) = n + 1`. By 3, `G × H₀` is not `n`-colourable, so neither is `G × H`. ∎
 
-**2.3 (closure under products).** If `G` and `G'` are compatible, so is `G × G'`.
+**2.3 (closure under products).** If `G` and `G'` are persistent, so is `G × G'`.
 
 *Proof.* `χ((G × G') × H) = χ(G × (G' × H)) = min(χ(G), min(χ(G'), χ(H))) = min(χ(G × G'), χ(H))`.
 Here `G' × H` is finite when `G'` is. ∎
 
-**2.4 (monotonicity).** If `G → G'`, `χ(G) = χ(G')` and `G` is compatible, then `G'` is compatible.
-So it is enough to find a compatible subgraph of the same chromatic number.
+**2.4 (monotonicity).** If `G → G'`, `χ(G) = χ(G')` and `G` is persistent, then `G'` is persistent.
+So it is enough to find a persistent subgraph of the same chromatic number.
 
 ## 3. Chromatic number at most four
 
-**3.1 (known, El-Zahar–Sauer 1985).** If `χ(G) ≤ 4`, then `G` is compatible.
+**3.1 (known, El-Zahar–Sauer 1985).** If `χ(G) ≤ 4`, then `G` is persistent.
 
 The 2025 survey states this as "the conjecture holds for `n ≤ 3`", where `n` counts the colours of
 the product, so it includes `χ(G) = 4`. By Tardif (2023), 4 cannot be replaced by 5.
@@ -97,7 +99,7 @@ bijections `Q → [n]`. For `h ~ h'`, `φ(x,h) = φ(y,h')` for some `y ∈ Q`, a
 * `C` is bipartite;
 * some `Q ⊆ T` is completely joined to `C` and `χ(G[Q]) ≥ n - 3`.
 
-Then `G` is compatible.
+Then `G` is persistent.
 
 *Proof.* Suppose `φ` is a proper `n`-colouring of `G × H` and `H` is not `n`-colourable. We may take
 `H` connected; it has no isolated vertex. By 4.1, `φ(x,h) = φ(x)` for `x ∈ T`. We find for each
@@ -135,9 +137,9 @@ A colouring is *wide at `ℓ`* if no walk of length exactly `ℓ` joins two vert
 `G` is not `n`-colourable and has a colouring with at most `2^k` colours that is wide at `4k + 1`,
 then `K_n^G` is not `n`-colourable. The proof is in `graph_city/GraphCity/Coloring/Wide.lean`.
 
-**5.2.** So a compatible graph with `χ(G) ≥ 5` has no such colouring for any `k ≥ 1`.
+**5.2.** So a persistent graph with `χ(G) ≥ 5` has no such colouring for any `k ≥ 1`.
 
-**5.3 (not found in this form).** A compatible graph with `χ(G) ≥ 5` and `N` vertices has an odd
+**5.3 (not found in this form).** A persistent graph with `χ(G) ≥ 5` and `N` vertices has an odd
 closed walk of length `4⌈log₂ N⌉ + 1`. So its odd girth is at most `4⌈log₂ N⌉ + 1`.
 
 *Proof.* Give each vertex its own colour and take `k = ⌈log₂ N⌉`. If there is no closed walk of
@@ -146,11 +148,11 @@ length `4k + 1`, this colouring is wide at `4k + 1`, contradicting 5.2. ∎
 ## 6. Turzík's condition and robust graphs
 
 **6.1 (known, Turzík 1983).** If any two disjoint edges of `G` are joined by an edge, then `G` is
-compatible.
+persistent.
 
 **6.2 (small extension).** Call two vertex sets *touching* if an edge of `G` joins them. Let `D` be a
 family of sets, pairwise touching and each touching itself, such that every map `V(G) → [n]` is
-constant on some member of `D`. Then `K_n^G` is `n`-colourable. So `G` is compatible if
+constant on some member of `D`. Then `K_n^G` is `n`-colourable. So `G` is persistent if
 `χ(G) = n + 1`.
 
 *Proof.* Colour `f` by its value `c(f)` on a member `D_f` where it is constant. If `f ~ g`, take an
@@ -164,13 +166,13 @@ neighbour coloured `c`. Then no `g ~ f` uses `c`. `G` is *`m`-robust* if for any
 most `m` colours together, `f` or `g` has a safe colour.
 
 **6.4 Theorem (not found).**
-1. An `n`-robust graph with `χ(G) = n + 1` is compatible.
+1. An `n`-robust graph with `χ(G) = n + 1` is persistent.
 2. If `G` is `a`-robust and `H` is `b`-robust (both nonempty), the join `G ∨ H` is
    `(a+b+1)`-robust. So "`(χ-1)`-robust" is closed under joins.
 3. Nonempty graphs are 0-robust, graphs with an edge are 1-robust, and connected non-bipartite
    graphs are 2-robust.
 
-Hence every join of connected graphs with `χ ≤ 3` is compatible. Example: `K_j ∨ C_5 ∨ C_5`, which
+Hence every join of connected graphs with `χ ≤ 3` is persistent. Example: `K_j ∨ C_5 ∨ C_5`, which
 has `χ = j + 6` and `ω = j + 4`.
 
 *Proof.* 1. Colour `f` by a safe colour if there is one, and by the colour of a fixed vertex
@@ -231,7 +233,7 @@ of `G[T]`, then `T ∪ {x}` is frozen.
 ## 8. The recursive condition
 
 `G` is **`n`-sectional** if every `φ` as above has a map `s : V(G) → V(H)` with `x ↦ φ(x, s(x))`
-proper. If `χ(G) = n + 1`, this means that no such `φ` exists, so `G` is compatible.
+proper. If `χ(G) = n + 1`, this means that no such `φ` exists, so `G` is persistent.
 
 **8.1 Examples.** Bipartite graphs (any `n`); connected graphs for `n ≤ 3` (by 3.1); graphs that are
 not `n`-colourable but for which `K_n^G` is (Section 6).
@@ -246,13 +248,13 @@ uses at most `n - j` colours. Sections over the components extend by any values 
 **8.3 Corollary (strengthened main theorem).** In 4.2, `T` may also contain hubs of odd wheels, i.e.
 members of `(n-3)`-cliques whose common neighbourhood is not bipartite.
 
-**8.4 Corollary (not found).** If `χ(R) = 4`, then `R ∨ K_j` is compatible for every `j`.
+**8.4 Corollary (not found).** If `χ(R) = 4`, then `R ∨ K_j` is persistent for every `j`.
 
 *Proof.* `n = j + 3`, and `R` is not bipartite. So `K_j` is frozen by 7.1. Apply 8.3 with
 `T = Q = K_j`. ∎
 
 **8.5 Corollary (not found).** If `G` has a clique `Q` of size `χ(G) - 4` whose common neighbourhood
-is not 3-colourable, then `G` is compatible.
+is not 3-colourable, then `G` is persistent.
 
 *Proof.* The common neighbourhood `R` has `χ(R) = 4` and `R ∨ K_{|Q|} → G`. Use 8.4 and 2.4. ∎
 
@@ -262,7 +264,7 @@ theorem based on `(χ-1)`-cliques applies.
 
 ## 9. Application: small graphs
 
-**9.1 (not found; not formalized).** If `|V(G)| ≤ χ(G) + 3`, then `G` is compatible.
+**9.1 (not found; not formalized).** If `|V(G)| ≤ χ(G) + 3`, then `G` is persistent.
 
 *Proof.* Let `k = χ(G)`. We may assume `k ≥ 5`. By Fukasaku–Furuya–Higashitani (arXiv:1911.09799,
 Lemma 3.4), a `k`-critical subgraph of `G` is `K_k`, `K_{k-3} ∨ C_5`, or `K_{k-4} ∨ A` with `A`
@@ -278,11 +280,11 @@ equality holds; 6.4 gives a second proof using the other factor. We do not know 
 settled elsewhere.
 
 **9.2 Theorem, partial case of Conjecture 4 (not found; formalized).** If `α(G) ≤ 2` and
-`|V(G)| ≤ 8`, then `G` is compatible.
+`|V(G)| ≤ 8`, then `G` is persistent.
 
-*Proof.* Graphs with `χ(G) ≤ 4` are compatible by 3.1, and those with `|V(G)| ≤ χ(G) + 2` by 24.5.
+*Proof.* Graphs with `χ(G) ≤ 4` are persistent by 3.1, and those with `|V(G)| ≤ χ(G) + 2` by 24.5.
 So it remains to consider `χ(G) = 5` and `|V(G)| = 8`. Take an induced subgraph `U` with `χ(G[U]) = 5`
-and `|U|` minimal. If `|U| ≤ 7`, then `U` is compatible by 24.5, hence so is `G` by 2.4. Otherwise
+and `|U|` minimal. If `|U| ≤ 7`, then `U` is persistent by 24.5, hence so is `G` by 2.4. Otherwise
 `U = V`, and `G` is `5`-critical: `G - v` is `4`-colourable for every `v`.
 
 By 10.2 (the degree criterion) it suffices that every vertex of degree at least `5` lies in a
@@ -301,7 +303,7 @@ gives a `4`-colouring of `G`, a contradiction.
 Thus every vertex of `M` is adjacent to every vertex of `N`. In a `4`-colouring of `G - v`, the
 adjacent vertices `m₁, m₂` use two distinct colours, and neither colour is used on `N`. Hence `N`
 uses at most two colours. Since `α(G) ≤ 2`, each colour class has size at most two, contradicting
-`|N| = 5`. Therefore every vertex of degree at least `5` lies in a `K_4`, and `G` is compatible. ∎
+`|N| = 5`. Therefore every vertex of degree at least `5` lies in a `K_4`, and `G` is persistent. ∎
 
 ## 10. Skeletons and components of low degree
 
@@ -314,9 +316,9 @@ Let `χ(G) = n + 1`. A **skeleton** is a vertex set obtained from the set of all
 `n - 1` colours in every proper `n`-colouring of `G[W]`. By 4.1 and 7.2 skeletons are frozen.
 
 **10.1 Skeleton theorem [note, 3.4].** Let `W` be a skeleton of `G`. If every component of `G - W` is
-bipartite, or has only vertices of degree at most `n` in `G`, then `G` is compatible.
+bipartite, or has only vertices of degree at most `n` in `G`, then `G` is persistent.
 
-The Lean version `compatible_of_frozen_components` is more general. `W` may be any frozen set, and
+The Lean version `persistent_of_frozen_components` is more general. `W` may be any frozen set, and
 "bipartite" may be replaced by the condition of 8.2.
 
 *Proof.* As in 4.2, we need a proper colouring of each component `D` that uses for `u ∈ D` a colour
@@ -337,27 +339,27 @@ neighbours of `x` in `B` show all of `R_B`. So `f(x, ·)` avoids `R_B`, and `f` 
 `(D - (B - x)) × H` from the lists of a smaller Gallai tree. Use induction. ∎
 
 **10.2 Corollary [note, 3.5].** If every vertex of degree at least `χ(G)` lies in a clique of size
-`χ(G) - 1`, then `G` is compatible.
+`χ(G) - 1`, then `G` is persistent.
 
 ## 11. Expansion
 
 **11.1 Expansion theorem [note, 3.7].** Let `χ(G) = n + 1`, `n ≥ 1`. Suppose there is a probability
 weight `μ` on `V(G)` such that any two sets of weight at least `1/n`, possibly overlapping, are joined
-by an edge. Then `G` is compatible.
+by an edge. Then `G` is persistent.
 
 *Proof.* Apply 6.2 to the sets of weight at least `1/n`: every `f : V(G) → [n]` is constant on one of
 them, by averaging. ∎
 
 **11.2 Spectral condition [note, 3.8].** Let `G` be `d`-regular and let all eigenvalues except one
 copy of `d` have absolute value at most `λ`, where `λ > 0`. If `χ(G) < 2 + d/λ`, then `G` is
-compatible.
+persistent.
 
 *Proof.* Let `A`, `B` have densities `α ≤ β` and no edge between them. The expander mixing lemma
 gives `d αβ ≤ λ √(α(1-α)β(1-β))`, so `α ≤ λ/(d+λ) < 1/n`. Use 11.1 with uniform `μ`. ∎
 
 Both theorems are improved in Section 26, which also shows that the constants are the best possible.
 
-**11.3 Compatible graphs of large girth [note, 3.9].** For all `k ≥ 2` and `g` there is a compatible
+**11.3 Persistent graphs of large girth [note, 3.9].** For all `k ≥ 2` and `g` there is a persistent
 graph with chromatic number `k` and girth greater than `g`.
 
 *Proof.* Let `a = k - 1`, let `t` be large, and take `k` parts of `m = a²t` vertices. Choose a sequence
@@ -377,7 +379,7 @@ The note also gives such graphs with girth at least `γ log |V|`, so that 5.3 is
 constant factor. This rate is not formalized.
 
 **11.4 No finite basis [note, 3.10].** Let `n ≥ 3`. No finite set `𝓑` of `n`-chromatic graphs has the
-property that an `n`-chromatic `G` is compatible iff some `B ∈ 𝓑` maps to `G`.
+property that an `n`-chromatic `G` is persistent iff some `B ∈ 𝓑` maps to `G`.
 
 *Proof.* Take `G` from 11.3 with girth larger than all `|V(B)|`. The image of `B` in `G` would be a
 forest, so `χ(B) ≤ 2`. ∎
@@ -397,7 +399,7 @@ rows of a Hadamard matrix, on the first `N` coordinates. By Parseval, `Σ_j ⟨x
 `|⟨x, z_j⟩| ≥ √N > w` for some `j`. Colour `x` by such a `j` and the sign of `⟨x, z_j⟩`. If `x`, `x'`
 had the same colour, then `|⟨x, z_j⟩ + ⟨x', z_j⟩| > 2w`, but this sum is at most `2w`. ∎
 
-**12.2 [note, 4.5].** For each `r ≥ 3`, `K(2k + r, k)` is incompatible for all large `k`. So is every
+**12.2 [note, 4.5].** For each `r ≥ 3`, `K(2k + r, k)` is nonpersistent for all large `k`. So is every
 finite graph with chromatic number at least 5 which maps to it.
 
 *Proof.* Take `d = 4j + 1` and `2N = 2^j ≥ 4w²`, and use 5.2. ∎
@@ -405,7 +407,7 @@ finite graph with chromatic number at least 5 which maps to it.
 The general form applies to Schrijver graphs, whose chromatic number is also `r + 2` (Schrijver 1978;
 known, not formalized).
 
-**12.3 [note, 4.6].** `K(2k + 3, k)`, with chromatic number 5, is incompatible for all `k ≥ 32767`.
+**12.3 [note, 4.6].** `K(2k + 3, k)`, with chromatic number 5, is nonpersistent for all `k ≥ 32767`.
 
 *Proof.* `j = 17`, `d = 69`, `w = 207`, `w² = 42849 < N = 2^16 ≤ 2k + 3`. ∎
 
@@ -437,7 +439,7 @@ The Lean proof asks only for "no closed walk of length 5"; this also excludes tr
 
 **13.2 Hajós sums [note, 5.4].** Let `n ≥ 2` and let `F`, `R` be `(n + 1)`-critical. If `F` is
 pinned-incompatible at `x`, every Hajós sum of `F` and `R` which identifies `x` with a vertex of `R` is
-`(n + 1)`-critical and incompatible.
+`(n + 1)`-critical and nonpersistent.
 
 *Proof.* Let `xy ∈ E(F)`, `ab ∈ E(R)` be the edges used, with `x = a`. Let `φ` be an `n`-colouring of
 `R - ab`. Then `φ(a) = φ(b) = α`, as `R` is not `n`-colourable. Extend each map `h` with `h(x) = α` by
@@ -450,18 +452,18 @@ isolated vertex, so it is not critical.
 
 **13.3 [note, 5.5].** For all large `n`:
 1. some `(n + 1)`-critical graph is pinned-incompatible at a vertex;
-2. some `(n + 1)`-critical incompatible graph has clique number `n`;
-3. for every `(n + 1)`-critical `R` and every edge `ab`, some `(n + 1)`-critical incompatible graph
+2. some `(n + 1)`-critical nonpersistent graph has clique number `n`;
+3. for every `(n + 1)`-critical `R` and every edge `ab`, some `(n + 1)`-critical nonpersistent graph
    contains `R - ab`.
 
 *Proof.* 1. The construction of 11.3, with `k = 6`, gives `F` with girth greater than 5 and
 independence number less than `|F|/5`. Let `q = ⌊n/5⌋ + 1`. An `n`-colouring of `F[K_q]` would give `q|F| ≤ n α(F) < q|F|`. So
 `F[K_q]` has an `(n + 1)`-critical subgraph, and it inherits pinned incompatibility from 13.1.
-3 is 13.2. 2 is 3 with `R = K_{n+1}`: an incompatible graph contains no `K_{n+1}`. ∎
+3 is 13.2. 2 is 3 with `R = K_{n+1}`: a nonpersistent graph contains no `K_{n+1}`. ∎
 
 ## 14. Conditions that are not sufficient, and cones
 
-**14.1 [note, 6.1].** None of the following implies compatibility.
+**14.1 [note, 6.1].** None of the following implies persistence.
 * `G` is critical and `ω(G) = χ(G) - 1`, by 13.3.
 * `χ(G) = n`, for any fixed `n ≥ 5`, and odd girth larger than any prescribed bound: take the Kneser
   graphs of 12.2, whose colourings of 12.1 exclude short odd closed walks. By 27.4 this is also true for
@@ -489,7 +491,7 @@ has an edge. Both give an `n`-clique. So `z` lies in an `(n+1)`-clique, and if `
 
 ## 15. Selectors
 
-Compatibility of `G` concerns the graph `K_n^G` for one palette of `n = χ(G) - 1` colours. The
+Persistence of `G` concerns the graph `K_n^G` for one palette of `n = χ(G) - 1` colours. The
 following stronger notion treats all palettes at once. It behaves well under joins.
 
 **15.1 Definition.** Let `E` be a set of *extra colours*. A **selector** for `G` at level `n` with
@@ -499,11 +501,11 @@ extra colours `E` consists of a map `Ψ : {f : V(G) → [N]} → [N] ⊔ E` for 
   `Ψ(f) ≠ Ψ(g)`.
 
 If `E = ∅`, then `Ψ` for `N = n` is a proper `n`-colouring of `K_n^G`. So a graph with a selector
-without extra colours, at level `χ(G) - 1`, is compatible.
+without extra colours, at level `χ(G) - 1`, is persistent.
 
 **15.2 (not found).** The following graphs have selectors without extra colours at level `n`.
 1. Nonempty `n`-robust graphs (6.3); graphs satisfying the hypothesis of 6.2 or of 11.1.
-2. Graphs `G` with `χ(G) = n + 1` and an `n`-clique which are compatible.
+2. Graphs `G` with `χ(G) = n + 1` and an `n`-clique which are persistent.
 
 *Proof.* 1. In 6.4 take a safe colour. In 6.2 and 11.1 take the value on a member of the touching
 family. The number of values is used only through `|Im f ∪ Im g| ≤ n`.
@@ -519,7 +521,7 @@ is co-proper to the constant map `c` if `c ∉ Im f`). ∎
 
 **15.3 Trading extra colours for cone vertices (not found).** If `G` has a selector at level `n` with
 a finite set `E` of extra colours and `j ≥ |E|`, then `G ∨ K_j` has a selector at level `n + j`
-without extra colours. So if `χ(G) = n + 1`, then `G ∨ K_j` is compatible for all `j ≥ |E|`.
+without extra colours. So if `χ(G) = n + 1`, then `G ∨ K_j` is persistent for all `j ≥ |E|`.
 
 *Proof.* We may assume `V(K_j) = E`. If `F : V(G) ∪ E → [N]` has a safe colour, let `Φ(F)` be one.
 Otherwise the values of `F` on `E` are distinct and are not used on `G`, since a repeated value of
@@ -542,9 +544,9 @@ of values of both maps on `G` and on `H`. They are disjoint, as in 6.4. If `|B| 
 
 **15.5 Corollaries (not found).** Let `S` be `(χ(S) - 1)`-robust, for example a complete graph, an odd
 cycle, or a join of connected graphs with `χ ≤ 3`.
-1. If `G` is compatible and `ω(G) ≥ χ(G) - 1`, then `G ∨ S` is compatible. In particular all iterated
-   cones over `G` are compatible.
-2. If `χ(R) = 4`, then `R ∨ S` is compatible, by 16.1. For `S` complete this is 8.4.
+1. If `G` is persistent and `ω(G) ≥ χ(G) - 1`, then `G ∨ S` is persistent. In particular all iterated
+   cones over `G` are persistent.
+2. If `χ(R) = 4`, then `R ∨ S` is persistent, by 16.1. For `S` complete this is 8.4.
 
 ## 16. A colour-symmetric El-Zahar–Sauer theorem
 
@@ -601,12 +603,12 @@ then `ε_S(Ψ(f)) = col(ε_S ∘ f)`: either `S = T`, or `f` has at most two val
 paragraph. So for co-proper `f`, `g` with all values in `S`, `Ψ(f) = Ψ(g)` would give
 `col(ε_S ∘ f) = col(ε_S ∘ g)`, a contradiction. ∎
 
-## 17. Cone vertices can repair incompatibility
+## 17. Cone vertices can repair nonpersistence
 
 **17.1 Theorem (not found).** Let `G` be finite and connected with `χ(G) = 5`. Suppose that no
 independent set separates two odd cycles: if `V = I ∪ A ∪ B` with `I` independent, `A ∩ B = ∅` and no
 edges between `A` and `B`, then `G[A]` or `G[B]` is bipartite. Then `G` has a selector at level `4`
-with at most `4^{|V|}` extra colours. Hence `G ∨ K_j` is compatible for all `j ≥ 4^{|V|}`.
+with at most `4^{|V|}` extra colours. Hence `G ∨ K_j` is persistent for all `j ≥ 4^{|V|}`.
 
 *Proof.* Call `X ⊆ V` **small** if `G[X]` is bipartite, or if `X ⊆ I ∪ B` with `I` independent, `G[B]`
 bipartite and `N(B) ⊆ I ∪ B`.
@@ -686,16 +688,16 @@ Let `S`, `T` be adjacent vertices in `A`. Each `Z` with `S ⊆ Z ⊆ Tᶜ` has t
 So if neither is bipartite, there are `S ∈ A` and `T ∈ B` with `h(S) = C/2 = h(T)`. But `t(S) = 0` and
 `t(T) = 2`, and `h - t` is constant modulo `4`, a contradiction. ∎
 
-**17.3 Theorem (not found).** Let `k ≥ 32767`. The graph `K(2k + 3, k)` is incompatible, but
-`K(2k + 3, k) ∨ K_j` is compatible for all `j ≥ 4^{C(2k+3, k)}`.
+**17.3 Theorem (not found).** Let `k ≥ 32767`. The graph `K(2k + 3, k)` is nonpersistent, but
+`K(2k + 3, k) ∨ K_j` is persistent for all `j ≥ 4^{C(2k+3, k)}`.
 
 *Proof.* The first part is 12.3. `K(2k + 3, k)` is connected, since two `k`-sets which differ in one
 element have a common neighbour. It has chromatic number `5`. So 17.1 and 17.2 give the second part. ∎
 
-**17.4 Corollary (not found).** There is a finite incompatible graph `G` such that the cone `G ∨ K_1` is
-compatible.
+**17.4 Corollary (not found).** There is a finite nonpersistent graph `G` such that the cone `G ∨ K_1` is
+persistent.
 
-*Proof.* Take `G = K(2k + 3, k) ∨ K_j` with `j` maximal such that `G` is incompatible. ∎
+*Proof.* Take `G = K(2k + 3, k) ∨ K_j` with `j` maximal such that `G` is nonpersistent. ∎
 
 So the converse of the cone conjecture (14.2) is false. The bound on `j` is far from optimal, and we do
 not know the `j` at which the change happens.
@@ -703,7 +705,7 @@ not know the `j` at which the change happens.
 ## 18. The Kneser graphs `K(m, 2)`
 
 **18.1 Theorem (not found; the first open case of [note, Conjecture 3]).** `K(m, 2)`, the complement of
-the line graph of `K_m`, is compatible for every `m`. For `m ≥ 4`, so are its joins with
+the line graph of `K_m`, is persistent for every `m`. For `m ≥ 4`, so are its joins with
 `(χ - 1)`-robust graphs.
 
 *Proof.* If `m ≤ 3` there are no edges. Let `m ≥ 4`, so `χ = m - 2`. A family of pairs is a *star* if its
@@ -723,45 +725,45 @@ i.e. `t² - 9t + 24 ≤ 0`. This has no real solution.
 
 So the value on a class as in (b) is a selector at level `m - 3` (15.2). Now use 15.1 and 15.4. ∎
 
-In 27.10 we determine which induced subgraphs of `K(m, 2)` have chromatic number `m - 2`, and show that all of them are compatible.
+In 27.10 we determine which induced subgraphs of `K(m, 2)` have chromatic number `m - 2`, and show that all of them are persistent.
 
-## 19. Which Hajós sums are compatible?
+## 19. Which Hajós sums are persistent?
 
 Let `χ(F) = χ(R) = n + 1`, `n ≥ 2`, let `xy ∈ E(F)`, `ab ∈ E(R)`, and let `S` be the Hajós sum with
 `x = a`: delete `xy` and `ab`, add `yb`. For the notions *frozen* and *pinned-incompatible* see Sections
 7 and 13.
 
-**19.1 Theorem (not found).** Let `R` be compatible, let `R - ab` be `n`-colourable, and let `a` and `b`
-be frozen in `R - ab`. Then `S` is compatible iff `F` is not pinned-incompatible at `x`. In particular
-`S` is compatible if `F` is.
+**19.1 Theorem (not found).** Let `R` be persistent, let `R - ab` be `n`-colourable, and let `a` and `b`
+be frozen in `R - ab`. Then `S` is persistent iff `F` is not pinned-incompatible at `x`. In particular
+`S` is persistent if `F` is.
 
-*Proof.* If `F` is pinned-incompatible at `x`, then `S` is incompatible, by the proof of 13.2. For the
+*Proof.* If `F` is pinned-incompatible at `x`, then `S` is nonpersistent, by the proof of 13.2. For the
 converse let `H` be connected and not `n`-colourable, and let `φ` be a proper `n`-colouring of `S × H`.
 As `a` and `b` are frozen, `φ(a, ·) = α` and `φ(b, ·) = β` are constant. If `α ≠ β`, then `φ` is a proper
-colouring of `R × H`, and `H` is `n`-colourable because `R` is compatible, a contradiction. So `α = β`.
+colouring of `R × H`, and `H` is `n`-colourable because `R` is persistent, a contradiction. So `α = β`.
 For an edge `ww'` of `H` we have `φ(y, w) ≠ φ(b, w') = α = φ(x, w')`. So `φ` is a proper colouring of
 `F × H`, with constant value `α` over `x`. The maps `φ(·, w)` for `w ∈ H` give a homomorphism from `H`
 to the subgraph of `K_n^F` on the maps with value `α` at `x`. By permuting colours, `α` can be replaced
 by any other colour. If `F` is not pinned-incompatible at `x`, one of these subgraphs is
-`n`-colourable, and so is `H`, a contradiction. If `F` is compatible, `K_n^F` is `n`-colourable. ∎
+`n`-colourable, and so is `H`, a contradiction. If `F` is persistent, `K_n^F` is `n`-colourable. ∎
 
-**19.2 Corollary (not found).** The Hajós sum of `F` and `K_{n+1}` at `x` is compatible iff `F` is not
-pinned-incompatible at `x`. For sums of copies of `K_{n+1}` compatibility is due to Sauer–Zhu 1992.
+**19.2 Corollary (not found).** The Hajós sum of `F` and `K_{n+1}` at `x` is persistent iff `F` is not
+pinned-incompatible at `x`. For sums of copies of `K_{n+1}` persistence is due to Sauer–Zhu 1992.
 
 *Proof.* In `K_{n+1} - ab` both `a` and `b` lie in `n`-cliques, so they are frozen by 4.1. ∎
 
 **19.3 (not found).** If `x` is frozen in `F`, for example in an `n`-clique, then `F` is
-pinned-incompatible at `x` iff it is incompatible.
+pinned-incompatible at `x` iff it is nonpersistent.
 
 *Proof.* As in 19.1: a proper `n`-colouring of `F × H` is constant over `x`. ∎
 
 **19.4 Corollary (not found).** For each `n ≥ 2` the following are equivalent.
 1. Some `(n + 1)`-critical graph is pinned-incompatible at some vertex.
-2. Some `(n + 1)`-critical incompatible graph contains `K_n`.
+2. Some `(n + 1)`-critical nonpersistent graph contains `K_n`.
 
 *Proof.* 1 ⇒ 2 is in the note: take the Hajós sum with `K_{n+1}` (13.2). 2 ⇒ 1 is 19.3. ∎
 
-So the first case `n = 4` of [note, Conjecture 5] asks if there is an incompatible `5`-critical graph
+So the first case `n = 4` of [note, Conjecture 5] asks if there is a nonpersistent `5`-critical graph
 which contains `K_4`.
 
 ## 20. How many cone vertices are needed?
@@ -804,9 +806,9 @@ has `g|_U`, and the medians differ. Otherwise both maps are in case 3 with the s
 the fixed colouring separates them. ∎
 
 **20.2 Theorem (not found).** Let `G` be finite with `χ(G) = n + 1`, and `j ≥ 0`.
-1. If `G ∨ K_j` is compatible, then `χ(K_n^G) ≤ n + j`.
+1. If `G ∨ K_j` is persistent, then `χ(K_n^G) ≤ n + j`.
 2. `χ(K_n^G) ≤ n + j` iff `χ(G × H) = χ(G)` for all finite `H` with `χ(H) ≥ χ(G) + j`.
-3. Suppose `n ≥ 3` and `G` has an `(n - 3)`-hub. Then the converse of 1 holds: `G ∨ K_j` is compatible iff
+3. Suppose `n ≥ 3` and `G` has an `(n - 3)`-hub. Then the converse of 1 holds: `G ∨ K_j` is persistent iff
    `χ(K_n^G) ≤ n + j`, that is, iff `χ(G × H) = χ(G)` for all finite `H` with `χ(H) ≥ χ(G) + j`.
 
 *Proof.* 1. Send `f : V → [n]` to the map on `G ∨ K_j` which uses `j` new colours on `K_j`. This is a
@@ -815,11 +817,11 @@ homomorphism `K_n^G → K_{n+j}^{G ∨ K_j}`. By 2.2 the second graph is `(n + j
 3. Use 20.1 and 15.3. ∎
 
 So for graphs with an `(n - 3)`-hub, `χ(K_n^G) - n` is the exact number of cone vertices needed. By
-22.2 it is at most `n(|V| - 2)`, and with `G ∨ K_j` also `G ∨ K_{j+1}` is compatible. This applies if `ω(G) ≥ χ(G) - 1`, and to all
+22.2 it is at most `n(|V| - 2)`, and with `G ∨ K_j` also `G ∨ K_{j+1}` is persistent. This applies if `ω(G) ≥ χ(G) - 1`, and to all
 `5`-chromatic graphs which contain an odd wheel.
 
-**20.3 Corollary (not found; extends 15.5).** Let `G` be finite and compatible with `χ(G) = m + 4` and
-with an `m`-hub. Then all `G ∨ K_j` are compatible, and so are the joins of `G` with
+**20.3 Corollary (not found; extends 15.5).** Let `G` be finite and persistent with `χ(G) = m + 4` and
+with an `m`-hub. Then all `G ∨ K_j` are persistent, and so are the joins of `G` with
 `(χ - 1)`-robust graphs. In particular the cone conjecture is true for `5`-chromatic graphs which
 contain an odd wheel.
 
@@ -867,10 +869,10 @@ iterated cone `G ∨ K_j` has a selector at level `χ(G ∨ K_j) - 1`.
 at level `n` give selectors at lower levels. A selector for `G ∨ K_j` at level `n + j` gives one for `G` at
 level `n` with `j` extra colours: use `j` new colours on `K_j`. ∎
 
-We first took this as a hint that shift graphs have no compatible iterated cones. The next section
+We first took this as a hint that shift graphs have no persistent iterated cones. The next section
 shows that they do.
 
-## 22. Every graph has compatible iterated cones
+## 22. Every graph has persistent iterated cones
 
 A selector has to choose a colour for `f` without knowing the palette. In `G ∨ K_j` a colouring of `K_j`
 tells us the palette which is left for `G`. This is enough.
@@ -878,7 +880,7 @@ tells us the palette which is left for `G`. This is enough.
 **22.1 Lemma (not found).** Let `N = n + j` and `V = V(G) ≠ ∅`. Suppose that each pair `(f, S)` with
 `f : V → [N]` and `S ⊆ [N]` has a *code*, which is a value of `f` or one of `j` extra symbols, such that
 `(f, S)` and `(g, T)` have different codes if `|S| = |T| = n`, `f`, `g` have all values in `S ∩ T`, and
-`f`, `g` are co-proper. Then `χ(K_N^{G ∨ K_j}) ≤ N`. So if `χ(G) = n + 1`, then `G ∨ K_j` is compatible.
+`f`, `g` are co-proper. Then `χ(K_N^{G ∨ K_j}) ≤ N`. So if `χ(G) = n + 1`, then `G ∨ K_j` is persistent.
 
 *Proof.* A map `F` on `G ∨ K_j` is a pair `(f, κ)`. If two vertices of `K_j`, or a vertex of `K_j` and one of
 `G`, have the same colour `c`, then all vertices of `G ∨ K_j` have a neighbour of colour `c`. Select `c`; maps
@@ -898,13 +900,13 @@ example `U = V ∖ {x}`, or the complement of any independent set. Then `χ(K_n^
 *Proof.* Give `f` the colour `(u, f(u))`, where `u ∈ U` has a neighbour `w` with `f(w) = f(u)`. If `g` has the
 same colour, then `f(w) = f(u) = g(u)`, so `f`, `g` are not co-proper. ∎
 
-**22.3 Theorem (not found).** For every finite graph `G`, the graph `G ∨ K_j` is compatible for all
+**22.3 Theorem (not found).** For every finite graph `G`, the graph `G ∨ K_j` is persistent for all
 `j ≥ 64 |V(G)|³`.
 
 *Proof.* Let `χ(G) = n + 1` and `N = n + j`.
 
 (a) *Suppose there is a family `𝒜` of subsets of `[N]` such that for all `S ⊆ [N]` with `|S| = n` and all `c ∈ S`
-some `A ∈ 𝒜` has `A ∩ S = {c}`. If `|U| |𝒜| ≤ j` for some `U` as in 22.2, then `G ∨ K_j` is compatible.* The code of
+some `A ∈ 𝒜` has `A ∩ S = {c}`. If `|U| |𝒜| ≤ j` for some `U` as in 22.2, then `G ∨ K_j` is persistent.* The code of
 `(f, S)` is `(u, A)`, where `u ∈ U` has a neighbour `w` with `f(w) = f(u) =: c` and `A ∩ S = {c}`. Let `(g, T)`
 have the same code, with `f`, `g` as in 22.1. Then `g(u) ∈ A ∩ T`, and `g(u) ∈ S`. So `g(u) ∈ A ∩ S = {c}`, and
 `g(u) = f(w)`, although `u` and `w` are adjacent. So `f` and `g` are not co-proper.
@@ -920,17 +922,17 @@ with value `y` at `x`. Two polynomials agree in at most two points. So for given
 *Remark.* By 24.4 `j ≥ C |V|² log |V|` is enough too. By 20.2, `j ≥ χ(K_n^G) - n` is necessary.
 
 **22.4 Corollary (not found).** Let `Q` be a clique in a finite graph `G` which is completely joined to a set
-`W`, with `|Q| ≥ 64 |W|³`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is compatible.
+`W`, with `|Q| ≥ 64 |W|³`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is persistent.
 
 *Proof.* `G[W] ∨ K_{|Q|} → G`; use 22.3 and 2.4. ∎
 
-**22.5 Theorem (not found).** For each `n` there is `J` such that for all compatible `G` with `χ(G) = n + 1` and all
-`j ≥ J` the graph `G ∨ K_j` is compatible. More generally `J` depends only on `n` and `q` if `χ(K_n^G) ≤ q`.
+**22.5 Theorem (not found).** For each `n` there is `J` such that for all persistent `G` with `χ(G) = n + 1` and all
+`j ≥ J` the graph `G ∨ K_j` is persistent. More generally `J` depends only on `n` and `q` if `χ(K_n^G) ≤ q`.
 
 So in the cone conjecture, for given `χ(G)`, only a bounded number of cone vertices is open.
 
 *Proof.* *Suppose there is a family `ℋ` of functions `[N] → [n]` such that each `S` with `|S| = n` is mapped
-injectively by some `h ∈ ℋ`. If `q |ℋ| ≤ j`, then `G ∨ K_j` is compatible.* Let `ψ` be a `q`-colouring of `K_n^G`.
+injectively by some `h ∈ ℋ`. If `q |ℋ| ≤ j`, then `G ∨ K_j` is persistent.* Let `ψ` be a `q`-colouring of `K_n^G`.
 The code of `(f, S)` is `(h, ψ(h ∘ f))`, with `h` injective on `S`. If `f`, `g` are as in 22.1 and `h` is injective on
 `S`, then `h ∘ f` and `h ∘ g` are co-proper, as `f`, `g` have values in `S`. So `ψ(h ∘ f) ≠ ψ(h ∘ g)`.
 
@@ -939,9 +941,9 @@ For `N ≤ p^{n+2}` and `p > n²(n + 1)` identify `[N]` with polynomials of degr
 of values suffice, and `|ℋ| = p^{n+1}`. With Bertrand's postulate `q p^{n+1} ≤ j` for all large `j`. ∎
 
 **22.6 Theorem (not found).** Let `χ(G) = 5` and `q = χ(K_4^G)`.
-1. `G ∨ K_j` is compatible for all `j ≥ q + 5`, and incompatible for all `j < q - 4`.
-2. `G ∨ K_j` is compatible for all `j ≥ 4 |V(G)| + 1`.
-3. If `G` is compatible, then `G ∨ K_j` is compatible for all `j ≥ 8`.
+1. `G ∨ K_j` is persistent for all `j ≥ q + 5`, and nonpersistent for all `j < q - 4`.
+2. `G ∨ K_j` is persistent for all `j ≥ 4 |V(G)| + 1`.
+3. If `G` is persistent, then `G ∨ K_j` is persistent for all `j ≥ 8`.
 
 *Proof.* The second part of 1 is 20.2. For the other parts let `Ψ` be a selector for `G` at level `3` (16.1). Let
 `f` have the image `T ⊆ S = {s_0 < s_1 < s_2 < s_3}`, and let `c = Ψ(f) ∈ T`. The code of `(f, S)` is the colour `c`, or
@@ -982,7 +984,7 @@ one of its values. Let `α(f, S) ∈ {0, 1, 2, 3}` be the position of this value
 
 2. `q ≤ 4(|V| - 1)` by 22.2. ∎
 
-For example `K(2k + 3, k) ∨ K_j` is compatible for all `j ≥ 4 C(2k + 3, k) + 1`. This improves the
+For example `K(2k + 3, k) ∨ K_j` is persistent for all `j ≥ 4 C(2k + 3, k) + 1`. This improves the
 exponential bound of 17.3.
 
 *Remark (computer search, not a formal proof).* The table was found by a SAT solver. No code with seven symbols
@@ -990,12 +992,12 @@ depends only on the positions of `T`, `c` and `x` in `S`. Codes which depend on 
 fixed `4`-colourings of all `K_{S'}^G` with `T ⊆ S'`, do not exist for `j = 1`. So this method does not
 prove the cone conjecture for `χ = 5`. For `2 ≤ j ≤ 7` we do not know whether there are such codes.
 
-**22.7 Corollary (not found).** There is a compatible finite graph `G` which has no selector at level `χ(G) - 1`.
+**22.7 Corollary (not found).** There is a persistent finite graph `G` which has no selector at level `χ(G) - 1`.
 
 *Proof.* Take `G₀ ∨ K_j` with `G₀` as in 21.3 and `j = 64 |V(G₀)|³`. ∎
 
-So selectors are sufficient but not necessary for compatibility, and the cone conjecture cannot be proved
-by showing that compatible graphs have selectors.
+So selectors are sufficient but not necessary for persistence, and the cone conjecture cannot be proved
+by showing that persistent graphs have selectors.
 
 ## 23. Four vertices with a common neighbour
 
@@ -1030,8 +1032,8 @@ both maps avoid `f(Q) ∪ {c}`: for `g` this is co-properness. So on `U` they ha
 `f|_U` has a lift, so has `g|_U`, and the medians differ. Otherwise `f(V) = g(V) = S` by (b), and the fixed colouring of
 `K_S^G` separates them. ∎
 
-**23.2 Corollary (not found).** Let `χ(G) = m + 5`, and let `G` have a shared `m`-hub. Then `G ∨ K_j` is compatible iff
-`χ(K_{m+4}^G) ≤ m + 4 + j`. If `G` is compatible, then so are all `G ∨ K_j` and the joins with robust graphs.
+**23.2 Corollary (not found).** Let `χ(G) = m + 5`, and let `G` have a shared `m`-hub. Then `G ∨ K_j` is persistent iff
+`χ(K_{m+4}^G) ≤ m + 4 + j`. If `G` is persistent, then so are all `G ∨ K_j` and the joins with robust graphs.
 
 **23.3 Example.** Let `D` be a `5`-cycle together with a new vertex `x_b` for each vertex `b` of the cycle, adjacent to the other
 four vertices of the cycle. Any four vertices of the cycle have a common neighbour. All neighbourhoods are bipartite: the
@@ -1041,14 +1043,14 @@ shared `0`-hub, but contains no odd wheel. If `G` contains `D` as an induced sub
 The condition needs triangles: two adjacent vertices of `U` have a common neighbour. So 23.2 says nothing about triangle-free
 graphs.
 
-**23.4 Corollary (not found).** If a compatible graph `G` with `χ(G) = 5` has an incompatible cone `G ∨ K_j`, then `j ≤ 7`, and `G`
+**23.4 Corollary (not found).** If a persistent graph `G` with `χ(G) = 5` has a nonpersistent cone `G ∨ K_j`, then `j ≤ 7`, and `G`
 contains no connected non-bipartite induced subgraph in which any four vertices have a common neighbour in `G`. In particular
 all neighbourhoods in `G` are bipartite.
 
 *Proof.* 22.6 and 23.2. If the neighbourhood of `x` is not bipartite, take a non-bipartite component of it. ∎
 
-**23.5 Theorem (not found).** Let `G` be compatible with `χ(G) = m + 5`, and `N = m + 4 + j`. Let `H` be finite with `χ(H) > N`, and
-let `φ : G ∨ K_j → K_N^H` be a homomorphism, so that `H` shows that `G ∨ K_j` is incompatible. Then the common neighbourhood in
+**23.5 Theorem (not found).** Let `G` be persistent with `χ(G) = m + 5`, and `N = m + 4 + j`. Let `H` be finite with `χ(H) > N`, and
+let `φ : G ∨ K_j → K_N^H` be a homomorphism, so that `H` shows that `G ∨ K_j` is nonpersistent. Then the common neighbourhood in
 `K_N^H` of the images of the `j` cone vertices has no shared `m`-hub.
 
 *Proof.* Let `D` be the graph induced on this common neighbourhood. Restriction to `G` is a homomorphism
@@ -1063,7 +1065,7 @@ contained an odd wheel, then the cone conjecture would hold for `χ = 5`. We do 
 ## 24. The number of vertices and edges
 
 Every graph with `χ(G) = k` has at least `k` vertices and at least `k(k-1)/2` edges. We show that graphs which are close to
-these bounds are compatible, and so are graphs with very many edges. Proofs of 24.1–24.3 are in
+these bounds are persistent, and so are graphs with very many edges. Proofs of 24.1–24.3 are in
 [GraphCity](../graph_city/GraphCity/Coloring/CliqueJoin.lean).
 
 **24.1 König's theorem (Kőnig 1931).** Let `r` be a relation between finite sets `A` and `B`. There are `T ⊆ A` and `R ⊆ B` such that no
@@ -1093,7 +1095,7 @@ colour of its partner in `Q`. This is a proper colouring of `G`. The other inequ
 to `u`. Sum the degrees. ∎
 
 **24.4 Theorem, a better bound for the cones (not found).** Let `χ(G) = n + 1`, `w = |V(G)|` and `n + j < 2^L`. If `w(w + n)L ≤ j`,
-then `G ∨ K_j` is compatible.
+then `G ∨ K_j` is persistent.
 
 This improves 22.3 from `w³` to about `w² log w`. The proof is in [GraphCity](../graph_city/GraphCity/Coloring/ConeOrder.lean).
 
@@ -1116,30 +1118,30 @@ is the largest element of `B(u) ∪ {f(u)}` with probability at least `1/|D|`.
 `(f, S)`. These are the codes. ∎
 
 **24.5 Theorem, few vertices (not found).** Let `χ(G) = k ≤ 2^L`.
-1. If `17 (|V(G)| - k)² L ≤ k`, then `G` is compatible. So `|V(G)| ≤ k + √(k / (17⌈log₂ k⌉))` is sufficient.
-2. If `|V(G)| ≤ k + 2`, then `G` is compatible, for every `k`.
+1. If `17 (|V(G)| - k)² L ≤ k`, then `G` is persistent. So `|V(G)| ≤ k + √(k / (17⌈log₂ k⌉))` is sufficient.
+2. If `|V(G)| ≤ k + 2`, then `G` is persistent, for every `k`.
 
 *Proof.* Let `p = |V(G)| - k`, and take `Q`, `W` from 24.2. Then `G[W] ∨ K_{|Q|}` is a subgraph of `G` with chromatic number `k`. By 2.4 it is
-enough that it is compatible. We have `|W| ≤ 3p` and `χ(G[W]) = k - |Q| ≤ 2p`. By 24.4 it is compatible if
+enough that it is persistent. We have `|W| ≤ 3p` and `χ(G[W]) = k - |Q| ≤ 2p`. By 24.4 it is persistent if
 `3p(3p + 2p)L ≤ |Q|`, and this holds if `15p²L ≤ k - 2p`. This gives 1. For 2 we may assume `k ≥ 5`, by 3.1. Now `χ(G[W]) ≤ 4`. Move
-`4 - χ(G[W])` vertices from `Q` to `W`. Then `χ(G[W]) = 4`, and `G[W] ∨ K_{k-4}` is compatible by 8.4. ∎
+`4 - χ(G[W])` vertices from `Q` to `W`. Then `χ(G[W]) = 4`, and `G[W] ∨ K_{k-4}` is persistent by 8.4. ∎
 
 Part 2 is weaker than 9.1, but it does not use the classification of small critical graphs, and it is formalized.
 
 **24.6 Theorem, few edges (not found).** Let `χ(G) = n + 1 ≤ 2^L`.
-1. If `17 (2|E(G)| - n(n+1))² L ≤ (n+1) n²`, then `G` is compatible. So
+1. If `17 (2|E(G)| - n(n+1))² L ≤ (n+1) n²`, then `G` is persistent. So
    `|E(G)| ≤ n(n+1)/2 + n √((n+1) / (68⌈log₂(n+1)⌉))` is sufficient.
-2. If `2|E(G)| < n(n+4)`, then `G` is compatible, for every `n`.
+2. If `2|E(G)| < n(n+4)`, then `G` is persistent, for every `n`.
 
 *Proof.* Let `2|E(G)| < n(n + p + 2)`. By 24.3 there is `U` with `χ(G[U]) = n + 1` and `|U| ≤ n + 1 + p`. By 2.4 it is enough that `G[U]` is
-compatible. Apply 24.5, with `p = ⌊(2|E(G)| - n(n+1))/n⌋` for 1, and `p = 2` for 2. ∎
+persistent. Apply 24.5, with `p = ⌊(2|E(G)| - n(n+1))/n⌋` for 1, and `p = 2` for 2. ∎
 
 There is no condition on the number of vertices here: `G` may be large and sparse.
 
 **24.7 Remark (not formalized).** For `k`-critical graphs with `k + p` vertices, `2 ≤ p ≤ k - 1`, Gallai (1963) proved
 `|E| ≥ k(k-1)/2 + pk - p(p+1)/2 - 1`. We know this bound only from later papers which quote it. It increases with `p`. Together with 9.1 it gives:
-if `χ(G) = k ≥ 5` and `|E(G)| < k(k-1)/2 + 4k - 11`, then `G` is compatible. For example every `5`-chromatic graph with at most `18` edges
-is compatible. (A critical subgraph with `p ≤ 3` is compatible by 9.1. For `4 ≤ p ≤ k - 1` it has at least
+if `χ(G) = k ≥ 5` and `|E(G)| < k(k-1)/2 + 4k - 11`, then `G` is persistent. For example every `5`-chromatic graph with at most `18` edges
+is persistent. (A critical subgraph with `p ≤ 3` is persistent by 9.1. For `4 ≤ p ≤ k - 1` it has at least
 `k(k-1)/2 + 4k - 11` edges by Gallai's bound, and for `p ≥ k` at least `(k-1)(k+p)/2 ≥ k(k-1)`, which is more.) The same bound
 improves the constant in 24.6 by a factor of about `2`.
 
@@ -1173,14 +1175,14 @@ with `j` if `v` has a neighbour `u` with `α(u) = i`, and with `i` otherwise. Co
 wideness is needed: if both have the colour `x_{ib}`, there is a walk of length `2 + 1 + 2` between two vertices of colour `(i, b)`. ∎
 
 **24.10 Theorem (general numbers which are not sufficient).** Formalized in
-[`ExplicitIncompatible.lean`](../HedetniemiCompatible/ExplicitIncompatible.lean).
-1. Let `k + 1 ≤ n`, `n + k + 1 ≤ c` and `c + 1 + j ≤ nk`. Then `H(n, k, c) ∨ K_j` is incompatible. It has chromatic number `χ = c + 1 + j` and
+[`ExplicitNonpersistent.lean`](../HedetniemiCompatible/ExplicitNonpersistent.lean).
+1. Let `k + 1 ≤ n`, `n + k + 1 ≤ c` and `c + 1 + j ≤ nk`. Then `H(n, k, c) ∨ K_j` is nonpersistent. It has chromatic number `χ = c + 1 + j` and
    `χ + 2n(k + 1)` vertices.
-2. For `2m + 3 ≤ χ ≤ m(m + 1)` there is an incompatible graph with chromatic number `χ`, exactly `χ + 2(m + 1)²` vertices, and
+2. For `2m + 3 ≤ χ ≤ m(m + 1)` there is a nonpersistent graph with chromatic number `χ`, exactly `χ + 2(m + 1)²` vertices, and
    at most `χ²/2 + 2χ(m + 1)² + (m + 1)³` edges.
-3. For every `χ ≥ 9` there is an incompatible graph with chromatic number `χ`, at most `χ + 2(√χ + 2)²` vertices and at most
+3. For every `χ ≥ 9` there is a nonpersistent graph with chromatic number `χ`, at most `χ + 2(√χ + 2)²` vertices and at most
    `(5/2)χ² + 11χ(√χ + 2)` edges. (Here `√χ` can be replaced by `⌊√χ⌋`.)
-4. For every `χ ≥ 9`, every `N ≥ χ + 2(√χ + 2)²` and every `E ≥ (5/2)χ² + 11χ(√χ + 2)` there are incompatible graphs with chromatic number `χ`
+4. For every `χ ≥ 9`, every `N ≥ χ + 2(√χ + 2)²` and every `E ≥ (5/2)χ² + 11χ(√χ + 2)` there are nonpersistent graphs with chromatic number `χ`
    and exactly `N` vertices, and with chromatic number `χ` and exactly `E` edges.
 
 *Proof.* 1. Take `G` from 24.8 with `t = nk` and `ℓ = 5`. By 24.9 `χ(G × H) ≤ c`. With one new colour for each cone vertex we get
@@ -1191,20 +1193,20 @@ wideness is needed: if both have the colour `x_{ib}`, there is a walk of length 
 
 3. Take `m = ⌊√χ⌋ + 1` in 2. (For `χ = 9, 10` take `m = 3`.)
 
-4. If `G` is incompatible and `R → G`, then the disjoint union `G ⊔ R` is incompatible with the same chromatic number, by 2.4 for
+4. If `G` is nonpersistent and `R → G`, then the disjoint union `G ⊔ R` is nonpersistent with the same chromatic number, by 2.4 for
 `G ⊔ R → G`. Take `R` without edges, or a star. ∎
 
 So the extremal graphs are about `3χ` vertices and `(5/2)χ²` edges large, and beyond these numbers no count of vertices or of edges is
 sufficient.
 
 **24.11 Theorem (from the note, 5.5).** There is `C` such that for all large `n` some critical graph with `χ(G) = n + 1` and at most `C n` vertices is
-incompatible, even in the pinned sense of Section 13.
+nonpersistent, even in the pinned sense of Section 13.
 
 *Proof.* The graph in 13.3 is a subgraph of `F[K_q]` with a fixed graph `F` and `q = ⌊n/5⌋ + 1 ≤ n`. So it has at most `|V(F)| n` vertices. ∎
 
-For incompatibility alone 24.10 is stronger.
+For nonpersistence alone 24.10 is stronger.
 
-**24.12 The gap.** Let `e(k)` be the largest number such that all graphs with `χ(G) = k` and at most `e(k)` edges are compatible, and define
+**24.12 The gap.** Let `e(k)` be the largest number such that all graphs with `χ(G) = k` and at most `e(k)` edges are persistent, and define
 `v(k)` in the same way for vertices. By 24.10 these numbers exist for
 all `k ≥ 9`. For large `k`
 
@@ -1222,24 +1224,24 @@ So the colours near the class `(i, b)` are determined, and for `k ≥ 2` a verte
 different colours at some vertex of `G` which is near a class of `i` and a class of `i'`.
 
 **24.13 Theorem, few missing edges (not found).** If `m` pairs of vertices of `G` are not adjacent, `|V(G)| ≤ 2^L` and `10m²L ≤ |V(G)|`, then `G`
-is compatible.
+is persistent.
 
 *Proof.* Let `W` be the set of the vertices with a nonneighbour, so `|W| ≤ 2m`. The other vertices form a clique `Q` which is completely joined to `W`, and
 `χ(G[W]) ≤ |W|`. So `|W| · 2|W| · L ≤ 8m²L ≤ |V(G)| - 2m ≤ |Q|`. Use 24.4 for `G[W] ∨ K_{|Q|} → G`, and 2.4. ∎
 
 **24.14 Theorem, many edges (a direct consequence of Turán 1941).** If `χ(G) = n + 1` and `G` has more edges than the Turán graph
-`T_n(N)`, `N = |V(G)|`, then `G` is compatible. In particular `2n |E(G)| > (n-1) N^2` is sufficient.
+`T_n(N)`, `N = |V(G)|`, then `G` is persistent. In particular `2n |E(G)| > (n-1) N^2` is sufficient.
 
 *Proof.* By Turán's theorem `G` contains `K_{n+1}`. ∎
 
 **24.15 Remark (not formalized).** Brouwer (1981) showed that a `K_{n+1}`-free graph with `N ≥ 2n + 1` vertices and at least
-`|E(T_n(N))| - ⌊N/n⌋ + 2` edges is `n`-colourable. So this number of edges is sufficient too. For fixed `n` for which there is an incompatible `F` with
-`χ(F) = n + 1`, the term `⌊N/n⌋` has the right order: the disjoint union of `F` and `T_n(N - |V(F)|)` is incompatible, has
+`|E(T_n(N))| - ⌊N/n⌋ + 2` edges is `n`-colourable. So this number of edges is sufficient too. For fixed `n` for which there is a nonpersistent `F` with
+`χ(F) = n + 1`, the term `⌊N/n⌋` has the right order: the disjoint union of `F` and `T_n(N - |V(F)|)` is nonpersistent, has
 chromatic number `n + 1`, and has at least `|E(T_n(N))| - |V(F)| N` edges.
 
 ## 25. Other graph parameters
 
-We compare compatibility with parameters which were not used above. The results are formalized in
+We compare persistence with parameters which were not used above. The results are formalized in
 [`Parameters.lean`](../HedetniemiCompatible/Parameters.lean), except where we say otherwise. We did not find them in the literature.
 
 | Parameter | Sufficient | Not sufficient |
@@ -1253,26 +1255,26 @@ We compare compatibility with parameters which were not used above. The results 
 | tree-width | open for `χ - 1` and `χ` | `χ + 1` (25.11) |
 
 **25.1 Theorem, minimum degree (a direct consequence of Andrásfai–Erdős–Sós 1974).** Let `χ(G) = n + 1` and `N = |V(G)|`. If
-`δ(G) > (3n - 4)/(3n - 1) · N`, then `G` is compatible.
+`δ(G) > (3n - 4)/(3n - 1) · N`, then `G` is persistent.
 
 *Proof.* A `K_{n+1}`-free graph with this minimum degree is `n`-colourable. So `G` contains `K_{n+1}`. ∎
 
 **25.2 Remark (not formalized).** Put `ρ(G) = N/(N - δ(G))`. So `ρ > χ - 4/3` is sufficient. On the other hand, for each `χ ≥ 8` there are
-incompatible graphs with `ρ ≥ χ - 2√χ - C`. *Proof.* Let `G = H(n, k, c) ∨ K_j` as in 24.10, with `c = n + k + 1`. Replace each vertex by an independent set. The new
-graph maps to `G` and contains it, so it is incompatible with the same chromatic number, by 2.4. Take sets of size `x` for the vertices `z_a`, of
+nonpersistent graphs with `ρ ≥ χ - 2√χ - C`. *Proof.* Let `G = H(n, k, c) ∨ K_j` as in 24.10, with `c = n + k + 1`. Replace each vertex by an independent set. The new
+graph maps to `G` and contains it, so it is nonpersistent with the same chromatic number, by 2.4. Take sets of size `x` for the vertices `z_a`, of
 size `nx` for the cone vertices, and of size `1` for the others. The number of vertices which are not adjacent to a given vertex is at most
 `nx + |V(G)|`, and `N ≥ cx + jnx`. For `x → ∞` we get `ρ → j + c/n > χ - n - k - 1`. We may take `n` and `k` close to `√χ`. ∎
 
 **25.3 Theorem, sparse subgraphs.** Let `χ(G) = n + 1 ≤ 2^L`. Suppose that `2|E(G[U])| ≤ a|U| + b` for each set `U` with more than `n` vertices. If
-`b < (n - a)(n + p + 2)` and `15p²L + 2p ≤ n + 1`, then `G` is compatible.
+`b < (n - a)(n + p + 2)` and `15p²L + 2p ≤ n + 1`, then `G` is persistent.
 
 *Proof.* There is a set `U` with `χ(G[U]) = n + 1` such that each vertex of `G[U]` has degree at least `n` (see 24.3). So `n|U| ≤ a|U| + b`, and
 `|U| ≤ n + 1 + p`. Now use 24.5 for `G[U]`, and 2.4. ∎
 
 **25.4 Theorem, graphs on surfaces.** Let `h` be the Heawood number of a surface, that is, the largest chromatic number which Heawood's bound allows. Let `G`
-be a graph on this surface, `χ(G) = h - q ≤ 2^L`. If `60(q + 1)²L + 4(q + 1) ≤ χ(G)`, then `G` is compatible.
+be a graph on this surface, `χ(G) = h - q ≤ 2^L`. If `60(q + 1)²L + 4(q + 1) ≤ χ(G)`, then `G` is persistent.
 
-So for some constant `c > 0`, all graphs on the surface with `χ(G) ≥ h - c √(h / log h)` are compatible, if `h` is large. For `q = 0` this is clear: if the surface is not the
+So for some constant `c > 0`, all graphs on the surface with `χ(G) ≥ h - c √(h / log h)` are persistent, if `h` is large. For `q = 0` this is clear: if the surface is not the
 sphere, a graph with `χ(G) = h` contains `K_h` (Dirac 1952, Albertson–Hutchinson 1979).
 
 *Proof.* Let `g` be the Euler genus. By Euler's formula a graph with `N ≥ 3` vertices on the surface has at most `3N + 3g - 6` edges. By the definition of
@@ -1285,7 +1287,7 @@ In Lean the surface is replaced by the inequality for the numbers of edges, whic
 24.10 are on surfaces with `g ≤ (5/2 + o(1))χ²`, and `h = (√6 + o(1))√g ≤ (√15 + o(1))χ`.
 
 **25.6 Theorem, maximum degree (from Molloy–Reed 2014; not formalized).** There is `Δ₀` such that the following holds for all `G` with maximum degree
-`Δ ≥ Δ₀`. If `χ(G) = k` and `17(Δ + 1 - k)²⌈log₂ k⌉ ≤ k`, then `G` is compatible.
+`Δ ≥ Δ₀`. If `χ(G) = k` and `17(Δ + 1 - k)²⌈log₂ k⌉ ≤ k`, then `G` is persistent.
 
 *Proof.* Let `r` be the largest integer with `(r + 1)(r + 2) ≤ Δ`. Molloy and Reed proved: if `Δ` is large, `c ≥ Δ - r + 1` and `χ(G) > c`, then there is a vertex
 `v` such that `v` and its neighbours induce a graph which is not `c`-colourable. Apply this with `c = k - 1`. The condition holds for large `Δ`, since
@@ -1309,11 +1311,11 @@ most `l`. ∎
 `A × [m]`, and give `(x, (a, s))` the colour `(-a + x, s)`. If `(y, (b, s))` has the same colour, then `x = a + z` and `y = b + z` for some `z`. So `x`, `y` are not adjacent, and
 `x = y` only if `a = b`. 3. Count the pairs `v ∈ I` by weight. ∎
 
-**25.9 Theorem (vertex-transitive incompatible graphs).** There are incompatible Cayley graphs `G` with arbitrarily large chromatic number for which
+**25.9 Theorem (vertex-transitive nonpersistent graphs).** There are nonpersistent Cayley graphs `G` with arbitrarily large chromatic number for which
 `χ(G) = |V(G)|/α(G)`.
 
 *Proof.* Take a graph `F` without cycles of length at most 5 in which each independent set has less than `1/5` of the vertices (Erdős 1959). By 25.7 and 25.8 `C = C(F)` has no closed walk of
-length 5, and `5α < |Γ|`. Let `G = C[K_{αm}]`. So `χ(G) = |Γ|m = |V(G)|/α(G)`. For large `m` we have `|Γ|m - 1 ≥ 4αm + 2|Γ| + 2`. So `G` is incompatible by 13.1. ∎
+length 5, and `5α < |Γ|`. Let `G = C[K_{αm}]`. So `χ(G) = |Γ|m = |V(G)|/α(G)`. For large `m` we have `|Γ|m - 1 ≥ 4αm + 2|Γ| + 2`. So `G` is nonpersistent by 13.1. ∎
 
 The fractional chromatic number `χ_f`, the circular chromatic number `χ_c` and the local chromatic number `ψ` satisfy `|V(G)|/α(G) ≤ χ_f ≤ χ_c ≤ χ` and `χ_f ≤ ψ ≤ χ` (for `ψ` see
 Körner–Pilotto–Simonyi 2005). So all of them are equal to `χ` for these graphs. Lean contains the statement for `χ_f`. For comparison: if
@@ -1321,7 +1323,7 @@ Körner–Pilotto–Simonyi 2005). So all of them are equal to `χ` for these gr
 `χ_f(H) ≤ χ(G × H) < χ(H)`. A stronger example is in 26.7.
 
 **25.10 Theorem, degeneracy.** Let `H` be a finite graph which is not `n`-colourable. Then there is a finite `n`-degenerate graph `G → H` which is not `n`-colourable. So if there is
-an incompatible graph with chromatic number `n + 1`, there is also an `n`-degenerate one.
+a nonpersistent graph with chromatic number `n + 1`, there is also an `n`-degenerate one.
 
 A graph is `n`-degenerate if each subgraph has a vertex of degree at most `n`. Every graph with chromatic number `n + 1` has degeneracy at least `n`. All subgraphs of `n`-degenerate graphs have average degree
 less than `2n`, and arboricity at most `n`.
@@ -1334,7 +1336,7 @@ proper `n`-colouring of `H`. So `L(h) ⊆ M(h)` for some `h`. Choose `S` above `
 which is not in `M(h)`. So `|L(h)|` increases. Hence the minimum of `Σ|L(h)|` over all `n`-colourings increases in each step. It is at most `n|V(H)|`. So after at most `n|V(H)| + 1`
 steps, starting with the empty graph, there is no `n`-colouring. The last statement follows from 2.4. ∎
 
-**25.11 Theorem, tree-width.** For each `χ ≥ 8` there is an incompatible graph with chromatic number `χ` and tree-width at most `χ + 1`.
+**25.11 Theorem, tree-width.** For each `χ ≥ 8` there is a nonpersistent graph with chromatic number `χ` and tree-width at most `χ + 1`.
 
 The tree-width of a graph is always at least `χ - 1`. Mathlib has no tree-width. In Lean we use the equivalent definition by elimination orders: there are an order of the
 vertices and a chordal supergraph such that each vertex has at most `w` later neighbours, and these form a clique.
@@ -1349,7 +1351,7 @@ So the largest clique minor has at most `χ + 2` vertices in these graphs. We do
 
 ## 26. Standard measures of expansion
 
-The condition in 11.1 is not one of the usual measures of expansion. Here we compare compatibility with the usual ones. The results are formalized in
+The condition in 11.1 is not one of the usual measures of expansion. Here we compare persistence with the usual ones. The results are formalized in
 [`ExpansionMeasures.lean`](../HedetniemiCompatible/ExpansionMeasures.lean), except where we say otherwise. We did not find them in the literature.
 
 Let `G` have `N` vertices, no isolated vertices, and `χ = χ(G)`. The random walk on `G` goes from a vertex to a random neighbour. Its eigenvalues are those of the normalised
@@ -1368,9 +1370,9 @@ minimum of `e(S, V∖S)/vol(S)` over the sets with `0 < vol(S) ≤ vol(V)/2`, wh
 So a bound for both ends of the spectrum is needed, and for large `χ` the constant `1/(χ - 2)` is exact. By Hoffman's bound we always have `|λ_N| ≥ 1/(χ - 1)`.
 
 **26.1 Theorem, expansion at the exact threshold.** Let `χ(G) = n + 1`, `n ≥ 1`. Let `μ` be a probability weight with `μ(v) > 0` for all `v`. Suppose that there are no sets `A`, `B` without edges between them such that
-`μ(A) ≥ 1/n` and `μ(B) > 1/n`. Then `G` is compatible.
+`μ(A) ≥ 1/n` and `μ(B) > 1/n`. Then `G` is persistent.
 
-In 11.1 also the pairs with `μ(A) = μ(B) = 1/n` had to be joined. On the other hand, there `μ` may be zero at some vertices. Here this is not possible: let `G` be incompatible and contain `K_n` (13.3), and
+In 11.1 also the pairs with `μ(A) = μ(B) = 1/n` had to be joined. On the other hand, there `μ` may be zero at some vertices. Here this is not possible: let `G` be nonpersistent and contain `K_n` (13.3), and
 let `μ` be uniform on `K_n`.
 
 *Proof* ([GraphCity](../graph_city/GraphCity/Coloring/TouchingSharp.lean)). We colour `K_n^G`. If some colour class of `f : V(G) → [n]` has weight more than `1/n`, give `f` this colour. Otherwise all
@@ -1378,14 +1380,14 @@ classes have weight exactly `1/n`. Call `f` balanced in this case. Let `f ~ g` i
 too, and if neither is, they have different colours. Let `f` be balanced. The set `B` of the vertices without neighbours in `f⁻¹(c)` has weight at most `1/n`. It contains `g⁻¹(c)`, which has weight `1/n`. As `μ > 0`, we have
 `g⁻¹(c) = B`. So `g` is determined by `f`, and the balanced maps induce a matching. It can be coloured with two colours. (For `n = 1` there is only one map.) ∎
 
-**26.2 Corollary, vertex expansion.** Let `χ(G) = n + 1`. Then `G` is compatible if one of the following is true.
+**26.2 Corollary, vertex expansion.** Let `χ(G) = n + 1`. Then `G` is persistent if one of the following is true.
 1. `|N_G(A)| ≥ (1 - 1/n) N` for each set `A` with at least `N/n` vertices.
 2. `|N_G(A)| ≥ (n - 1)|A|` for each set `A` with exactly `⌈N/n⌉` vertices.
 
 *Proof.* 1. If there is no edge between `A` and `B` and `|A| ≥ N/n`, then `|B| ≤ N - |N_G(A)| ≤ N/n`. Use 26.1 with uniform `μ`. 2. Let `|A| ≥ N/n`, and take `A' ⊆ A` with `⌈N/n⌉` vertices. Then
 `|N_G(A)| ≥ (n - 1)|A'| ≥ (n - 1)N/n`. Use 1. ∎
 
-**26.3 Theorem, spectral gap.** Let `χ(G) ≥ 3`. If `|λ_i| ≤ 1/(χ(G) - 2)` for all `i ≥ 2`, then `G` is compatible. In particular this holds if `G` is `d`-regular and all eigenvalues of `A`, except one
+**26.3 Theorem, spectral gap.** Let `χ(G) ≥ 3`. If `|λ_i| ≤ 1/(χ(G) - 2)` for all `i ≥ 2`, then `G` is persistent. In particular this holds if `G` is `d`-regular and all eigenvalues of `A`, except one
 copy of `d`, have absolute value at most `d/(χ(G) - 2)`.
 
 More generally, we may take any symmetric matrix `W` with `W(u, v) = 0` for non-adjacent `u`, `v` and with positive row sums, in place of `A`.
@@ -1395,7 +1397,7 @@ This improves 11.2: the graph need not be regular, and equality is allowed.
 *Proof.* Let `n = χ(G) - 1`, `λ = 1/(n - 1)` and `μ = vol/vol(V)`. By the expander mixing lemma for the normalised matrix ([GraphCity](../graph_city/GraphCity/Spectral/WalkMixing.lean); see Chung 1997) sets `A`, `B` with weights `α`, `β` and no edge
 between them satisfy `αβ ≤ λ √(α(1-α)β(1-β))`. So `α/(1-α) · β/(1-β) ≤ 1/(n-1)²`. If `α ≥ 1/n`, then `α/(1-α) ≥ 1/(n-1)`, so `β/(1-β) ≤ 1/(n-1)` and `β ≤ 1/n`. Use 26.1. ∎
 
-**26.4 Corollary, bijumbled graphs** (Thomason 1987; see Krivelevich–Sudakov 2006). Let `χ(G) = n + 1` and `p > 0`. Suppose that `|e(A, B) - p|A||B|| ≤ β √(|A||B|)` for all sets `A`, `B` of vertices. If `nβ ≤ pN`, then `G` is compatible.
+**26.4 Corollary, bijumbled graphs** (Thomason 1987; see Krivelevich–Sudakov 2006). Let `χ(G) = n + 1` and `p > 0`. Suppose that `|e(A, B) - p|A||B|| ≤ β √(|A||B|)` for all sets `A`, `B` of vertices. If `nβ ≤ pN`, then `G` is persistent.
 
 *Proof.* If `e(A, B) = 0`, then `p √(|A||B|) ≤ β ≤ pN/n`. So `|A| ≥ N/n` and `|B| > N/n` is impossible. Use 26.1. ∎
 
@@ -1413,18 +1415,18 @@ the smallest value of `t`, which is less than `t(x)`. By induction on `t(x)` we 
 
 2. At most `|H|M^{T-1}` vertices are not above `K`, and `N ≥ nM^T`. So for large `M` such a set has vertices above two different vertices of `K`. Hence two such sets have vertices above different vertices of `K`, which are adjacent. ∎
 
-**26.6 Theorem, the bounds are sharp.** For all large `χ` and all `ε > 0` there is an incompatible graph `G` with `χ(G) = χ` such that
+**26.6 Theorem, the bounds are sharp.** For all large `χ` and all `ε > 0` there is a nonpersistent graph `G` with `χ(G) = χ` such that
 1. each `λ_i`, `i ≥ 2`, is within `ε` of `0` or of `-1/(χ - 2)`; so `|λ_i| ≤ 1/(χ - 2) + ε`, and `λ₂ ≤ ε`;
 2. the conductance is at least `(1 - ε)/2`;
 3. any two sets with at least `(1/(χ - 1) + ε)N` vertices are joined by an edge; so `|N_G(A)| > (1 - 1/(χ - 1) - ε)N` for each such set `A`.
 
-*Proof.* Let `n = χ - 1`. By 13.3 there is an incompatible critical graph `H` with `χ(H) = n + 1` which contains `K_n`. Critical graphs are connected. Take `G` from 26.5. The projection `G → H` and an embedding `H → G` show that `χ(G) = χ(H)`, and
-that `G` is incompatible, by 2.4. This gives 1 and 3. For 2, let `S` have the weight `σ ≤ 1/2`. By the one-sided mixing lemma `e(S, V∖S) ≥ (1 - λ₂)(1 - σ) vol(S) ≥ (1 - ε)/2 · vol(S)`. This is the easy
+*Proof.* Let `n = χ - 1`. By 13.3 there is a nonpersistent critical graph `H` with `χ(H) = n + 1` which contains `K_n`. Critical graphs are connected. Take `G` from 26.5. The projection `G → H` and an embedding `H → G` show that `χ(G) = χ(H)`, and
+that `G` is nonpersistent, by 2.4. This gives 1 and 3. For 2, let `S` have the weight `σ ≤ 1/2`. By the one-sided mixing lemma `e(S, V∖S) ≥ (1 - λ₂)(1 - σ) vol(S) ≥ (1 - ε)/2 · vol(S)`. This is the easy
 part of Cheeger's inequality. ∎
 
 These graphs are not regular. We do not know whether `d/(χ - 2)` is the exact constant for regular graphs.
 
-**26.7 Theorem, the least eigenvalue is not sufficient.** There are vertex-transitive incompatible graphs `G` with arbitrarily large `χ(G)` which have a symmetric nonnegative weight on the edges with all row sums equal to
+**26.7 Theorem, the least eigenvalue is not sufficient.** There are vertex-transitive nonpersistent graphs `G` with arbitrarily large `χ(G)` which have a symmetric nonnegative weight on the edges with all row sums equal to
 `χ(G) - 1` and least eigenvalue `-1`.
 
 So Hoffman's bound `1 - λ_max/λ_min` for this weighted adjacency matrix is equal to `χ(G)`. This is the largest possible value.
@@ -1439,14 +1441,14 @@ between `(a, i)` and `(a + s_k, j)` weight `1/D` for each `k`. The row sums are 
 `|Γ| · (Σ f² + Σ w(u, v)f(u)f(v)) = Σ_ψ (Σ_i Y_i(ψ)² + c_ψ Σ_{i ≠ j} Y_i(ψ)Y_j(ψ))`, where `c_ψ = (1/D) Σ_k ψ(s_k) ∈ [-1/(r-1), 1]`.
 
 The sum over `i ≠ j` is at least `-Σ Y_i²` and at most `(r - 1) Σ Y_i²`. So all terms on the right are nonnegative, and the least eigenvalue is at least `-1`. By Hoffman's bound `χ(G) = rq`. For `q ≥ 2|V(F)| + 3` we have
-`rq - 1 ≥ 4q + 2|V(F)| + 2`, and `G` is incompatible by 13.1. ∎
+`rq - 1 ≥ 4q + 2|V(F)| + 2`, and `G` is nonpersistent by 13.1. ∎
 
 Let `χ_vec` be the vector chromatic number of Karger, Motwani and Sudan, and let `ϑ̄` be Lovász's function `ϑ` of the complement. We have `χ_vec ≤ ϑ̄ ≤ χ_f ≤ χ_c ≤ χ`. In 26.7 all of them are equal to `χ`. This is stronger than 25.9. In Lean we
 prove it for `χ_vec`. For comparison: `ϑ̄(G × H) = min(ϑ̄(G), ϑ̄(H))` (Godsil–Roberson–Šámal–Severini 2016), and the same holds for `χ_vec`
 (Godsil–Roberson–Rooney–Šámal–Varvitsiotis 2020). So if `χ(G × H) < min(χ(G), χ(H))` for such a graph `G`, then
 `ϑ̄(H) ≤ χ(G × H) < χ(H)`.
 
-**26.8 Remark (not formalized).** If `λ₂ ≤ 0`, then `G` is compatible: by a theorem of Smith (1970) a graph without isolated vertices whose adjacency matrix has only one positive eigenvalue is complete multipartite. So it contains
+**26.8 Remark (not formalized).** If `λ₂ ≤ 0`, then `G` is persistent: by a theorem of Smith (1970) a graph without isolated vertices whose adjacency matrix has only one positive eigenvalue is complete multipartite. So it contains
 `K_χ`. (The matrices `A` and `D^{-1/2}AD^{-1/2}` have the same number of positive eigenvalues.) By 26.6 no bound `ε > 0` is sufficient.
 
 ## 27. Results from the notes in `elazarg/fresh`
@@ -1464,45 +1466,45 @@ We do not formalize the computer search in Section 8 of N, and the algorithms an
 | 27.2 | Joins with a partial selector (N 2) | [`Joins.lean`](../HedetniemiCompatible/Joins.lean) | selectors at any level instead of `χ = 4` |
 | 27.3 | Walks of length 5 and 7, local obstruction (N 5, 6) | [`Obstructions.lean`](../HedetniemiCompatible/Obstructions.lean) | |
 | 27.4 | Replacing vertices by sets, large girth (N 4) | [`Obstructions.lean`](../HedetniemiCompatible/Obstructions.lean) | |
-| 27.5 | Compatible graphs without compatible critical subgraphs (N 1) | [`CriticalSubgraphs.lean`](../HedetniemiCompatible/CriticalSubgraphs.lean) | every incompatible graph gives an example |
+| 27.5 | Persistent graphs without persistent critical subgraphs (N 1) | [`CriticalSubgraphs.lean`](../HedetniemiCompatible/CriticalSubgraphs.lean) | every nonpersistent graph gives an example |
 | 27.6 | Random graphs of large girth (N 4) | [`RandomGraphs.lean`](../HedetniemiCompatible/RandomGraphs.lean) | explicit constants |
 | 27.7 | Criterion with `q` linear orders (C 2) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | |
 | 27.8 | Criterion with trees (C 1) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | the tree need not be reduced |
 | 27.9 | Partners with at most `b^n` vertices, `b < q` (C 3) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | smaller `b` |
 | 27.10 | Subgraphs of `K(m, 2)` (C 5) | [`KneserDeletions.lean`](../HedetniemiCompatible/KneserDeletions.lean) | no case check for small `m`; touching family |
-| 27.11 | Small tests do not detect compatibility (C 4) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | any `X` with `χ(X) ≥ 5`; not connected or regular |
+| 27.11 | Small tests do not detect persistence (C 4) | [`Classification.lean`](../HedetniemiCompatible/Classification.lean) | any `X` with `χ(X) ≥ 5`; not connected or regular |
 
-In this section `χ(G) = n + 1` or `χ(G) = q + 1`. We say that `G` is *persistent at `q`* if `χ(G × H) > q` for all finite `H` with `χ(H) > q`. By 2.2 `G` is compatible iff it is persistent at
+In this section `χ(G) = n + 1` or `χ(G) = q + 1`. We say that `G` is *persistent at `q`* if `χ(G × H) > q` for all finite `H` with `χ(H) > q`. By 2.2 `G` is persistent iff it is persistent at
 `χ(G) - 1`. The advantage of this notion is that it passes from `G` to `G'` if `G → G'`, without a condition on `χ(G')`.
 
 **27.1 Reduction to lists.** Let `χ(G) = n + 1` and let `T` be frozen (Section 7), for example the set of all vertices in `n`-cliques.
-1. `G` is compatible iff for every `d : T → [n]` the maps `f` which extend `d`, and for which no edge that meets `T` is monochromatic, induce an `n`-colourable subgraph of `K_n^G`.
-2. For a proper colouring `d` of `G[T]` let `L_d(x)` be the set of the colours which `d` does not use on the neighbours of `x` in `T`. Then `G` is compatible if for each `d` each component `C` of `G - T` satisfies one of the
+1. `G` is persistent iff for every `d : T → [n]` the maps `f` which extend `d`, and for which no edge that meets `T` is monochromatic, induce an `n`-colourable subgraph of `K_n^G`.
+2. For a proper colouring `d` of `G[T]` let `L_d(x)` be the set of the colours which `d` does not use on the neighbours of `x` in `T`. Then `G` is persistent if for each `d` each component `C` of `G - T` satisfies one of the
    following: `C` is bipartite; all `L_d(x)`, `x ∈ C`, have at most two elements; their union has at most three elements; `|L_d(x)| ≥ deg_C(x)` for all `x ∈ C`; or `C` has a family of pairwise touching sets such that each map with values in
    the lists is constant on one of them.
 
-*Proof.* 1. `G` is compatible iff there is no proper `n`-colouring `φ` of any `G × H` with `H` connected and `χ(H) > n`. In such a colouring the vertices over `T` have fixed colours `d`. So all maps `φ(·, h)` are in the set for `d`, and
+*Proof.* 1. `G` is persistent iff there is no proper `n`-colouring `φ` of any `G × H` with `H` connected and `χ(H) > n`. In such a colouring the vertices over `T` have fixed colours `d`. So all maps `φ(·, h)` are in the set for `d`, and
 they give a homomorphism from `H` to the subgraph which it induces. 2. `d` is a proper colouring, and `φ(x, h) ∈ L_d(x)` for all `h`. As `χ(G) > n`, `G - T` has no proper colouring from the lists `L_d`, so there is a component `C` which has
 none. But each of the conditions gives such a colouring of `C` from `φ`. If `C` is bipartite, use the values over the two ends of an edge of `H`. If the lists have at most two elements, take a closed walk of odd length in `H`, and for each `x` the more frequent colour of `φ(x, ·)` on it. If two adjacent vertices
 had the same colour, then it would occur over both ends of some step of the walk. If there are at most three colours, use 3.1. For the condition with degrees use the lifting theorem behind 10.1. The last condition is as in 6.2. ∎
 
 **27.2 Joins.** A *partial selector* for `H` at level `b` chooses for some maps `f : V(H) → [N]` a value of `f`, such that co-proper maps never get the same value, and such that of two co-proper maps with at most `b` values in total one gets a
-value. If `G` has a selector (Section 15) at level `a` and `H` has a partial selector at level `b`, then `G ∨ H` has a selector at level `a + b + 1`. So `G ∨ H` is compatible if this holds for `a = χ(G) - 1` and `b = χ(H) - 1`.
+value. If `G` has a selector (Section 15) at level `a` and `H` has a partial selector at level `b`, then `G ∨ H` has a selector at level `a + b + 1`. So `G ∨ H` is persistent if this holds for `a = χ(G) - 1` and `b = χ(H) - 1`.
 
-Robust graphs (6.3) and graphs with a touching family (6.2) have partial selectors. Graphs with `χ = 4` have selectors (Section 16). So `G ∨ H` is compatible if `χ(G) = 4` and `H` satisfies the condition of 11.1, for example.
+Robust graphs (6.3) and graphs with a touching family (6.2) have partial selectors. Graphs with `χ = 4` have selectors (Section 16). So `G ∨ H` is persistent if `χ(G) = 4` and `H` satisfies the condition of 11.1, for example.
 
 *Proof.* Let `F` be a map on `V(G) ∪ V(H)`. If `F(x) = F(y) = c` for some `x ∈ V(G)`, `y ∈ V(H)`, then choose `c`. Otherwise choose the value for `F|H`, if there is one, and the value of the selector for `F|G` if not. Let `F`, `F'` be
 co-proper. If `F` gets a common value `c`, then `F'` does not have the value `c`, since every vertex of `G` is adjacent to `y`, and every vertex of `H` to `x`. So `F'` does not get `c`. In the other case the two maps have
 no common values, on `G` and `H`. If one gets its value from `G` and one from `H`, then the values are different, as `F(x) ≠ F'(y)`. If both get it from `H`, use the partial selector. If both get it from `G`, then `F|H` and `F'|H` have together at least `b + 1` values. None of them
 occurs in `F|G` or `F'|G`. So these two maps have at most `a` values, and the selector gives different ones. ∎
 
-**27.3 Walks and local obstructions.** Let `G` be compatible with `χ(G) = n + 1`.
+**27.3 Walks and local obstructions.** Let `G` be persistent with `χ(G) = n + 1`.
 1. If `n ≥ 5`, then in every colouring with at most `⌊n²/4⌋` colours the ends of some walk of length 5 have the same colour.
 2. If `n ≥ 4`, then in every colouring with at most `n + 1` colours the ends of some walk of length 7 have the same colour.
 3. Let the vertices be divided into `p` classes. For the class `i` let `D_i` be the set of the ends of walks of length 2 which begin in it. Then it is not possible that each `G[D_i]` has a proper colouring with `b_i` colours, of which at most `a_i`
    occur on vertices with a neighbour outside `D_i`, and `a_i + max(b_i, p - 1) + 2 ≤ n` for all `i`.
 
-For all `n ≥ 5` and odd `ℓ` there are incompatible graphs with `χ = n` which have a colouring with `n` colours such that no walk of length `ℓ` has ends of the same colour. So we cannot use longer walks in place of 5 and 7 to get a condition which is also sufficient.
+For all `n ≥ 5` and odd `ℓ` there are nonpersistent graphs with `χ = n` which have a colouring with `n` colours such that no walk of length `ℓ` has ends of the same colour. So we cannot use longer walks in place of 5 and 7 to get a condition which is also sufficient.
 
 Part 1 contains the theorem of Wrochna (arXiv:2012.13558), with `mq` colours, where `m ≥ q + 1` and `m + q + 1 ≤ n`. Part 2 improves 5.1, where the length depends on the number of colours. Part 3 is a variant of the argument of Shitov, see Zhu 2025, Theorem 3.6.
 
@@ -1523,24 +1525,24 @@ and `t` elsewhere, for the two other colours `b`. By the map which is `t` on `N(
 These maps are pairwise co-proper, so they have different winners. If `t ∈ P`, the winner is in `P`. If `t ∉ P`, then `f` does not have the value `t`, so `t` does not win, and again the winner is in `P`. But there are at least `n - 1 - a_i > |P|` colours `t`. ∎
 
 **27.4 Replacing vertices by sets.** Let `X` be a graph. Suppose that `G` has nonempty sets `B_x`, `x ∈ V(X)`, such that for each edge `xy` of `X` any sets `S ⊆ B_x`, `T ⊆ B_y` with `|S| ≥ |B_x|/q` and `|T| ≥ |B_y|/q` are joined by an edge.
-1. If `X` is compatible and `χ(X) = χ(G) = q + 1`, then `G` is compatible.
-2. For each finite `X` and each `g` there is a finite graph `G` without cycles of length at most `g` such that `χ(G × H) = χ(X × H)` for all `H`. So `χ(G) = χ(X)`, and `G` is compatible iff `X` is.
-3. So for each `n ≥ 5` there are incompatible graphs with chromatic number `n` and arbitrarily large girth.
+1. If `X` is persistent and `χ(X) = χ(G) = q + 1`, then `G` is persistent.
+2. For each finite `X` and each `g` there is a finite graph `G` without cycles of length at most `g` such that `χ(G × H) = χ(X × H)` for all `H`. So `χ(G) = χ(X)`, and `G` is persistent iff `X` is.
+3. So for each `n ≥ 5` there are nonpersistent graphs with chromatic number `n` and arbitrarily large girth.
 
 *Proof* ([GraphCity](../graph_city/GraphCity/Extremal/SparseReplacement.lean)). 1. Let `φ : G × H → K_q`, and let `ψ(x, h)` be a most frequent value of `φ(·, h)` on `B_x`. It occurs at least `|B_x|/q` times. If `xy` and `hh'` are edges, then there is an edge between a vertex `a ∈ B_x` with `φ(a, h) = ψ(x, h)` and a vertex `b ∈ B_y` with
 `φ(b, h') = ψ(y, h')`. So `ψ` is a proper colouring of `X × H`. 2. Replace the vertices of `X` by large sets, take random sparse bipartite graphs for the edges, and delete a vertex from each short cycle. Use this with `q = |X|`. For the existence of a homomorphism `G → K` in place of products this is the sparse incomparability lemma of Nešetřil and Rödl (1989). ∎
 
-**27.5 Compatible graphs without a compatible critical subgraph.** If a subgraph with the same chromatic number is compatible, then `G` is compatible. The converse is false: for each `n ≥ 5` there is a finite connected compatible graph with `χ = n` all of whose `n`-critical subgraphs are incompatible.
+**27.5 Persistent graphs without a persistent critical subgraph.** If a subgraph with the same chromatic number is persistent, then `G` is persistent. The converse is false: for each `n ≥ 5` there is a finite connected persistent graph with `χ = n` all of whose `n`-critical subgraphs are nonpersistent.
 
-*Proof.* Let `A` be incompatible, `χ(A) = n + 1`, and let `B = K_n^A × K_{n+1}`. Then `χ(B) = n + 1`: if `B` had a colouring with `n` colours, then each `f ∈ K_n^A` would have a colour which occurs twice over it, and these colours are a proper colouring of `K_n^A`. And `B` is incompatible, as `A × B` is `n`-colourable. But `A ⊔ B` is compatible: suppose that `A × H` and `B × H`
-are `n`-colourable, but `H` is not. We may assume that `χ(H) = n + 1`. Then `H → K_n^A` and `H → K_{n+1}`, so `H → B`. So `H → B × H`, and `H` is `n`-colourable, a contradiction. A critical graph is connected, so a critical subgraph of `A ⊔ B` is a subgraph of `A` or `B`, and it is incompatible. Finally make `A ⊔ B` connected by adding edges which are bridges. This does not
-change the critical subgraphs, as they have no bridges ([GraphCity](../graph_city/GraphCity/Coloring/Bridge.lean)), and the graph stays compatible. ∎
+*Proof.* Let `A` be nonpersistent, `χ(A) = n + 1`, and let `B = K_n^A × K_{n+1}`. Then `χ(B) = n + 1`: if `B` had a colouring with `n` colours, then each `f ∈ K_n^A` would have a colour which occurs twice over it, and these colours are a proper colouring of `K_n^A`. And `B` is nonpersistent, as `A × B` is `n`-colourable. But `A ⊔ B` is persistent: suppose that `A × H` and `B × H`
+are `n`-colourable, but `H` is not. We may assume that `χ(H) = n + 1`. Then `H → K_n^A` and `H → K_{n+1}`, so `H → B`. So `H → B × H`, and `H` is `n`-colourable, a contradiction. A critical graph is connected, so a critical subgraph of `A ⊔ B` is a subgraph of `A` or `B`, and it is nonpersistent. Finally make `A ⊔ B` connected by adding edges which are bridges. This does not
+change the critical subgraphs, as they have no bridges ([GraphCity](../graph_city/GraphCity/Coloring/Bridge.lean)), and the graph stays persistent. ∎
 
 **27.6 Random graphs.** Let `G = G(N, D/N)` be the binomial random graph, `N → ∞`.
-1. Let `k ≥ 2` and `D ≥ 64k⁵`. Condition on `χ(G) = k` and on having no cycles of length at most `g`. Then `G` is compatible with probability tending to 1.
+1. Let `k ≥ 2` and `D ≥ 64k⁵`. Condition on `χ(G) = k` and on having no cycles of length at most `g`. Then `G` is persistent with probability tending to 1.
 2. Let `D ≥ 72q²`. Condition on having no cycles of length at most `g`. Then `G` is persistent at `q` with probability tending to 1.
 
-So incompatible graphs of large girth, which exist by 27.4, are rare for these measures.
+So nonpersistent graphs of large girth, which exist by 27.4, are rare for these measures.
 
 *Proof* ([1](../graph_city/GraphCity/Random/PartiteColoring.lean), [2](../graph_city/GraphCity/Random/JoinedSets.lean)). 1. We show that with high probability `G` is a replacement of `K_k` with parameter `q = k - 1`, and use 27.4. Let `p = D/N`, and let `M(π)` be the number of pairs of vertices with the same colour in `π`. Let `π₀` have classes of almost equal size, and `M₀ = M(π₀)`. By convexity
 `M(π) + k ≥ M₀`, and `M(π) + k ≥ M₀ + N²/(8k²)` if some class has at most `N/(2k)` elements. Suppose that `π` is proper, but its classes are not a replacement. Then there is a small class, or there are two sets of size at least `N/(2kq)` in different classes which are not joined. In both cases there are at least `M₀ - k + δN²` pairs which are not edges, where `δ = 1/(8k⁴)`.
@@ -1550,27 +1552,27 @@ There are at most `k^N 4^N` choices. So the probability is at most `(1-p)^{M₀}
 
 **27.7 Criterion with orders.** For a set `A` of vertices let `A°` be the set of vertices without a neighbour in `A`. Call `A` closed if `A°° = A`. Consider tuples `A = (A_1, …, A_q)` of closed sets which cover `V(G)`, ordered by inclusion of all `A_i`. Call a minimal such tuple *live* if `A° = (A_1°, …, A_q°)` also covers `V(G)`. Let `P` be the set of all live `A` and their opposites `A°`. Let `χ(G) = q + 1`.
 
-`G` is compatible iff `P` has `q` linear extensions such that for each live `A` we have `A° < A` in at least one of them.
+`G` is persistent iff `P` has `q` linear extensions such that for each live `A` we have `A° < A` in at least one of them.
 
 A closed cover is minimal iff each `A_i` is the closure of `A_i ∖ ⋃_{j≠i} A_j`. If the bipartite double cover of `G` has no induced matching with more than `b` edges, then there are at most `Σ_{j≤b} C(N, j)` closed sets, and `|P| ≤ 2(Σ_{j≤b} C(N, j))^q`. For fixed `b` and `q` this is a polynomial in the number `N` of vertices.
 
 *Proof* ([GraphCity](../graph_city/GraphCity/Coloring/CoverOrder.lean)). Suppose that there are such orders, and let `φ` be a colouring of `G × H` with `q` colours. For `h ∈ V(H)` let `B(h)` be the tuple of the closures of the colour classes of `φ(·, h)`. If `hh'` is an edge, then `B(h) ≤ B(h')°`. Choose a minimal cover `A(h) ≤ B(h)`. Then `A(h) ≤ A(h')°`, so `A(h)` is live. Colour `h` by an order in which
 `A(h)° < A(h)`. If `h` and `h'` had the same colour, then in this order `A(h)° < A(h) ≤ A(h')° < A(h') ≤ A(h)°`.
 
-Now let `G` be compatible. Join live covers `A`, `B` if `A ≤ B°`. This is symmetric, and there are no loops, as `G` is not `q`-colourable. The product of `G` and this graph `J` has a proper colouring: colour `(v, A)` with some `i` such that `v ∈ A_i`. So `J` has a colouring with `q` colours. For a colour `c` let `U` be the set of all tuples in `P` which are above a cover of colour `c`. If `A` has colour `c`, then
+Now let `G` be persistent. Join live covers `A`, `B` if `A ≤ B°`. This is symmetric, and there are no loops, as `G` is not `q`-colourable. The product of `G` and this graph `J` has a proper colouring: colour `(v, A)` with some `i` such that `v ∈ A_i`. So `J` has a colouring with `q` colours. For a colour `c` let `U` be the set of all tuples in `P` which are above a cover of colour `c`. If `A` has colour `c`, then
 `A ∈ U` and `A° ∉ U`. Take a linear extension in which the elements of `U` come last. ∎
 
-**27.8 Criterion with trees.** Let `χ(G) = q + 1`. Then `G` is compatible iff it arises as follows. Take a finite rooted tree in which each inner node has `q` children, numbered from 1 to `q`. Write a vertex at every inner node, and give each leaf one of `q` marks. A path to a leaf records `(x, i)` if it takes branch `i` at a node with the name `x`. For any two leaves with the same mark, also for a leaf and itself, choose `(x, i)` from the first and `(y, i)` from the
+**27.8 Criterion with trees.** Let `χ(G) = q + 1`. Then `G` is persistent iff it arises as follows. Take a finite rooted tree in which each inner node has `q` children, numbered from 1 to `q`. Write a vertex at every inner node, and give each leaf one of `q` marks. A path to a leaf records `(x, i)` if it takes branch `i` at a node with the name `x`. For any two leaves with the same mark, also for a leaf and itself, choose `(x, i)` from the first and `(y, i)` from the
 second path, and insert the edge `xy`. Finally add any other edges.
 
-In a compatible graph we can prescribe the tree, for example such that each path contains all vertices.
+In a persistent graph we can prescribe the tree, for example such that each path contains all vertices.
 
 *Proof* ([GraphCity](../graph_city/GraphCity/Coloring/QueryTree.lean)). Let `φ` be a colouring of `G × H` with `q` colours. For `h ∈ V(H)` walk down the tree, and take branch `φ(x, h)` at a node named `x`. Give `h` the mark of the leaf. If `hh'` is an edge and the marks are equal, then for the edge `xy` we have `φ(x, h) = i = φ(y, h')`, a contradiction. For the other direction take a tree in which each path `P` contains all vertices, so that it is a
 map `f_P : V → [q]`. Join `P` and `Q` if `f_P` and `f_Q` are co-proper. The product of `G` and this graph is `q`-colourable, and there are no loops. So this graph has a colouring with `q` colours. These are the marks. ∎
 
 The number of the possible trees is not bounded by the theorem in a useful way: the tree in the proof has `q^N` leaves. So this is not a fast test.
 
-**27.9 Small partners.** Let `G` be incompatible, `χ(G) = q + 1` and `|V(G)| = N`. Then there is a graph `H` with `χ(H) = q + 1`, `χ(G × H) ≤ q` and at most `b^N` vertices, where `b = q(1 - (q-1)/q^{q-1})^{1/(q(2q-1))} < q`.
+**27.9 Small partners.** Let `G` be nonpersistent, `χ(G) = q + 1` and `|V(G)| = N`. Then there is a graph `H` with `χ(H) = q + 1`, `χ(G × H) ≤ q` and at most `b^N` vertices, where `b = q(1 - (q-1)/q^{q-1})^{1/(q(2q-1))} < q`.
 
 *Proof* ([GraphCity](../graph_city/GraphCity/Coloring/PartnerSize.lean)). First replace `G` by a smallest induced subgraph `G'` with `G → G'`. Then no homomorphism `G' → G'` misses a vertex. So each vertex has at least two neighbours. For otherwise we could map it to another vertex, or we could map a component with a single edge to another edge.
 
@@ -1583,9 +1585,9 @@ block for which `f` is constant on `Z`. As each neighbour of `v` has a neighbour
 **27.10 Subgraphs of `K(m, 2)`.** Let `m ≥ 5`. The vertices of `K(m, 2)` are the pairs of `m` points. Delete a set `D` of vertices, which we see as a graph on the `m` points. The following are equivalent.
 1. `D` is a disjoint union of paths and cycles of length at least 5. In other words, it has maximum degree at most 2 and no cycles of length 3 or 4.
 2. The remaining graph has chromatic number `m - 2`.
-3. It has chromatic number `m - 2` and is compatible.
+3. It has chromatic number `m - 2` and is persistent.
 
-So all induced subgraphs of `K(m, 2)` with the same chromatic number are compatible, for example the stable Kneser graphs `SG(m, 2)`. They have touching families, so also their joins with the graphs in 27.2 are compatible.
+So all induced subgraphs of `K(m, 2)` with the same chromatic number are persistent, for example the stable Kneser graphs `SG(m, 2)`. They have touching families, so also their joins with the graphs in 27.2 are persistent.
 
 *Proof* ([GraphCity](../graph_city/GraphCity/Coloring/KneserDeletion.lean)). Let `F` be the complement of `D`. *2 ⇒ 1.* Let `R` be a set of `r` points. With `m - r` colours we can colour all edges of `F` which are not inside `R`, by a point outside `R`. If `D` contains a triangle, take it as `R`. If a point `v` has neighbours `a`, `b`, `c` in `D`, take `R = {v, a, b, c}`. All edges of `F` inside `R` are in the triangle `abc`, so one more colour is enough. If `D` contains a cycle `abcd`, take
 a fifth point `e` and `R = {a, b, c, d, e}`. The edges of `F` inside `R` are in the triangles `ace` and `bde`. In each case we need only `m - 3` colours.
@@ -1600,7 +1602,7 @@ a fifth point `e` and `R = {a, b, c, d, e}`. The edges of `F` inside `R` are in 
 
 So the good sets are a touching family for all colourings with `m - 3` colours. By 6.2 the graph is persistent at `m - 3`. ∎
 
-**27.11 Small tests do not detect compatibility.** Let `X` be a compatible graph with `χ(X) ≥ 5`, for example `K_k` with `k ≥ 5`. For all `t` and `g` there are a compatible graph `G₁` and an incompatible graph `G₂` with the following properties.
+**27.11 Small tests do not detect persistence.** Let `X` be a persistent graph with `χ(X) ≥ 5`, for example `K_k` with `k ≥ 5`. For all `t` and `g` there are a persistent graph `G₁` and a nonpersistent graph `G₂` with the following properties.
 * `χ(G₁) = χ(G₂) = χ(X)`, and there are no cycles of length at most `g`.
 * They have the same number of vertices, the same number of edges, and the same degree sequence.
 * Every graph `F` with at most `t` vertices has the same number of homomorphisms to `G₁` and `G₂`. It has the same number of copies in them, also as an induced subgraph.
@@ -1624,14 +1626,14 @@ In the notes `G₁` and `G₂` are connected, and regular of the same degree. Th
 ## 28. Known, not formalized
 
 * arXiv:1810.00648, Theorem 1.12: if `χ(G) = n + 2` and `G` contains the double Mycielskian
-  `M(M(K_n))`, `n ≥ 2`, then `G` is compatible.
+  `M(M(K_n))`, `n ≥ 2`, then `G` is persistent.
 * Duffus–Sands–Woodrow 1985, Welzl 1984 (two-sided): if `G`, `H` are connected, `(n+1)`-chromatic
   and both contain an `n`-clique, then `χ(G × H) = n + 1`.
 
 * Sauer–Zhu 1992: graphs built from copies of `K_n` by Hajós sums, adding vertices and edges, and at
-  most one contraction of two non-adjacent vertices are compatible.
+  most one contraction of two non-adjacent vertices are persistent.
 * Tardif (see Zhu 2025): if `χ(Γ_5(F)) ≤ m` and `n ≥ max(m + q + 1, 3q + 2)`, then `K_n^{F[K_q]}` is not
-  `n`-colourable. So if `G` is compatible, `χ(G) ≥ 5` and `G → F[K_q]`, where `F` has odd girth at
+  `n`-colourable. So if `G` is persistent, `χ(G) ≥ 5` and `G → F[K_q]`, where `F` has odd girth at
   least 7, then `χ(G) ≤ max(|F| + q + 1, 3q + 2)`. Theorem 13.1 is a weaker bound which survives
   pinning.
 * Raanes (arXiv:2608.07818, a preprint of August 2026 which we did not check): for every `n` there are graphs with chromatic numbers
@@ -1646,7 +1648,7 @@ Kneser graphs with fixed `k`, independence number two, pinning, the number of ve
 tree-width. For expansion see the question after 26.6.
 
 The sufficient conditions and those of Sections 5 and 27.3 do not meet. 27.7 and 27.8 characterize the
-compatible graphs by finite objects, but these can be very large. We do not know a characterization
+persistent graphs by finite objects, but these can be very large. We do not know a characterization
 which can be checked fast. By 27.11 it cannot be based on small subgraphs and small partners.
 
 ## 30. Short criteria
@@ -1655,10 +1657,10 @@ These results hold for all values of `χ(G)` and have short proofs. They are for
 [`ThreeSets.lean`](../HedetniemiCompatible/ThreeSets.lean) and [`ShortCriteria.lean`](../HedetniemiCompatible/ShortCriteria.lean), except where we
 say otherwise. Two web searches (December 2026) did not find them. For 30.2–30.6 this says little, as they follow quickly from known theorems.
 
-**30.1 Theorem, three-set condition.** Suppose that any two sets of three vertices of `G`, possibly overlapping, are joined by an edge. Then `G` is compatible. The
-joins of `G` with graphs which have selectors at level `χ - 1` are compatible too.
+**30.1 Theorem, three-set condition.** Suppose that any two sets of three vertices of `G`, possibly overlapping, are joined by an edge. Then `G` is persistent. The
+joins of `G` with graphs which have selectors at level `χ - 1` are persistent too.
 
-With `A = B` the condition gives `α(G) ≤ 2`. In terms of the complement: if `F` contains no triangle and no `K_{3,3}`, then the complement of `F` is compatible. So
+With `A = B` the condition gives `α(G) ≤ 2`. In terms of the complement: if `F` contains no triangle and no `K_{3,3}`, then the complement of `F` is persistent. So
 Conjecture 4 holds for the complements of all graphs of girth at least 5 and of all triangle-free planar graphs. There is no condition on `|V(G)|`.
 
 *Proof.* Let `χ(G) = n + 1` and `N = |V(G)|`. By 6.2 we need pairwise touching sets such that each `f : V → [n]` is constant on one of them. If `N > 2n`, take all sets of three
@@ -1672,7 +1674,7 @@ A dominating pair touches every nonempty subset of `U`. So the sets of three ver
 Suppose that `f` is constant on none of them. Then each class of `f` on `U` has at most two elements, and they are in the same component. An odd component is a union of
 classes, so it contains a class with one element. Hence there are more than `|u|` classes with one element, and `2n ≥ |U| + (|u| + 1) = 2n + 1`, a contradiction. For joins see 27.2. ∎
 
-**30.2 Vertex-transitive graphs.** Let `G` be vertex-transitive with `ω(G) ≥ χ(G) - 1`. Then `G` is compatible. More generally, let `Q` be a clique with
+**30.2 Vertex-transitive graphs.** Let `G` be vertex-transitive with `ω(G) ≥ χ(G) - 1`. Then `G` is persistent. More generally, let `Q` be a clique with
 `χ(G) - 1` vertices such that each vertex of `G` is the image of a vertex of `Q` under an endomorphism.
 
 *Proof.* The images of `Q` are cliques of the same size. So each vertex is in a `(χ(G) - 1)`-clique, and we can use 4.2 with `T = V`. ∎
@@ -1680,11 +1682,11 @@ classes, so it contains a class with one element. Hence there are more than `|u|
 Neither condition is sufficient alone: see 25.9 for vertex-transitivity and 13.3 for `ω(G) = χ(G) - 1`.
 
 **30.3 Circular cliques.** Let `p ≥ 2q ≥ 2`. The circular clique `K_{p/q}` has the vertices `ℤ/p`, and `x`, `x + d` are adjacent for `q ≤ d ≤ p - q`. Its chromatic number is `⌈p/q⌉`.
-1. All `K_{p/q}` are compatible.
-2. If `K_{p/q} → G` and `p/q > χ(G) - 1`, then `G` is compatible.
+1. All `K_{p/q}` are persistent.
+2. If `K_{p/q} → G` and `p/q > χ(G) - 1`, then `G` is persistent.
 
 For `q = 1` part 2 is the case `ω(G) = χ(G)`. If `K_{p/q} → G`, then `p/q ≤ χ(G)`. So it is sufficient that the circular clique number is larger than `χ(G) - 1`. In particular
-all circular-perfect graphs are compatible (not formalized): their circular clique number is equal to the circular chromatic number `χ_c`, and `χ = ⌈χ_c⌉`.
+all circular-perfect graphs are persistent (not formalized): their circular clique number is equal to the circular chromatic number `χ_c`, and `χ = ⌈χ_c⌉`.
 
 *Proof.* Let `nq < p`. The vertices `x, x + q, …, x + (n-1)q` form a clique, so each vertex is in an `n`-clique. `K_{p/q}` is not `n`-colourable: for `nq ≤ t ≤ p` the vertices
 `x + q, …, x + (n-1)q` and `x + t` also form a clique. So in an `n`-colouring `x` and `x + t` have the same colour. For `t = p - 1` this says that `x` and `x - 1` have the same colour. So
@@ -1692,30 +1694,30 @@ the colouring is constant, a contradiction. By the proof of 4.2 with `T = V`, `K
 let `n = ⌈p/q⌉ - 1`; the map `x ↦ ⌊x/q⌋` is a colouring with `n + 1` colours. ∎
 
 **30.4 Line graphs.** Let `H` be a simple graph with maximum degree `Δ`. If each edge `xy` of `H` has an end of degree `Δ` or satisfies `deg x + deg y ≤ Δ + 2`, then the line graph `L(H)` is
-compatible. In particular the line graphs of all regular graphs are compatible.
+persistent. In particular the line graphs of all regular graphs are persistent.
 
 *Proof.* By Vizing's theorem (1964) `χ(L(H)) ≤ Δ + 1`. The edges at a vertex of degree `Δ` form a `Δ`-clique in `L(H)`. If `χ(L(H)) ≤ Δ`, we are done. Let `χ(L(H)) = Δ + 1`. The degree of `xy` in
 `L(H)` is `deg x + deg y - 2`. If it is at least `Δ + 1`, then `xy` has an end of degree `Δ`, so it is in a `Δ`-clique. Use 10.2. ∎
 
-In Lean the bound `χ(L(H)) ≤ Δ + 1` is a hypothesis, as Vizing's theorem is not in Mathlib. We do not know whether all line graphs are compatible.
+In Lean the bound `χ(L(H)) ≤ Δ + 1` is a hypothesis, as Vizing's theorem is not in Mathlib. We do not know whether all line graphs are persistent.
 
 **30.5 Products and disjoint unions.** Let `χ(G) = χ(G') = n + 1`.
-1. `G × G'` is compatible with chromatic number `n + 1` iff `G` and `G'` are both compatible.
-2. The disjoint union `G ⊔ G'` is compatible iff `K_n^G × K_n^{G'}` is `n`-colourable.
+1. `G × G'` is persistent with chromatic number `n + 1` iff `G` and `G'` are both persistent.
+2. The disjoint union `G ⊔ G'` is persistent iff `K_n^G × K_n^{G'}` is `n`-colourable.
 
-So the union of two incompatible graphs is compatible iff `K_n^G` and `K_n^{G'}` are themselves a counterexample to Hedetniemi's conjecture. The example in 27.5 is of this kind.
+So the union of two nonpersistent graphs is persistent iff `K_n^G` and `K_n^{G'}` are themselves a counterexample to Hedetniemi's conjecture. The example in 27.5 is of this kind.
 
 *Proof.* 1. In terms of persistence at `n`: if `G × G'` is persistent, so are `G` and `G'`, by the projections. The converse is the proof of 2.3. 2. `(G ⊔ G') × H` is `n`-colourable iff `G × H` and
 `G' × H` are, that is, iff `H` maps to `K_n^G` and to `K_n^{G'}`, that is, iff `H → K_n^G × K_n^{G'}`. ∎
 
 **30.6 Conditions on subgraphs.** Let `F` be a finite graph.
-1. If `F` contains a cycle, then for each `n ≥ 5` there is an incompatible graph with chromatic number `n` which does not contain `F`.
-2. For all large `n`, if `χ(F) ≤ n`, then there is an incompatible graph with chromatic number `n + 1` which contains `F` as an induced subgraph.
+1. If `F` contains a cycle, then for each `n ≥ 5` there is a nonpersistent graph with chromatic number `n` which does not contain `F`.
+2. For all large `n`, if `χ(F) ≤ n`, then there is a nonpersistent graph with chromatic number `n + 1` which contains `F` as an induced subgraph.
 
-So excluding a graph `F` can be sufficient for compatibility only if `F` is a forest. For large `χ`, containing `F` is sufficient only if `χ(F) ≥ χ(G)`.
+So excluding a graph `F` can be sufficient for persistence only if `F` is a forest. For large `χ`, containing `F` is sufficient only if `χ(F) ≥ χ(G)`.
 
-*Proof.* 1. Take an incompatible graph whose girth is larger than the length of a cycle of `F` (27.4). 2. Let `A` be incompatible with `χ(A) = n + 1` and `K_n ⊆ A` (13.3). Then `F → K_n → A`. So `A ⊔ F` and `A` have
-homomorphisms to each other, and `A ⊔ F` is incompatible with the same chromatic number, by 2.4. ∎
+*Proof.* 1. Take a nonpersistent graph whose girth is larger than the length of a cycle of `F` (27.4). 2. Let `A` be nonpersistent with `χ(A) = n + 1` and `K_n ⊆ A` (13.3). Then `F → K_n → A`. So `A ⊔ F` and `A` have
+homomorphisms to each other, and `A ⊔ F` is nonpersistent with the same chromatic number, by 2.4. ∎
 
 ## References
 

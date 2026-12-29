@@ -8,13 +8,13 @@ import GraphCity.Coloring.Wide
 import Mathlib.Data.Finset.Sort
 
 /-!
-# Necessary conditions for compatibility
+# Necessary conditions for persistence
 
 A colouring is *wide* at `ℓ` if no walk of length `ℓ` joins two vertices of the same colour.
 
-* `Compatible.not_isWide`: a compatible graph with `χ ≥ 5` has no colouring with at most `2 ^ k`
+* `Persistent.not_isWide`: a persistent graph with `χ ≥ 5` has no colouring with at most `2 ^ k`
   colours which is wide at `4 k + 1`, for any `k ≥ 1`.
-* `Compatible.exists_closed_walk`: hence a compatible graph with `χ ≥ 5` on `N` vertices has an odd
+* `Persistent.exists_closed_walk`: hence a persistent graph with `χ ≥ 5` on `N` vertices has an odd
   closed walk of length `4 ⌈log₂ N⌉ + 1`, so its odd girth is at most `4 ⌈log₂ N⌉ + 1`.
 
 The input is Tardif's theorem (`GraphCity.Coloring.Wide`). The logarithmic odd girth bound is its
@@ -29,8 +29,8 @@ universe u
 
 variable {V : Type u} {G : SimpleGraph V} {C : Type*} [Fintype C] {k : ℕ} {c : V → C}
 
-/-- A compatible graph of chromatic number at least `5` has no wide colouring with few colours. -/
-theorem Compatible.not_isWide [Finite V] (h : Compatible G) (hχ : 5 ≤ G.chromaticNumber)
+/-- A persistent graph of chromatic number at least `5` has no wide colouring with few colours. -/
+theorem Persistent.not_isWide [Finite V] (h : Persistent G) (hχ : 5 ≤ G.chromaticNumber)
     (hk : 1 ≤ k) (hC : Fintype.card C ≤ 2 ^ k) : ¬ IsWide G (4 * k + 1) c := by
   intro hc
   cases isEmpty_or_nonempty V
@@ -41,7 +41,7 @@ theorem Compatible.not_isWide [Finite V] (h : Compatible G) (hχ : 5 ≤ G.chrom
     have : 5 ≤ n + 1 := by exact_mod_cast hχ
     omega
   exact not_colorable_colorGraph hn4 hk hC hc (chromaticNumber_eq_succ_iff.1 hn).2
-    ((compatible_iff_colorGraph hn).1 h)
+    ((persistent_iff_colorGraph hn).1 h)
 
 /-- If every vertex gets its own colour, wideness at `ℓ` means that there is no closed walk of
 length `ℓ`. -/
@@ -60,9 +60,9 @@ theorem two_le_card [Fintype V] (h : 5 ≤ G.chromaticNumber) : 2 ≤ Fintype.ca
   have h2 : 5 ≤ Fintype.card V := by exact_mod_cast h1
   omega
 
-/-- A compatible graph with `χ ≥ 5` on `N` vertices has a closed walk of the odd length
+/-- A persistent graph with `χ ≥ 5` on `N` vertices has a closed walk of the odd length
 `4 ⌈log₂ N⌉ + 1`. Equivalently, its odd girth is at most `4 ⌈log₂ N⌉ + 1`. -/
-theorem Compatible.exists_closed_walk [Fintype V] (h : Compatible G)
+theorem Persistent.exists_closed_walk [Fintype V] (h : Persistent G)
     (hχ : 5 ≤ G.chromaticNumber) :
     ∃ (v : V) (p : G.Walk v v), p.length = 4 * Nat.clog 2 (Fintype.card V) + 1 := by
   by_contra hne
