@@ -63,8 +63,14 @@ all `j ≥ 64 |V(G)|^3` (22.3). For `χ(G) = 5` the least such `j_0` satisfies `
 
 ## Independence number two: [IndependenceTwo.lean](IndependenceTwo.lean)
 
-True if `|V(G)| ≥ 2 χ(G) - 1` and any two disjoint triangles are joined by an edge. In this case any
-two sets of three vertices touch, so `G` has a selector.
+True if any two disjoint triangles are joined by an edge, that is, if the complement contains no
+`K_{3,3}` (30.1). In this case any two sets of three vertices touch, and Tutte's theorem gives a touching
+family, so `G` has a selector. So the open case is that of complements of triangle-free graphs which
+contain `K_{3,3}`.
+
+Also true if `|V(G)| ≤ 8` (`compatible_of_independence_two_of_card_le_eight`, 9.2). The
+proof reduces to a vertex-critical `5`-chromatic graph on eight vertices and uses the degree
+criterion (`compatible_of_degree`).
 
 ## Pinning: [Pinning.lean](Pinning.lean)
 

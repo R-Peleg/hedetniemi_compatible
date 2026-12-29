@@ -69,6 +69,12 @@ project asks which finite graphs `G` never take part in a counterexample.
 | An incompatible `G` has a partner with at most `b^\|V(G)\|` vertices, `b < χ - 1` | `exists_small_partner_of_not_compatible` | [notes], with a smaller `b` |
 | **Kneser graphs:** every induced subgraph of `K(m, 2)` with chromatic number `m - 2` is compatible; which ones these are | `compatible_induce_kneser`, `tfae_kneser_deletion` | [notes], shorter proof |
 | **Small tests are not sufficient:** a compatible and an incompatible graph with the same `χ ≥ 5`, large girth, the same degrees, and the same numbers of all small subgraphs | `exists_same_tests`, `exists_large_partners` | [notes], other construction |
+| **Any two sets of three vertices are joined by an edge** (so `α ≤ 2`), e.g. complements of graphs of girth at least 5 | `compatible_of_threeSets`, `Conjectures.compatible_compl` | not found in the literature |
+| Vertex-transitive with `ω ≥ χ - 1` | `compatible_of_vertexTransitive` | not found; quick from Burr–Erdős–Lovász 1976 |
+| Circular cliques `K_{p/q}`, and all `G` with `K_{p/q} → G`, `p/q > χ(G) - 1` | `compatible_circularClique`, `compatible_of_circularClique` | not found; quick from Burr–Erdős–Lovász 1976 |
+| Line graphs of regular graphs (Vizing's theorem is a hypothesis) | `compatible_lineGraph`, `compatible_lineGraph_of_regular` | not found in the literature |
+| `χ(G) = χ(G') = n + 1`: `G × G'` is compatible with `χ = n + 1` iff `G` and `G'` are; `G ⊔ G'` is iff `K_n^G × K_n^{G'}` is `n`-colourable | `compatible_product_iff`, `persistent_sum_iff` | not found in the literature |
+| **Not sufficient:** excluding a graph with a cycle (`χ ≥ 5`); containing a graph `F` with `χ(F) < χ`, for large `χ` | `exists_not_compatible_free`, `exists_not_compatible_isIndContained` | not found in the literature |
 
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.
 "[notes]" means the notes [`NOTES.md`](https://github.com/elazarg/fresh/blob/main/algebra/hedetniemi/NOTES.md) and

@@ -31,7 +31,9 @@ import HedetniemiCompatible.Recursive
 import HedetniemiCompatible.Repair
 import HedetniemiCompatible.Selector
 import HedetniemiCompatible.SharedHub
+import HedetniemiCompatible.ShortCriteria
 import HedetniemiCompatible.Sufficient
+import HedetniemiCompatible.ThreeSets
 import HedetniemiCompatible.Threshold
 
 /-! Axiom audit. The build fails if a main theorem uses anything beyond Lean's three standard
@@ -228,6 +230,9 @@ open HedetniemiCompatible
 
 /-- info: 'HedetniemiCompatible.Conjectures.compatible_of_independence_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_of_independence_two
+
+/-- info: 'HedetniemiCompatible.Conjectures.compatible_of_independence_two_of_card_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_of_independence_two_of_card_le_eight
 
 /-- info: 'HedetniemiCompatible.Conjectures.pinningConjecture_iff_cliqueConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.pinningConjecture_iff_cliqueConjecture
@@ -645,3 +650,51 @@ open HedetniemiCompatible
 
 /-- info: 'HedetniemiCompatible.hasTouchingFamily_disjointness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms hasTouchingFamily_disjointness
+
+/-- info: 'HedetniemiCompatible.hasTouchingFamily_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms hasTouchingFamily_of_threeSets
+
+/-- info: 'HedetniemiCompatible.compatible_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_threeSets
+
+/-- info: 'HedetniemiCompatible.compatible_join_of_threeSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_join_of_threeSets
+
+/-- info: 'HedetniemiCompatible.Conjectures.compatible_compl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Conjectures.compatible_compl
+
+/-- info: 'HedetniemiCompatible.compatible_of_endomorphisms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_endomorphisms
+
+/-- info: 'HedetniemiCompatible.compatible_of_vertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_vertexTransitive
+
+/-- info: 'HedetniemiCompatible.compatible_of_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_of_circularClique
+
+/-- info: 'HedetniemiCompatible.chromaticNumber_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms chromaticNumber_circularClique
+
+/-- info: 'HedetniemiCompatible.compatible_circularClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_circularClique
+
+/-- info: 'HedetniemiCompatible.compatible_lineGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_lineGraph
+
+/-- info: 'HedetniemiCompatible.compatible_lineGraph_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_lineGraph_of_regular
+
+/-- info: 'HedetniemiCompatible.persistent_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_product_iff
+
+/-- info: 'HedetniemiCompatible.compatible_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms compatible_product_iff
+
+/-- info: 'HedetniemiCompatible.persistent_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_sum_iff
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_free' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_free
+
+/-- info: 'HedetniemiCompatible.exists_not_compatible_isIndContained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_compatible_isIndContained

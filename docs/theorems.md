@@ -271,11 +271,37 @@ Lemma 3.4), a `k`-critical subgraph of `G` is `K_k`, `K_{k-3} ∨ C_5`, or `K_{k
 
 For `|V(G)| ≤ χ(G) + 2` a formalized proof is in 24.5, with consequences for the number of edges.
 
-Theorem 3.2 of that paper says that, for `k ≥ 6`, all `G`, `H` with `min(χ(G), χ(H)) = k`,
+Theorem 3.2 of the paper of Fukasaku, Furuya and Higashitani says that, for `k ≥ 6`, all `G`, `H` with `min(χ(G), χ(H)) = k`,
 `|V(G)| ≤ k + 3` and `|V(H)| ≤ k + 4` satisfy `χ(G × H) = k` iff
 `χ((K_{k-4} ∨ H₀) × (K_{k-6} ∨ C_5 ∨ C_5)) = k`, where `H₀` is a certain 4-critical graph. By 8.4 this
 equality holds; 6.4 gives a second proof using the other factor. We do not know whether it was
 settled elsewhere.
+
+**9.2 Theorem, partial case of Conjecture 4 (not found; formalized).** If `α(G) ≤ 2` and
+`|V(G)| ≤ 8`, then `G` is compatible.
+
+*Proof.* Graphs with `χ(G) ≤ 4` are compatible by 3.1, and those with `|V(G)| ≤ χ(G) + 2` by 24.5.
+So it remains to consider `χ(G) = 5` and `|V(G)| = 8`. Take an induced subgraph `U` with `χ(G[U]) = 5`
+and `|U|` minimal. If `|U| ≤ 7`, then `U` is compatible by 24.5, hence so is `G` by 2.4. Otherwise
+`U = V`, and `G` is `5`-critical: `G - v` is `4`-colourable for every `v`.
+
+By 10.2 (the degree criterion) it suffices that every vertex of degree at least `5` lies in a
+`K_4`. If `deg(v) ≥ 6`, the neighbourhood `N(v)` has at least `6` vertices and cannot contain an
+independent triple, so by `R(3,3) = 6` it contains a triangle; adding `v` gives a `K_4`.
+
+Let `deg(v) = 5` and suppose `v` lies in no `K_4`. Then `N = N(v)` has `5` vertices and is
+triangle-free. Let `M = V ∖ (N ∪ {v})`; then `|M| = 2`, say `M = {m₁, m₂}`, and `m₁m₂` is an edge
+since otherwise `{v, m₁, m₂}` is independent. A triangle-free graph on five vertices
+without independent triples is a `5`-cycle, so `N` is a `5`-cycle. Suppose that some `m ∈ M` is
+nonadjacent to some `x ∈ N`, and let `M = {m, m'}`. Then `N ∖ {x}` is a path `p q r s`, and it is
+covered by the nonadjacent pairs `{p, r}` and `{q, s}`. Together with `{m, x}` and `{v, m'}` these are
+four disjoint nonadjacent pairs which cover all eight vertices. Colouring each pair with one colour
+gives a `4`-colouring of `G`, a contradiction.
+
+Thus every vertex of `M` is adjacent to every vertex of `N`. In a `4`-colouring of `G - v`, the
+adjacent vertices `m₁, m₂` use two distinct colours, and neither colour is used on `N`. Hence `N`
+uses at most two colours. Since `α(G) ≤ 2`, each colour class has size at most two, contradicting
+`|N| = 5`. Therefore every vertex of degree at least `5` lies in a `K_4`, and `G` is compatible. ∎
 
 ## 10. Skeletons and components of low degree
 
@@ -1623,6 +1649,74 @@ The sufficient conditions and those of Sections 5 and 27.3 do not meet. 27.7 and
 compatible graphs by finite objects, but these can be very large. We do not know a characterization
 which can be checked fast. By 27.11 it cannot be based on small subgraphs and small partners.
 
+## 30. Short criteria
+
+These results hold for all values of `χ(G)` and have short proofs. They are formalized in
+[`ThreeSets.lean`](../HedetniemiCompatible/ThreeSets.lean) and [`ShortCriteria.lean`](../HedetniemiCompatible/ShortCriteria.lean), except where we
+say otherwise. Two web searches (December 2026) did not find them. For 30.2–30.6 this says little, as they follow quickly from known theorems.
+
+**30.1 Theorem, three-set condition.** Suppose that any two sets of three vertices of `G`, possibly overlapping, are joined by an edge. Then `G` is compatible. The
+joins of `G` with graphs which have selectors at level `χ - 1` are compatible too.
+
+With `A = B` the condition gives `α(G) ≤ 2`. In terms of the complement: if `F` contains no triangle and no `K_{3,3}`, then the complement of `F` is compatible. So
+Conjecture 4 holds for the complements of all graphs of girth at least 5 and of all triangle-free planar graphs. There is no condition on `|V(G)|`.
+
+*Proof.* Let `χ(G) = n + 1` and `N = |V(G)|`. By 6.2 we need pairwise touching sets such that each `f : V → [n]` is constant on one of them. If `N > 2n`, take all sets of three
+vertices. Let `N ≤ 2n`. Add `2n - N` vertices to the complement of `G`, and join them to everything. This graph `F'` has `2n` vertices. A perfect matching of `F'`
+would give an `n`-colouring of `G`, with one colour for each matching edge. So by Tutte's theorem (1947) there is a set `u` such that `F' - u` has more than `|u|` odd components.
+All new vertices are in `u`: otherwise `F' - u` is connected, so `u = ∅`, and `F'` is one component of even order.
+
+Let `U` be the set of the other vertices. If `x`, `y ∈ U` are in different components of `F' - u`, then each `z ∈ U` is adjacent in `G` to `x` or `y`. Call such a pair *dominating*.
+A dominating pair touches every nonempty subset of `U`. So the sets of three vertices in `U` and the dominating pairs touch each other.
+
+Suppose that `f` is constant on none of them. Then each class of `f` on `U` has at most two elements, and they are in the same component. An odd component is a union of
+classes, so it contains a class with one element. Hence there are more than `|u|` classes with one element, and `2n ≥ |U| + (|u| + 1) = 2n + 1`, a contradiction. For joins see 27.2. ∎
+
+**30.2 Vertex-transitive graphs.** Let `G` be vertex-transitive with `ω(G) ≥ χ(G) - 1`. Then `G` is compatible. More generally, let `Q` be a clique with
+`χ(G) - 1` vertices such that each vertex of `G` is the image of a vertex of `Q` under an endomorphism.
+
+*Proof.* The images of `Q` are cliques of the same size. So each vertex is in a `(χ(G) - 1)`-clique, and we can use 4.2 with `T = V`. ∎
+
+Neither condition is sufficient alone: see 25.9 for vertex-transitivity and 13.3 for `ω(G) = χ(G) - 1`.
+
+**30.3 Circular cliques.** Let `p ≥ 2q ≥ 2`. The circular clique `K_{p/q}` has the vertices `ℤ/p`, and `x`, `x + d` are adjacent for `q ≤ d ≤ p - q`. Its chromatic number is `⌈p/q⌉`.
+1. All `K_{p/q}` are compatible.
+2. If `K_{p/q} → G` and `p/q > χ(G) - 1`, then `G` is compatible.
+
+For `q = 1` part 2 is the case `ω(G) = χ(G)`. If `K_{p/q} → G`, then `p/q ≤ χ(G)`. So it is sufficient that the circular clique number is larger than `χ(G) - 1`. In particular
+all circular-perfect graphs are compatible (not formalized): their circular clique number is equal to the circular chromatic number `χ_c`, and `χ = ⌈χ_c⌉`.
+
+*Proof.* Let `nq < p`. The vertices `x, x + q, …, x + (n-1)q` form a clique, so each vertex is in an `n`-clique. `K_{p/q}` is not `n`-colourable: for `nq ≤ t ≤ p` the vertices
+`x + q, …, x + (n-1)q` and `x + t` also form a clique. So in an `n`-colouring `x` and `x + t` have the same colour. For `t = p - 1` this says that `x` and `x - 1` have the same colour. So
+the colouring is constant, a contradiction. By the proof of 4.2 with `T = V`, `K_{p/q}` is persistent at `n`. This property passes to `G`, and with `n = χ(G) - 1` we get 2. For 1
+let `n = ⌈p/q⌉ - 1`; the map `x ↦ ⌊x/q⌋` is a colouring with `n + 1` colours. ∎
+
+**30.4 Line graphs.** Let `H` be a simple graph with maximum degree `Δ`. If each edge `xy` of `H` has an end of degree `Δ` or satisfies `deg x + deg y ≤ Δ + 2`, then the line graph `L(H)` is
+compatible. In particular the line graphs of all regular graphs are compatible.
+
+*Proof.* By Vizing's theorem (1964) `χ(L(H)) ≤ Δ + 1`. The edges at a vertex of degree `Δ` form a `Δ`-clique in `L(H)`. If `χ(L(H)) ≤ Δ`, we are done. Let `χ(L(H)) = Δ + 1`. The degree of `xy` in
+`L(H)` is `deg x + deg y - 2`. If it is at least `Δ + 1`, then `xy` has an end of degree `Δ`, so it is in a `Δ`-clique. Use 10.2. ∎
+
+In Lean the bound `χ(L(H)) ≤ Δ + 1` is a hypothesis, as Vizing's theorem is not in Mathlib. We do not know whether all line graphs are compatible.
+
+**30.5 Products and disjoint unions.** Let `χ(G) = χ(G') = n + 1`.
+1. `G × G'` is compatible with chromatic number `n + 1` iff `G` and `G'` are both compatible.
+2. The disjoint union `G ⊔ G'` is compatible iff `K_n^G × K_n^{G'}` is `n`-colourable.
+
+So the union of two incompatible graphs is compatible iff `K_n^G` and `K_n^{G'}` are themselves a counterexample to Hedetniemi's conjecture. The example in 27.5 is of this kind.
+
+*Proof.* 1. In terms of persistence at `n`: if `G × G'` is persistent, so are `G` and `G'`, by the projections. The converse is the proof of 2.3. 2. `(G ⊔ G') × H` is `n`-colourable iff `G × H` and
+`G' × H` are, that is, iff `H` maps to `K_n^G` and to `K_n^{G'}`, that is, iff `H → K_n^G × K_n^{G'}`. ∎
+
+**30.6 Conditions on subgraphs.** Let `F` be a finite graph.
+1. If `F` contains a cycle, then for each `n ≥ 5` there is an incompatible graph with chromatic number `n` which does not contain `F`.
+2. For all large `n`, if `χ(F) ≤ n`, then there is an incompatible graph with chromatic number `n + 1` which contains `F` as an induced subgraph.
+
+So excluding a graph `F` can be sufficient for compatibility only if `F` is a forest. For large `χ`, containing `F` is sufficient only if `χ(F) ≥ χ(G)`.
+
+*Proof.* 1. Take an incompatible graph whose girth is larger than the length of a cycle of `F` (27.4). 2. Let `A` be incompatible with `χ(A) = n + 1` and `K_n ⊆ A` (13.3). Then `F → K_n → A`. So `A ⊔ F` and `A` have
+homomorphisms to each other, and `A ⊔ F` is incompatible with the same chromatic number, by 2.4. ∎
+
 ## References
 
 * M. O. Albertson, K. L. Collins, *Homomorphisms of 3-chromatic graphs*, Discrete Math. 54 (1985) 127–132.
@@ -1696,6 +1790,8 @@ which can be checked fast. By 27.11 it cannot be based on small subgraphs and sm
 * C. Tardif, *The chromatic number of the product of 5-chromatic graphs can be 4*,
   Combinatorica 43 (2023) 1067–1073.
 * M. Wrochna, *Smaller counterexamples to Hedetniemi's conjecture*, arXiv:2012.13558 (2020).
+* W. T. Tutte, *The factorization of linear graphs*, J. London Math. Soc. 22 (1947) 107–111.
+* V. G. Vizing, *On an estimate of the chromatic class of a p-graph*, Diskret. Analiz 3 (1964) 25–30.
 * X. Zhu, *The fractional version of Hedetniemi's conjecture is true*, European J. Combin. 32 (2011) 1168–1175.
 * X. Zhu, *A survey on Hedetniemi's conjecture*, arXiv:2502.16078 (2025).
 * P. Turán, *Egy gráfelméleti szélsőértékfeladatról*, Mat. Fiz. Lapok 48 (1941) 436–452.

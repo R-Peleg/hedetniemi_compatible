@@ -32,7 +32,9 @@ import HedetniemiCompatible.Rigidity
 import HedetniemiCompatible.Robust
 import HedetniemiCompatible.Selector
 import HedetniemiCompatible.SharedHub
+import HedetniemiCompatible.ShortCriteria
 import HedetniemiCompatible.Skeleton
 import HedetniemiCompatible.SmallChromatic
 import HedetniemiCompatible.Sufficient
+import HedetniemiCompatible.ThreeSets
 import HedetniemiCompatible.Threshold
