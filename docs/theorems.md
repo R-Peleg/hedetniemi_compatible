@@ -3,9 +3,9 @@
 Graphs are simple; `G × H` is the categorical product; `n` is a number of colours.
 "Known" means the statement is in the cited literature. "Not found" means a short search
 (December 2026) did not turn it up: Zhu's 2025 survey, Turzík 1983, Broere–Matsoha 2017,
-arXiv:1810.00648 and arXiv:1911.09799, and for Sections 15–19 and 24 a few web searches. We could not read
-Zhu's 1998 survey, Sauer's 2001 survey or Sauer–Zhu 1992. So "not found" is weaker than a claim of
-novelty.
+arXiv:1810.00648 and arXiv:1911.09799, and for Sections 15–19 and 24 a few web searches. We compared only
+22.3 and 22.4 with Zhu's 1998 survey, Sauer's 2001 survey, Sauer–Zhu 1992 and Duffus–Sands–Woodrow 1985. So "not found" is
+weaker than a claim of novelty.
 
 ## 1. Definitions
 
@@ -544,8 +544,8 @@ of values of both maps on `G` and on `H`. They are disjoint, as in 6.4. If `|B| 
 
 **15.5 Corollaries (not found).** Let `S` be `(χ(S) - 1)`-robust, for example a complete graph, an odd
 cycle, or a join of connected graphs with `χ ≤ 3`.
-1. If `G` is persistent and `ω(G) ≥ χ(G) - 1`, then `G ∨ S` is persistent. In particular all iterated
-   cones over `G` are persistent.
+1. If `G` is persistent and `ω(G) ≥ χ(G) - 1`, then `G ∨ S` is persistent. For iterated cones the condition
+   on `ω(G)` is not needed, by 22.3.
 2. If `χ(R) = 4`, then `R ∨ S` is persistent, by 16.1. For `S` complete this is 8.4.
 
 ## 16. A colour-symmetric El-Zahar–Sauer theorem
@@ -699,7 +699,7 @@ persistent.
 
 *Proof.* Take `G = K(2k + 3, k) ∨ K_j` with `j` maximal such that `G` is nonpersistent. ∎
 
-So the converse of the cone conjecture (14.2) is false. The bound on `j` is far from optimal, and we do
+So the converse of 22.3 is false. The bound on `j` in 17.3 is far from optimal: by 22.4 `4(C(2k+3, k) - 1)` cone vertices are enough. We do
 not know the `j` at which the change happens.
 
 ## 18. The Kneser graphs `K(m, 2)`
@@ -817,13 +817,11 @@ homomorphism `K_n^G → K_{n+j}^{G ∨ K_j}`. By 2.2 the second graph is `(n + j
 3. Use 20.1 and 15.3. ∎
 
 So for graphs with an `(n - 3)`-hub, `χ(K_n^G) - n` is the exact number of cone vertices needed. By
-22.2 it is at most `n(|V| - 2)`, and with `G ∨ K_j` also `G ∨ K_{j+1}` is persistent. This applies if `ω(G) ≥ χ(G) - 1`, and to all
+22.2 it is at most `n(|V| - 2)`, and for all graphs `G ∨ K_j` is persistent for `j ≥ χ(K_n^G)` (22.4). This applies if `ω(G) ≥ χ(G) - 1`, and to all
 `5`-chromatic graphs which contain an odd wheel.
 
 **20.3 Corollary (not found; extends 15.5).** Let `G` be finite and persistent with `χ(G) = m + 4` and
-with an `m`-hub. Then all `G ∨ K_j` are persistent, and so are the joins of `G` with
-`(χ - 1)`-robust graphs. In particular the cone conjecture is true for `5`-chromatic graphs which
-contain an odd wheel.
+with an `m`-hub. Then the joins of `G` with `(χ - 1)`-robust graphs are persistent.
 
 ## 21. Graphs without selectors
 
@@ -872,27 +870,21 @@ level `n` with `j` extra colours: use `j` new colours on `K_j`. ∎
 We first took this as a hint that shift graphs have no persistent iterated cones. The next section
 shows that they do.
 
-## 22. Every graph has persistent iterated cones
+## 22. Joins with cliques
 
-A selector has to choose a colour for `f` without knowing the palette. In `G ∨ K_j` a colouring of `K_j`
-tells us the palette which is left for `G`. This is enough.
+We show that cones over persistent graphs are persistent, and that every graph has persistent joins with cliques. The formal proofs are in
+[`EventualCones.lean`](../HedetniemiCompatible/EventualCones.lean), and [`paper/`](../paper/main.tex) contains the same results with more details.
+The proofs of 22.1, 22.3 and 22.4 are from the note *Persistence under clique joins* by GPT Astra (30 December 2026). They replace earlier proofs which gave the bounds
+`64 |V(G)|³` and about `|V(G)|² log |V(G)|` in 22.4, and which left the cone conjecture open.
 
-**22.1 Lemma (not found).** Let `N = n + j` and `V = V(G) ≠ ∅`. Suppose that each pair `(f, S)` with
-`f : V → [N]` and `S ⊆ [N]` has a *code*, which is a value of `f` or one of `j` extra symbols, such that
-`(f, S)` and `(g, T)` have different codes if `|S| = |T| = n`, `f`, `g` have all values in `S ∩ T`, and
-`f`, `g` are co-proper. Then `χ(K_N^{G ∨ K_j}) ≤ N`. So if `χ(G) = n + 1`, then `G ∨ K_j` is persistent.
+**22.1 Lemma, deleting a cone vertex (not found).** Let `a` be the cone vertex of `X ∨ K_1`. For `F : V(X) ∪ {a} → [m + 1]` let `F⁻(u) = F(u)` if `F(u) ≠ m + 1`, and
+`F⁻(u) = F(a)` if `F(u) = m + 1`, for `u ∈ V(X)`.
+1. If `F`, `F'` are co-proper on `X ∨ K_1`, then `F⁻`, `F'⁻` are co-proper on `X`.
+2. If `χ(X) > m`, then `χ(K_{m+1}^{X ∨ K_1}) ≤ χ(K_m^X) + 1`.
 
-*Proof.* A map `F` on `G ∨ K_j` is a pair `(f, κ)`. If two vertices of `K_j`, or a vertex of `K_j` and one of
-`G`, have the same colour `c`, then all vertices of `G ∨ K_j` have a neighbour of colour `c`. Select `c`; maps
-which are co-proper to `F` do not use it. Otherwise `κ` is injective, and `S = [N] ∖ Im κ` has `n` elements
-and contains all values of `f`. If the code of `(f, S)` is a value of `f`, select it. If it is the symbol
-`e ∈ [j]`, select the colour `κ(e)`.
-
-Let `F = (f, κ)`, `F' = (f', κ')` be co-proper, both of the second kind, with palettes `S`, `S'`. Each vertex of
-`K_j` is adjacent to all of `G`, so `Im f'` avoids `Im κ` and `Im f` avoids `Im κ'`. So `f`, `f'` have all
-values in `S ∩ S'`, and the codes are different. Two different values are different colours. A value of `f` is not
-a colour of `κ'`, again since `G` and `K_j` are completely joined. For different symbols `e ≠ e'`, the vertices
-`e`, `e'` of `K_j` are adjacent, so `κ(e) ≠ κ'(e')`. The last claim is 2.2. ∎
+*Proof.* 1. Let `uv` be an edge of `X`. As `F(u) ≠ F'(v)`, at most one of them is `m + 1`. If `F(u) = m + 1`, then `F⁻(u) = F(a) ≠ F'(v) = F'⁻(v)`, since `av` is an edge. The
+other cases are similar. 2. Consider the maps with the value `m + 1` at `a` and at some vertex of `X`. No two of them are co-proper, because `a` is adjacent to all vertices of `X`. Give them
+one new colour. For all other maps `F⁻` has values in `[m]`. So `F ↦ F⁻` is a homomorphism to `K_m^X`. ∎
 
 **22.2 Lemma (not found).** Let `χ(G) > n`, and let `U ⊆ V` meet a monochromatic edge of each map `V → [n]`, for
 example `U = V ∖ {x}`, or the complement of any independent set. Then `χ(K_n^G) ≤ n |U|`.
@@ -900,108 +892,55 @@ example `U = V ∖ {x}`, or the complement of any independent set. Then `χ(K_n^
 *Proof.* Give `f` the colour `(u, f(u))`, where `u ∈ U` has a neighbour `w` with `f(w) = f(u)`. If `g` has the
 same colour, then `f(w) = f(u) = g(u)`, so `f`, `g` are not co-proper. ∎
 
-**22.3 Theorem (not found).** For every finite graph `G`, the graph `G ∨ K_j` is persistent for all
-`j ≥ 64 |V(G)|³`.
+**22.3 Theorem (the cone conjecture, [note, Conjecture 2]; not found).** If a finite graph `G` is persistent, so are `G ∨ K_1` and all `G ∨ K_j`.
 
-*Proof.* Let `χ(G) = n + 1` and `N = n + j`.
+*Proof.* Let `χ(G) = n + 1`. By 2.2 `χ(K_n^G) ≤ n`, by 22.1 `χ(K_{n+1}^{G ∨ K_1}) ≤ n + 1`, and by 2.2 `G ∨ K_1` is persistent. ∎
 
-(a) *Suppose there is a family `𝒜` of subsets of `[N]` such that for all `S ⊆ [N]` with `|S| = n` and all `c ∈ S`
-some `A ∈ 𝒜` has `A ∩ S = {c}`. If `|U| |𝒜| ≤ j` for some `U` as in 22.2, then `G ∨ K_j` is persistent.* The code of
-`(f, S)` is `(u, A)`, where `u ∈ U` has a neighbour `w` with `f(w) = f(u) =: c` and `A ∩ S = {c}`. Let `(g, T)`
-have the same code, with `f`, `g` as in 22.1. Then `g(u) ∈ A ∩ T`, and `g(u) ∈ S`. So `g(u) ∈ A ∩ S = {c}`, and
-`g(u) = f(w)`, although `u` and `w` are adjacent. So `f` and `g` are not co-proper.
+**22.4 Theorem (not found).** Let `G` be finite, `χ(G) = n + 1` and `q = χ(K_n^G)`. There is `t` such that `G ∨ K_j` is persistent iff `j ≥ t`, and
+`q - n ≤ t ≤ q ≤ n(|V(G)| - α(G)) ≤ n(|V(G)| - 1)`.
 
-(b) *Such families from polynomials* (Kautz–Singleton 1964). Let `p > 2n` be a prime with `N ≤ p³`. Identify the
-elements of `[N]` with polynomials of degree at most two over `𝔽_p`. Let `A_{x,y}` be the set of the polynomials
-with value `y` at `x`. Two polynomials agree in at most two points. So for given `c ∈ S` there is `x` such that
-`c(x) ≠ s(x)` for all other `s ∈ S`, and `A_{x, c(x)} ∩ S = {c}`. These are `p²` sets.
+*Proof.* The lower bound is 20.2, the bound for `q` is 22.2, and by 22.3 the set of the `j` for which `G ∨ K_j` is persistent is closed upwards. It remains to show that `K_N^{G ∨ K_j}`,
+`N = n + j`, is `N`-colourable if `j ≥ q`. Let `[j]` be the vertex set of `K_j`. We call a map `F : V ∪ [j] → [N]` *clean* if the colour of each clique vertex occurs only once.
 
-(c) Let `m` be minimal with `N ≤ m³`. Then `m ≥ 4|V|`. By Bertrand's postulate there is a prime `p` with
-`m < p ≤ 2m`. We have `(|V| - 1) p² ≤ 4(|V| - 1) m² ≤ (m - 4) m² ≤ (m - 1)³ + 1 - n ≤ N - n = j`. ∎
+(a) *The retraction.* Let `F` be clean. Delete the clique vertices `j, …, 1` in this order as in 22.1: when `s` is deleted, replace the colour `n + s` by the present colour of `s`. This colour
+does not occur on the other vertices. So the replacement renames colours injectively, the new map has values in `[n + s - 1]`, and it is clean again. In the end we get
+`R(F) : V → [n]`. By 22.1, `R(F)` and `R(F')` are co-proper if `F` and `F'` are.
 
-*Remark.* By 24.4 `j ≥ C |V|² log |V|` is enough too. By 20.2, `j ≥ χ(K_n^G) - n` is necessary.
+(b) *The colouring.* Let `c : K_n^G → [j]` be a proper colouring. If `F` is not clean, select a colour which occurs on `K_j` and at another vertex. Every vertex has a neighbour with this colour, so
+co-proper maps do not use it. If `F` is clean, select the colour `F(i)` of the clique vertex `i = c(R(F))`. If `F`, `F'` are clean and co-proper, then `i ≠ i'` by (a). So `ii'` is an edge
+of `K_j`, and `F(i) ≠ F'(i')`. ∎
 
-**22.4 Corollary (not found).** Let `Q` be a clique in a finite graph `G` which is completely joined to a set
-`W`, with `|Q| ≥ 64 |W|³`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is persistent.
+*Remark.* `R(F)` depends on the assignment of the colours to the clique vertices, and not only on `F|_V` and the set of the colours which are left for `G`. For `n = 2` and `j = 2` let `F` have
+the values `3, 4` on `V`. If the clique vertices have the colours `1, 2`, then `R(F)` has the values `1, 2` in place of `3, 4`. If they have the colours `2, 1`, it has the values `2, 1`. The earlier
+proofs used only `F|_V` and the set of the remaining colours, and so they needed more cone vertices.
 
-*Proof.* `G[W] ∨ K_{|Q|} → G`; use 22.3 and 2.4. ∎
+For `χ(G) = 5` we get `t ≤ 4(|V(G)| - 1)`. For example `K(2k + 3, k) ∨ K_j` is persistent for all `j ≥ 4 (C(2k + 3, k) - 1)`.
 
-**22.5 Theorem (not found).** For each `n` there is `J` such that for all persistent `G` with `χ(G) = n + 1` and all
-`j ≥ J` the graph `G ∨ K_j` is persistent. More generally `J` depends only on `n` and `q` if `χ(K_n^G) ≤ q`.
+**22.5 Corollary (not found).** Let `Q` be a clique in a finite graph `G` which is completely joined to a set
+`W`, let `χ(G[W]) ≤ m` and `(m - 1)(|W| - 1) ≤ |Q|`. If `χ(G) ≤ χ(G[W]) + |Q|`, then `G` is persistent.
 
-So in the cone conjecture, for given `χ(G)`, only a bounded number of cone vertices is open.
+*Proof.* `G[W] ∨ K_{|Q|} → G`; use 22.4 and 2.4. ∎
 
-*Proof.* *Suppose there is a family `ℋ` of functions `[N] → [n]` such that each `S` with `|S| = n` is mapped
-injectively by some `h ∈ ℋ`. If `q |ℋ| ≤ j`, then `G ∨ K_j` is persistent.* Let `ψ` be a `q`-colouring of `K_n^G`.
-The code of `(f, S)` is `(h, ψ(h ∘ f))`, with `h` injective on `S`. If `f`, `g` are as in 22.1 and `h` is injective on
-`S`, then `h ∘ f` and `h ∘ g` are co-proper, as `f`, `g` have values in `S`. So `ψ(h ∘ f) ≠ ψ(h ∘ g)`.
+**22.6 Theorem (from Tardif 2023).** Let `n ≥ 4`.
+1. For each `J` there is a finite graph `G` with `χ(G) = n + 1` such that `G ∨ K_j` is not persistent for any `j < J`.
+2. More precisely, for `2^k > n` there is such a `G` with at most `3n³ 2^k` vertices and `J = 2^k - n` (not formalized).
 
-For `N ≤ p^{n+2}` and `p > n²(n + 1)` identify `[N]` with polynomials of degree at most `n + 1`. For given `S` there is
-`x` at which all members of `S` have different values. So the functions given by a point `x` and an ordered `n`-tuple
-of values suffice, and `|ℋ| = p^{n+1}`. With Bertrand's postulate `q p^{n+1} ≤ j` for all large `j`. ∎
+*Proof.* Take `H` from 24.8 with `χ(H) = 2^k` and a colouring with `2^k` colours which is wide at `4k + 1`. By 5.1 `K_n^H` is not `n`-colourable. Let `G` be a subgraph of it with
+`χ(G) = n + 1`. Then `G × H` is `n`-colourable, so `H → K_n^G`, and `χ(K_n^G) ≥ 2^k`. Now 1 follows from 20.2. For 2 we count the maps which are used in the proof of 5.1. The sets of colours can be
+taken from the dyadic intervals of `[2^k]`, and each interval is used only for a bounded number of lengths. The details are in the paper. ∎
 
-**22.6 Theorem (not found).** Let `χ(G) = 5` and `q = χ(K_4^G)`.
-1. `G ∨ K_j` is persistent for all `j ≥ q + 5`, and nonpersistent for all `j < q - 4`.
-2. `G ∨ K_j` is persistent for all `j ≥ 4 |V(G)| + 1`.
-3. If `G` is persistent, then `G ∨ K_j` is persistent for all `j ≥ 8`.
-
-*Proof.* The second part of 1 is 20.2. For the other parts let `Ψ` be a selector for `G` at level `3` (16.1). Let
-`f` have the image `T ⊆ S = {s_0 < s_1 < s_2 < s_3}`, and let `c = Ψ(f) ∈ T`. The code of `(f, S)` is the colour `c`, or
-one of the symbols `B_0, …, B_3`, or a symbol `A_x`, where `x = α(f, S)` is a name of the colour of `f` in a
-colouring of `K_S^G`.
-
-| `T` | `c` | code |
-| --- | --- | --- |
-| `S` | any | `A_x` |
-| three elements | the middle one | `A_x` |
-| `s_0 s_1 s_2` or `s_1 s_2 s_3` | not the middle one | `c` |
-| `s_0 s_2 s_3` or `s_0 s_3` | `s_0`, `s_3` | `B_0`, `B_2` |
-| `s_0 s_1 s_3` | `s_0`, `s_3` | `B_1`, `B_3` |
-| `s_2 s_3` | `s_2` | `A_x` |
-| `s_0 s_1` | `s_1` | `A_x` |
-| all other cases | | `c` |
-
-Let `(f, S)`, `(g, S')` be as in 22.1 with the same code, `T = Im f`, `T' = Im g`, `c = Ψ(f)`, `d = Ψ(g)`. Then
-`T, T' ⊆ S ∩ S'`. If `|T ∪ T'| ≤ 3`, then `c ≠ d`. If `|T ∪ T'| = 4`, then `S = S' = T ∪ T'`.
-
-*The code is a colour.* Then `c = d`, so `S = S' = T ∪ T'`. By the table, two sets with the code `c` do not cover `S`:
-for `c = s_0, s_1, s_2, s_3` they are all contained in `S ∖ {s_3}`, `S ∖ {s_0}`, `S ∖ {s_3}`, `S ∖ {s_0}`, respectively.
-
-*The code is `B_0` or `B_1`.* Then `c = min S` and `d = min S'`. As `c ∈ S'` and `d ∈ S`, `c = d`. So `S = S' = T ∪ T'`. But `T`
-and `T'` both miss `s_1`, or both miss `s_2`. For `B_2`, `B_3` use the maxima.
-
-*The code is `A_x`, and `S ≠ S'`.* Then `|T ∪ T'| ≤ 3` and `c ≠ d`. If `|T| = |T'| = 3`, then `T = T'`, and `c = d` is the middle
-element. Let `T` consist of the two largest elements of `S`. If `T'` consists of the two largest elements of `S'`, then
-`T = T'`, since `T, T' ⊆ S ∩ S'`. So `c = d`. If `|T'| = 3`, then `T ⊆ T' ⊆ S`, so `c` is the middle element of `T'`, and
-`c = d`. The same holds for the two smallest elements. It remains the case (*) that `T` consists of the two largest elements
-of `S` and `T'` of the two smallest ones of `S'`, or conversely.
-
-*The names.* If `q = 4`, choose the colouring of `K_S^G` by `S` such that constant maps get their value. Then every map gets
-one of its values. Let `α(f, S) ∈ {0, 1, 2, 3}` be the position of this value in `S`. If `S = S'`, then `α` is different for
-`f` and `g`. In case (*) one position is in `{2, 3}` and the other one in `{0, 1}`. These are `4 + 4` symbols. For general
-`q`, let `α(f, S)` be the colour in a `q`-colouring, but for `T = {s_0, s_1}` one new symbol. Then (*) is excluded. If
-`S = S'` and both maps have the new symbol, then `T = T'` and `c = d = s_1`, a contradiction. These are `q + 1 + 4` symbols.
-
-2. `q ≤ 4(|V| - 1)` by 22.2. ∎
-
-For example `K(2k + 3, k) ∨ K_j` is persistent for all `j ≥ 4 C(2k + 3, k) + 1`. This improves the
-exponential bound of 17.3.
-
-*Remark (computer search, not a formal proof).* The table was found by a SAT solver. No code with seven symbols
-depends only on the positions of `T`, `c` and `x` in `S`. Codes which depend on `S`, `T`, `c`, and on the colours of `f` in
-fixed `4`-colourings of all `K_{S'}^G` with `T ⊆ S'`, do not exist for `j = 1`. So this method does not
-prove the cone conjecture for `χ = 5`. For `2 ≤ j ≤ 7` we do not know whether there are such codes.
+So for fixed `χ(G) ≥ 5` the bound in 22.4 has the right order of magnitude in `|V(G)|`. We do not know whether `t ≤ C |V(G)|` with an absolute constant `C`, or equivalently
+`χ(K_n^G) ≤ C' |V(G)|`. We also do not know whether always `t = χ(K_n^G) - n`. This is true for the graphs in 20.2 and 23.2.
 
 **22.7 Corollary (not found).** There is a persistent finite graph `G` which has no selector at level `χ(G) - 1`.
 
-*Proof.* Take `G₀ ∨ K_j` with `G₀` as in 21.3 and `j = 64 |V(G₀)|³`. ∎
+*Proof.* Take `G₀ ∨ K_j` with `G₀` as in 21.3 and `j = (|V(G₀)| - 1)²`. ∎
 
-So selectors are sufficient but not necessary for persistence, and the cone conjecture cannot be proved
-by showing that persistent graphs have selectors.
+So selectors are sufficient but not necessary for persistence.
 
 ## 23. Four vertices with a common neighbour
 
-By 20.3, the cone conjecture holds for `5`-chromatic graphs with an odd wheel. The hub of the wheel need not be a single
+By 20.1, `5`-chromatic graphs with an odd wheel have selectors with `χ(K_4^G) - 4` extra colours. The hub of the wheel need not be a single
 vertex.
 
 **23.1 Theorem (not found).** Let `n = m + 4`, and let `G` be finite with `χ(G) > n`. Suppose that `G` contains a clique `Q` of
@@ -1033,7 +972,7 @@ both maps avoid `f(Q) ∪ {c}`: for `g` this is co-properness. So on `U` they ha
 `K_S^G` separates them. ∎
 
 **23.2 Corollary (not found).** Let `χ(G) = m + 5`, and let `G` have a shared `m`-hub. Then `G ∨ K_j` is persistent iff
-`χ(K_{m+4}^G) ≤ m + 4 + j`. If `G` is persistent, then so are all `G ∨ K_j` and the joins with robust graphs.
+`χ(K_{m+4}^G) ≤ m + 4 + j`. If `G` is persistent, then so are its joins with robust graphs.
 
 **23.3 Example.** Let `D` be a `5`-cycle together with a new vertex `x_b` for each vertex `b` of the cycle, adjacent to the other
 four vertices of the cycle. Any four vertices of the cycle have a common neighbour. All neighbourhoods are bipartite: the
@@ -1043,24 +982,7 @@ shared `0`-hub, but contains no odd wheel. If `G` contains `D` as an induced sub
 The condition needs triangles: two adjacent vertices of `U` have a common neighbour. So 23.2 says nothing about triangle-free
 graphs.
 
-**23.4 Corollary (not found).** If a persistent graph `G` with `χ(G) = 5` has a nonpersistent cone `G ∨ K_j`, then `j ≤ 7`, and `G`
-contains no connected non-bipartite induced subgraph in which any four vertices have a common neighbour in `G`. In particular
-all neighbourhoods in `G` are bipartite.
-
-*Proof.* 22.6 and 23.2. If the neighbourhood of `x` is not bipartite, take a non-bipartite component of it. ∎
-
-**23.5 Theorem (not found).** Let `G` be persistent with `χ(G) = m + 5`, and `N = m + 4 + j`. Let `H` be finite with `χ(H) > N`, and
-let `φ : G ∨ K_j → K_N^H` be a homomorphism, so that `H` shows that `G ∨ K_j` is nonpersistent. Then the common neighbourhood in
-`K_N^H` of the images of the `j` cone vertices has no shared `m`-hub.
-
-*Proof.* Let `D` be the graph induced on this common neighbourhood. Restriction to `G` is a homomorphism
-`K_n^{G ⊔ D} → K_n^G`, where `n = m + 4`. So `χ(K_n^{G ⊔ D}) ≤ n`. If `D` has a shared `m`-hub, then so has `G ⊔ D`, and by 23.1 it
-has a selector at level `n`. By 15.3 `χ(K_N^{(G ⊔ D) ∨ K_j}) ≤ N`. But `φ` and the inclusion of `D` give a homomorphism
-`(G ⊔ D) ∨ K_j → K_N^H`, and so `H → K_N^{(G ⊔ D) ∨ K_j}`. So `χ(H) ≤ N`, a contradiction. ∎
-
-So for `χ(G) = 5` a counterexample to the cone conjecture gives a vertex `z` of some `K_5^H` with `χ(H) ≥ 6` whose
-neighbourhood contains an image of `G`, but no odd wheel. If a neighbourhood in `K_5^H` which is not `4`-colourable always
-contained an odd wheel, then the cone conjecture would hold for `χ = 5`. We do not know whether this is true.
+Earlier versions had two more statements here about counterexamples to the cone conjecture. By 22.3 there are none.
 
 ## 24. The number of vertices and edges
 
@@ -1094,43 +1016,22 @@ colour of its partner in `Q`. This is a proper colouring of `G`. The other inequ
 *Proof.* Take `U` minimal. Each `u ∈ U` has at least `n` neighbours in `U`, since otherwise an `n`-colouring of `G[U ∖ {u}]` extends
 to `u`. Sum the degrees. ∎
 
-**24.4 Theorem, a better bound for the cones (not found).** Let `χ(G) = n + 1`, `w = |V(G)|` and `n + j < 2^L`. If `w(w + n)L ≤ j`,
-then `G ∨ K_j` is persistent.
+**24.4 The bound for the cones.** We use 22.5: a clique `Q` which is completely joined to a set `W` makes `G` persistent if `χ(G) = χ(G[W]) + |Q|` and `(χ(G[W]) - 1)(|W| - 1) ≤ |Q|`.
+Earlier versions had a weaker bound with a logarithm, which also appeared in 24.5, 24.6, 24.13, 25.3, 25.4 and 25.6.
 
-This improves 22.3 from `w³` to about `w² log w`. The proof is in [GraphCity](../graph_city/GraphCity/Coloring/ConeOrder.lean).
-
-*Proof.* We use codes as in 22.1. So let `f : V → S` with `|S| = n`, `S ⊆ [N]`, `N = n + j`. For a vertex `u` let `B(u)` be the set of the colours
-in `S` which `f` does not use on the neighbours of `u`. A vertex `u` and a linear order `σ` of `[N]` *serve* `(f, S)` if `f(u)` is
-`σ`-larger than all elements of `B(u)`.
-
-(a) *If `f`, `g` are co-proper, `f, g : V → S ∩ T`, then no `(u, σ)` serves `(f, S)` and `(g, T)`.* The colour `g(u)` is in `S`, and `f` does not use
-it on the neighbours of `u`. So `g(u) ∈ B(u)`, and `g(u) < f(u)`. By symmetry `f(u) < g(u)`.
-
-(b) *There is a nonempty set `D ⊆ V` such that `|B(u)| < |D|` and `f(u) ∉ B(u)` for all `u ∈ D`.* Let `V₀` be the set of the vertices with a neighbour of
-the same colour. If the sets `B(u)`, `u ∈ V₀`, satisfied Hall's condition, we could give the vertices in `V₀` distinct new colours from
-these sets. The result would be a proper colouring of `G` with colours in `S`. So Hall's condition fails for some `D ⊆ V₀`.
-
-(c) *A random pair `(u, σ)` serves `(f, S)` with probability at least `1/w`.* The vertex `u` is in `D` with probability `|D|/w`. In this case `f(u)`
-is the largest element of `B(u) ∪ {f(u)}` with probability at least `1/|D|`.
-
-(d) There are less than `2^{(w+n)L}` pairs `(f, S)`. We choose pairs `(u, σ)` one after the other, such that each serves at least the fraction
-`1/w` of the `(f, S)` which are not yet served. After `w` steps at most half of them are left. So `w(w + n)L ≤ j` pairs serve all
-`(f, S)`. These are the codes. ∎
-
-**24.5 Theorem, few vertices (not found).** Let `χ(G) = k ≤ 2^L`.
-1. If `17 (|V(G)| - k)² L ≤ k`, then `G` is persistent. So `|V(G)| ≤ k + √(k / (17⌈log₂ k⌉))` is sufficient.
+**24.5 Theorem, few vertices (not found).** Let `χ(G) = k`.
+1. If `6 (|V(G)| - k)² ≤ k`, then `G` is persistent. So `|V(G)| ≤ k + √(k/6)` is sufficient.
 2. If `|V(G)| ≤ k + 2`, then `G` is persistent, for every `k`.
 
-*Proof.* Let `p = |V(G)| - k`, and take `Q`, `W` from 24.2. Then `G[W] ∨ K_{|Q|}` is a subgraph of `G` with chromatic number `k`. By 2.4 it is
-enough that it is persistent. We have `|W| ≤ 3p` and `χ(G[W]) = k - |Q| ≤ 2p`. By 24.4 it is persistent if
-`3p(3p + 2p)L ≤ |Q|`, and this holds if `15p²L ≤ k - 2p`. This gives 1. For 2 we may assume `k ≥ 5`, by 3.1. Now `χ(G[W]) ≤ 4`. Move
+*Proof.* Let `p = |V(G)| - k ≥ 1`, and take `Q`, `W` from 24.2. We have `|W| ≤ 3p` and `χ(G[W]) = k - |Q| ≤ 2p`. By 22.5 `G` is persistent if
+`(2p - 1)(3p - 1) ≤ |Q|`, and this holds if `6p² - 5p + 1 ≤ k - 2p`. This gives 1. For 2 we may assume `k ≥ 5`, by 3.1. Now `χ(G[W]) ≤ 4`. Move
 `4 - χ(G[W])` vertices from `Q` to `W`. Then `χ(G[W]) = 4`, and `G[W] ∨ K_{k-4}` is persistent by 8.4. ∎
 
 Part 2 is weaker than 9.1, but it does not use the classification of small critical graphs, and it is formalized.
 
-**24.6 Theorem, few edges (not found).** Let `χ(G) = n + 1 ≤ 2^L`.
-1. If `17 (2|E(G)| - n(n+1))² L ≤ (n+1) n²`, then `G` is persistent. So
-   `|E(G)| ≤ n(n+1)/2 + n √((n+1) / (68⌈log₂(n+1)⌉))` is sufficient.
+**24.6 Theorem, few edges (not found).** Let `χ(G) = n + 1`.
+1. If `6 (2|E(G)| - n(n+1))² ≤ (n+1) n²`, then `G` is persistent. So
+   `|E(G)| ≤ n(n+1)/2 + n √((n+1) / 24)` is sufficient.
 2. If `2|E(G)| < n(n+4)`, then `G` is persistent, for every `n`.
 
 *Proof.* Let `2|E(G)| < n(n + p + 2)`. By 24.3 there is `U` with `χ(G[U]) = n + 1` and `|U| ≤ n + 1 + p`. By 2.4 it is enough that `G[U]` is
@@ -1210,24 +1111,23 @@ For nonpersistence alone 24.10 is stronger.
 `v(k)` in the same way for vertices. By 24.10 these numbers exist for
 all `k ≥ 9`. For large `k`
 
-`k + √(k / (17⌈log₂ k⌉)) - 1 ≤ v(k) ≤ (3 + o(1)) k` and `k²/2 + c k^{3/2} / √(log k) ≤ e(k) ≤ (5/2 + o(1)) k²`
+`k + √(k/6) - 1 ≤ v(k) ≤ (3 + o(1)) k` and `k²/2 + c k^{3/2} ≤ e(k) ≤ (5/2 + o(1)) k²`
 
 with a constant `c > 0`. So the bound for `e` has the right order, and the factor is between `1/2` and `5/2`. The excess over the trivial bounds `k` and
 `k(k-1)/2` is not known. See [`Conjectures/EdgeCount.lean`](../HedetniemiCompatible/Conjectures/EdgeCount.lean).
 
-*Remark (not formalized).* The upper bound `w(w + n)L` in 24.4 has two factors. The fractional chromatic number of the graph on all pairs
-`(f, S)` is at most `w`, by (a) and (c). The factor `(w + n)L` is lost in the greedy step. If it could be replaced by a constant, the excess
-could be linear in `k`. On the other side, the graphs in 24.10 need two vertices `s_{ij}`, `t_{ij}` for each class `(i, b)` of the wide colouring, up to lower
+*Remark (not formalized).* If `t ≤ C |V(G)|` in 22.4 with an absolute constant `C`, then the excess could be linear in `k`: in 24.5 it would be enough that `3Cp ≤ k - 2p`. So a positive answer to the
+question after 22.6 implies `LinearExcessStatement`. On the other side, the graphs in 24.10 need two vertices `s_{ij}`, `t_{ij}` for each class `(i, b)` of the wide colouring, up to lower
 order terms. To get excess `o(k)` in this way, vertices would have to work for many values of `i` at the same time. The
 cliques `{t_{ij} : j ∈ J}` do not allow this: `K_{k+1} × K_k` has only one `k`-colouring up to a permutation of the colours, the one from the second factor.
 So the colours near the class `(i, b)` are determined, and for `k ≥ 2` a vertex which belongs to the cliques of `i` and of `i'` would need two
 different colours at some vertex of `G` which is near a class of `i` and a class of `i'`.
 
-**24.13 Theorem, few missing edges (not found).** If `m` pairs of vertices of `G` are not adjacent, `|V(G)| ≤ 2^L` and `10m²L ≤ |V(G)|`, then `G`
+**24.13 Theorem, few missing edges (not found).** If `m` pairs of vertices of `G` are not adjacent and `4m² ≤ |V(G)|`, then `G`
 is persistent.
 
 *Proof.* Let `W` be the set of the vertices with a nonneighbour, so `|W| ≤ 2m`. The other vertices form a clique `Q` which is completely joined to `W`, and
-`χ(G[W]) ≤ |W|`. So `|W| · 2|W| · L ≤ 8m²L ≤ |V(G)| - 2m ≤ |Q|`. Use 24.4 for `G[W] ∨ K_{|Q|} → G`, and 2.4. ∎
+`χ(G[W]) ≤ |W|`. For `m ≥ 1` we have `(|W| - 1)² ≤ (2m - 1)² ≤ 4m² - 2m ≤ |V(G)| - 2m ≤ |Q|`. Use 22.5. ∎
 
 **24.14 Theorem, many edges (a direct consequence of Turán 1941).** If `χ(G) = n + 1` and `G` has more edges than the Turán graph
 `T_n(N)`, `N = |V(G)|`, then `G` is persistent. In particular `2n |E(G)| > (n-1) N^2` is sufficient.
@@ -1247,8 +1147,8 @@ We compare persistence with parameters which were not used above. The results ar
 | Parameter | Sufficient | Not sufficient |
 |---|---|---|
 | minimum degree `δ`, with `N = \|V(G)\|` | `δ > (3n-4)/(3n-1) N`, `n = χ - 1` (25.1) | `δ ≥ (1 - 1/(χ - 2√χ - O(1))) N` (25.2) |
-| surface with Heawood number `h` | `χ ≥ h - c √(h / log h)` (25.4) | `χ ≥ h/√15 - o(h)` (25.5) |
-| maximum degree `Δ`, large | `χ ≥ Δ - c √(Δ / log Δ)` (25.6) | `χ ≥ Δ/3 - o(Δ)` (24.10) |
+| surface with Heawood number `h` | `χ ≥ h - c √h` (25.4) | `χ ≥ h/√15 - o(h)` (25.5) |
+| maximum degree `Δ`, large | `χ ≥ Δ - c √Δ` (25.6) | `χ ≥ Δ/3 - o(Δ)` (24.10) |
 | fractional, circular, local chromatic number | | equal to `χ` (25.9) |
 | vertex-transitivity | | (25.9) |
 | degeneracy | | equal to `χ - 1`, the least value (25.10) |
@@ -1265,16 +1165,16 @@ graph maps to `G` and contains it, so it is nonpersistent with the same chromati
 size `nx` for the cone vertices, and of size `1` for the others. The number of vertices which are not adjacent to a given vertex is at most
 `nx + |V(G)|`, and `N ≥ cx + jnx`. For `x → ∞` we get `ρ → j + c/n > χ - n - k - 1`. We may take `n` and `k` close to `√χ`. ∎
 
-**25.3 Theorem, sparse subgraphs.** Let `χ(G) = n + 1 ≤ 2^L`. Suppose that `2|E(G[U])| ≤ a|U| + b` for each set `U` with more than `n` vertices. If
-`b < (n - a)(n + p + 2)` and `15p²L + 2p ≤ n + 1`, then `G` is persistent.
+**25.3 Theorem, sparse subgraphs.** Let `χ(G) = n + 1`. Suppose that `2|E(G[U])| ≤ a|U| + b` for each set `U` with more than `n` vertices. If
+`b < (n - a)(n + p + 2)` and `6p² ≤ n + 1`, then `G` is persistent.
 
 *Proof.* There is a set `U` with `χ(G[U]) = n + 1` such that each vertex of `G[U]` has degree at least `n` (see 24.3). So `n|U| ≤ a|U| + b`, and
 `|U| ≤ n + 1 + p`. Now use 24.5 for `G[U]`, and 2.4. ∎
 
 **25.4 Theorem, graphs on surfaces.** Let `h` be the Heawood number of a surface, that is, the largest chromatic number which Heawood's bound allows. Let `G`
-be a graph on this surface, `χ(G) = h - q ≤ 2^L`. If `60(q + 1)²L + 4(q + 1) ≤ χ(G)`, then `G` is persistent.
+be a graph on this surface, `χ(G) = h - q`. If `24(q + 1)² ≤ χ(G)`, then `G` is persistent.
 
-So for some constant `c > 0`, all graphs on the surface with `χ(G) ≥ h - c √(h / log h)` are persistent, if `h` is large. For `q = 0` this is clear: if the surface is not the
+So for some constant `c > 0`, all graphs on the surface with `χ(G) ≥ h - c √h` are persistent, if `h` is large. For `q = 0` this is clear: if the surface is not the
 sphere, a graph with `χ(G) = h` contains `K_h` (Dirac 1952, Albertson–Hutchinson 1979).
 
 *Proof.* Let `g` be the Euler genus. By Euler's formula a graph with `N ≥ 3` vertices on the surface has at most `3N + 3g - 6` edges. By the definition of
@@ -1287,11 +1187,11 @@ In Lean the surface is replaced by the inequality for the numbers of edges, whic
 24.10 are on surfaces with `g ≤ (5/2 + o(1))χ²`, and `h = (√6 + o(1))√g ≤ (√15 + o(1))χ`.
 
 **25.6 Theorem, maximum degree (from Molloy–Reed 2014; not formalized).** There is `Δ₀` such that the following holds for all `G` with maximum degree
-`Δ ≥ Δ₀`. If `χ(G) = k` and `17(Δ + 1 - k)²⌈log₂ k⌉ ≤ k`, then `G` is persistent.
+`Δ ≥ Δ₀`. If `χ(G) = k` and `6(Δ + 1 - k)² ≤ k`, then `G` is persistent.
 
 *Proof.* Let `r` be the largest integer with `(r + 1)(r + 2) ≤ Δ`. Molloy and Reed proved: if `Δ` is large, `c ≥ Δ - r + 1` and `χ(G) > c`, then there is a vertex
 `v` such that `v` and its neighbours induce a graph which is not `c`-colourable. Apply this with `c = k - 1`. The condition holds for large `Δ`, since
-`Δ + 1 - k ≤ √k/4`. So there is a set `U` with `χ(G[U]) = k` and `|U| ≤ Δ + 1`. Now use 24.5 for `G[U]`, and 2.4. ∎
+`Δ + 1 - k ≤ √(k/6)`. So there is a set `U` with `χ(G[U]) = k` and `|U| ≤ Δ + 1`. Now use 24.5 for `G[U]`, and 2.4. ∎
 
 **25.7 Theorem (vertex-transitive graphs with the same odd girth).** Let `F` be a graph on a finite set `X`. Let `C(F)` be the graph on `(ℤ/2)^X` in which `f` and
 `f + e_u + e_v` are adjacent for all edges `uv` of `F`. Then `C(F)` is a Cayley graph, it contains `F`, and it has the same odd girth as `F`.
@@ -1643,7 +1543,7 @@ In the notes `G₁` and `G₂` are connected, and regular of the same degree. Th
 ## 29. Open here
 
 Conjectures with a Lean statement and partial results are in
-[`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): cones and joins,
+[`HedetniemiCompatible/Conjectures/`](../HedetniemiCompatible/Conjectures/README.md): joins,
 Kneser graphs with fixed `k`, independence number two, pinning, the number of vertices and edges, and
 tree-width. For expansion see the question after 26.6.
 
@@ -1763,8 +1663,6 @@ homomorphisms to each other, and `A ⊔ F` is nonpersistent with the same chroma
   (1960) 13–20.
 * A. J. Hoffman, *On eigenvalues and colorings of graphs*, Graph Theory and its Applications (1970) 79–91.
 * D. Karger, R. Motwani, M. Sudan, *Approximate graph coloring by semidefinite programming*, J. ACM 45 (1998) 246–265.
-* W. H. Kautz, R. C. Singleton, *Nonrandom binary superimposed codes*, IEEE Trans. Inform. Theory 10 (1964)
-  363–377.
 * J. Körner, C. Pilotto, G. Simonyi, *Local chromatic number and Sperner capacity*, J. Combin. Theory Ser. B 95 (2005)
   101–117.
 * D. Kőnig, *Gráfok és mátrixok*, Mat. Fiz. Lapok 38 (1931) 116–119.
@@ -1779,6 +1677,7 @@ homomorphisms to each other, and `A ⊔ F` is nonpersistent with the same chroma
 * J. Nešetřil, V. Rödl, *Chromatically optimal rigid graphs*, J. Combin. Theory Ser. B 46 (1989) 133–141.
 * Notes `algebra/hedetniemi/NOTES.md` and `algebra/hedetniemi/CLASSIFICATION.md` in https://github.com/elazarg/fresh, commit
   `cdb07b9`, written by a language model.
+* Note *Persistence under clique joins*, 30 December 2026, written by GPT Astra (`CliqueJoins.pdf`).
 * S. Raanes, *Counterexamples to the weak Hedetniemi Conjecture*, arXiv:2608.07818 (2026).
 * N. W. Sauer, X. Zhu, *An approach to Hedetniemi's conjecture*, J. Graph Theory 16 (1992) 423–436.
 * A. Schrijver, *Vertex-critical subgraphs of Kneser-graphs*, Nieuw Arch. Wisk. 26 (1978) 454–461.

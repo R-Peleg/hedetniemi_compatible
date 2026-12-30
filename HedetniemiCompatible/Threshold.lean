@@ -20,8 +20,11 @@ Let `χ(G) = n + 1`.
   clique of size `n`, or, if `χ(G) = 5`, an odd wheel. For such graphs `χ(K_n ^ G) - n` is the exact
   number of cone vertices needed. In particular it is finite, and all larger cones are persistent
   too.
-* `Persistent.join_top_of_hasHub`, `Persistent.join_robust_of_hasHub`: for these graphs
-  persistence passes to cones, and to joins with robust graphs.
+* `Persistent.join_robust_of_hasHub`: for these graphs persistence passes to joins with robust
+  graphs.
+
+For all graphs `G ∨ K_j` is persistent if `j ≥ χ(K_n ^ G)`, and persistence passes to cones: see
+`EventualCones.lean`.
 
 We did not find these statements in the literature. The human-readable proofs are in
 `docs/theorems.md`.
@@ -132,12 +135,6 @@ theorem Persistent.hasSelector_of_hasHub [Finite V] (h : Persistent G)
   have h1 : HasSelector G (m + 3) (Fin 0) := hhub.hasSelector (chromaticNumber_eq_succ_iff.1 hG).2
     ((persistent_iff_colorGraph hG).1 h)
   exact h1.map ⟨fun i ↦ i.elim0, fun i ↦ i.elim0⟩
-
-/-- Persistence passes to all iterated cones, for graphs with such a subgraph. -/
-theorem Persistent.join_top_of_hasHub [Finite V] (h : Persistent G)
-    (hG : G.chromaticNumber = (m + 3 + 1 : ℕ)) (hhub : HasHub G m) (j : ℕ) :
-    Persistent (join G (⊤ : SimpleGraph (Fin j))) :=
-  persistent_join_top_of_hasSelector (E := Empty) hG (h.hasSelector_of_hasHub hG hhub) (by simp)
 
 /-- Persistence passes to joins with robust graphs, for graphs with such a subgraph. -/
 theorem Persistent.join_robust_of_hasHub [Finite V] [Nonempty W] (h : Persistent G)

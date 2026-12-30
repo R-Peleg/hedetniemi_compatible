@@ -31,27 +31,25 @@ Earlier versions said *compatible*.
 | Large odd girth is never sufficient for `χ ≥ 5` | `exists_not_persistent_large_odd_girth` | note |
 | `4`-chromatic graphs have colour-symmetric selectors | `GraphCity.Selector.hasSelector_three` | strengthens El-Zahar–Sauer 1985 |
 | `R ∨ S` with `χ(R) = 4` and `S` robust, e.g. an odd cycle | `persistent_join_of_four`, `persistent_join_four_three` | not found in the literature |
-| Persistent with `ω ≥ χ - 1` ⇒ all iterated cones are persistent | `Persistent.join_top` | not found in the literature |
 | `5`-chromatic, no independent set separates two odd cycles ⇒ `G ∨ K_j` is persistent for large `j` | `persistent_join_top_of_unseparated` | not found in the literature |
 | `K(2k + 3, k) ∨ K_j` is persistent for large `j`; so a cone can be persistent over a nonpersistent graph | `persistent_kneser_three_join_top`, `exists_persistent_cone_not_persistent` | not found in the literature |
 | `K(m, 2)` is persistent for all `m` | `persistent_kneser_two` | not found; a case of a conjecture of the note |
 | A Hajós sum with `K_{n+1}` is persistent iff the other graph is not pinned-incompatible | `persistent_hajosSum_top_iff` | not found in the literature |
 | Pinned-incompatible critical graphs exist iff nonpersistent critical graphs with `ω = χ - 1` do | `exists_pinned_iff_exists_clique` | not found in the literature |
 | Clique of size `χ - 4` joined to an odd cycle, e.g. `χ = 5` with an odd wheel: `G ∨ K_j` is persistent iff `χ(K_n^G) ≤ n + j`, `n = χ(G) - 1` | `persistent_join_top_iff_of_hasHub` | not found in the literature |
-| The same graphs: if `G` is persistent, so are its iterated cones | `Persistent.join_top_of_hasHub` | not found in the literature |
 | Graphs of large chromatic number without selectors, even with extra colours | `GraphCity.Selector.exists_not_hasSelector` | not found in the literature |
-| **Every graph:** `G ∨ K_j` is persistent for all `j ≥ 64 \|V(G)\|^3` | `persistent_join_top_of_cubic_le` | not found in the literature |
-| The same for `j ≥ w(w + n)L`, where `w = \|V(G)\|`, `χ(G) = n + 1`, `n + j < 2^L`: about `w^2 log w` cones | `persistent_join_top_of_order` | not found in the literature |
-| `G` persistent ⇒ `G ∨ K_j` persistent for all `j ≥ J(χ(G))` | `exists_forall_persistent_join_top` | not found in the literature |
-| `χ(G) = 5`: `G ∨ K_j` is persistent for `j ≥ χ(K_4^G) + 5`, and for `j ≥ 8` if `G` is persistent | `persistent_join_top_of_five`, `Persistent.join_top_of_five` | not found in the literature |
-| `χ(G) = 5`, `G` persistent, any four vertices of some odd cycle have a common neighbour ⇒ all `G ∨ K_j` persistent | `Persistent.join_top_of_hasSharedHub` | not found in the literature |
-| Few vertices, `χ ≤ 2^L`: `17 (\|V(G)\| - χ)^2 L ≤ χ`, or `\|V(G)\| ≤ χ + 2` | `persistent_of_sq_card_sub_le`, `persistent_of_card_le_add_two` | not found in the literature |
-| **Few edges**, `χ = n + 1 ≤ 2^L`: `\|E(G)\| ≤ n(n+1)/2 + n √((n+1)/(68L))`, or `2\|E(G)\| < n(n+4)` | `persistent_of_sq_card_edgeFinset_sub_le`, `persistent_of_card_edgeFinset_lt` | not found in the literature |
+| **Cones:** `G` persistent ⇒ `G ∨ K_1` and all `G ∨ K_j` persistent (note, Conjecture 2) | `Persistent.cone`, `Persistent.join_top` | GPT Astra; not found in the literature |
+| **Every graph:** there is `t` with `χ(K_n^G) - n ≤ t ≤ χ(K_n^G)`, `n = χ(G) - 1`, such that `G ∨ K_j` is persistent iff `j ≥ t` | `exists_threshold` | GPT Astra; not found in the literature |
+| Here `t ≤ n(\|V(G)\| - α(G)) ≤ (\|V(G)\| - 1)^2` | `persistent_join_top_of_isIndepSet`, `persistent_join_top_of_sq_le` | GPT Astra; not found in the literature |
+| For each `χ(G) ≥ 5` the number `t` is unbounded | `exists_not_persistent_join_top` | from Tardif 2023 |
+| `χ(G) = 5` and any four vertices of some odd cycle have a common neighbour: `G ∨ K_j` is persistent iff `χ(K_4^G) ≤ 4 + j` | `persistent_join_top_iff_of_hasSharedHub` | not found in the literature |
+| Few vertices: `6 (\|V(G)\| - χ)^2 ≤ χ`, or `\|V(G)\| ≤ χ + 2` | `persistent_of_sq_card_sub_le`, `persistent_of_card_le_add_two` | not found in the literature |
+| **Few edges**, `χ = n + 1`: `\|E(G)\| ≤ n(n+1)/2 + n √((n+1)/24)`, or `2\|E(G)\| < n(n+4)` | `persistent_of_sq_card_edgeFinset_sub_le`, `persistent_of_card_edgeFinset_lt` | not found in the literature |
 | **Not sufficient:** for each `χ ≥ 9`, nonpersistent graphs with exactly `N` vertices for all `N ≥ χ + 2(√χ + 2)^2`, and with exactly `E` edges for all `E ≥ (5/2)χ^2 + 11χ(√χ + 2)` | `exists_not_persistent_card_eq`, `exists_not_persistent_card_edgeFinset_eq` | construction of Wrochna 2020 with cones |
-| Few missing edges: `m` nonadjacent pairs, `10 m^2 L ≤ \|V(G)\| ≤ 2^L` | `persistent_of_sq_card_compl_le` | not found in the literature |
+| Few missing edges: `m` nonadjacent pairs, `4 m^2 ≤ \|V(G)\|` | `persistent_of_sq_card_compl_le` | not found in the literature |
 | Many edges: more than the Turán graph with `χ - 1` parts | `persistent_of_card_turanGraph_lt` | from Turán 1941 |
 | Minimum degree more than `(3n - 4)/(3n - 1) \|V(G)\|`, `χ = n + 1` | `persistent_of_lt_minDegree` | from Andrásfai–Erdős–Sós 1974 |
-| **Surfaces:** `χ(G) = h - q` with `h` the Heawood number and `60(q + 1)^2 L + 4(q + 1) ≤ χ(G) ≤ 2^L` | `persistent_of_heawood` | not found in the literature |
+| **Surfaces:** `χ(G) = h - q` with `h` the Heawood number and `24(q + 1)^2 ≤ χ(G)` | `persistent_of_heawood` | not found in the literature |
 | **Not sufficient:** vertex-transitive with `χ(G) = \|V(G)\|/α(G)`, so `χ` equals the fractional and the circular chromatic number | `exists_not_persistent_vertexTransitive` | not found in the literature |
 | **Not sufficient:** degeneracy `χ - 1`, the least possible value | `exists_isDegenerate_not_persistent` | not found in the literature |
 | **Not sufficient:** tree-width `χ + 1`; the least possible value is `χ - 1` | `exists_not_persistent_eliminationWidth` | not found in the literature |
@@ -80,7 +78,8 @@ Earlier versions said *compatible*.
 "Note" means the unpublished note *Hedetniemi compatible graphs*, an earlier session of this project.
 "[notes]" means the notes [`NOTES.md`](https://github.com/elazarg/fresh/blob/main/algebra/hedetniemi/NOTES.md) and
 [`CLASSIFICATION.md`](https://github.com/elazarg/fresh/blob/main/algebra/hedetniemi/CLASSIFICATION.md) in `elazarg/fresh`, which were
-written by GPT Astra. See Section 27 of [docs/theorems.md](docs/theorems.md).
+written by GPT Astra. See Section 27 of [docs/theorems.md](docs/theorems.md). "GPT Astra" in the table means its note
+*Persistence under clique joins* of 30 December 2026. See Section 22.
 
 Statements, human proofs and references: [docs/theorems.md](docs/theorems.md).
 
@@ -90,6 +89,7 @@ Conjectures and partial results: [HedetniemiCompatible/Conjectures/](HedetniemiC
 
 * `HedetniemiCompatible/`: results about persistence. `Audit.lean` checks the axioms.
 * `HedetniemiCompatible/Conjectures/`: open statements with partial results.
+* `paper/`: draft of a paper on joins with cliques.
 * `graph_city/`: submodule of [GraphCity](https://github.com/R-Peleg/graph_city), branch
   `hedetniemi`, holding the generic graph theory.
 

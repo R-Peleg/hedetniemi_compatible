@@ -8,7 +8,7 @@ import HedetniemiCompatible.EdgeCount
 /-!
 # How many vertices and edges can be allowed?
 
-Let `χ(G) = k`. If `|V(G)| ≤ k + c √(k / log k)`, then `G` is persistent
+Let `χ(G) = k`. If `|V(G)| ≤ k + √(k / 6)`, then `G` is persistent
 (`persistent_of_sq_card_sub_le`). On the other hand, for each `k ≥ 9` there is a nonpersistent graph
 with at most `k + 2 (√k + 2) ^ 2` vertices (`exists_not_persistent_explicit`). This is about `3 k`.
 We do not know the right order of magnitude of the excess `|V(G)| - k`.

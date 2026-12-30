@@ -17,13 +17,8 @@ always the same vertex, but there are such graphs without odd wheels.
 
 * `persistent_join_top_iff_of_hasSharedHub`: `G ∨ K_j` is persistent iff `χ(K_{m + 4} ^ G) ≤ m + 4 +
   j`.
-* `Persistent.join_top_of_hasSharedHub`, `Persistent.join_robust_of_hasSharedHub`: if `G` is
-  persistent, so are its iterated cones and its joins with robust graphs.
-* `Persistent.not_hasSharedHub_of_hom`: let `G` be any persistent graph with `χ(G) = m + 5`. Suppose
-  `G ∨ K_j` is not persistent, and `H` shows this: `H` is not `N`-colourable with `N = m + 4 + j`,
-  but there is a homomorphism `G ∨ K_j → K_N ^ H`. Then the common neighbourhood in `K_N ^ H` of the
-  images of the cone vertices contains an image of `G`, but it has no shared `m`-hub. In particular,
-  if `χ(G) = 5`, then this neighbourhood contains no odd wheel.
+* `Persistent.join_robust_of_hasSharedHub`: if `G` is persistent, so are its joins with robust
+  graphs.
 
 We did not find these statements in the literature. The human-readable proofs are in
 `docs/theorems.md`.
@@ -54,62 +49,10 @@ theorem Persistent.hasSelector_of_hasSharedHub [Finite V] (h : Persistent G)
     ((persistent_iff_colorGraph hG).1 h)
   exact h1.map ⟨fun i ↦ i.elim0, fun i ↦ i.elim0⟩
 
-/-- Persistence passes to all iterated cones, for graphs with a shared hub. -/
-theorem Persistent.join_top_of_hasSharedHub [Finite V] (h : Persistent G)
-    (hG : G.chromaticNumber = (m + 4 + 1 : ℕ)) (hhub : HasSharedHub G m) (j : ℕ) :
-    Persistent (join G (⊤ : SimpleGraph (Fin j))) :=
-  persistent_join_top_of_hasSelector (E := Empty) hG (h.hasSelector_of_hasSharedHub hG hhub)
-    (by simp)
-
 /-- Persistence passes to joins with robust graphs, for graphs with a shared hub. -/
 theorem Persistent.join_robust_of_hasSharedHub [Finite V] [Nonempty W] (h : Persistent G)
     (hG : G.chromaticNumber = (m + 4 + 1 : ℕ)) (hhub : HasSharedHub G m)
     (hH : H.chromaticNumber = (b + 1 : ℕ)) (hr : Robust H b) : Persistent (join G H) :=
   persistent_join_of_hasSelector (E := Empty) hG (h.hasSelector_of_hasSharedHub hG hhub) hH hr
-
-/-- If a graph `D` maps to the common neighbourhood of the images of the cone vertices, then a
-homomorphism from `G ∨ K_j` extends to the iterated cone over the disjoint union of `G` and `D`. -/
-def joinSumHom {V' V'' : Type*} {D : SimpleGraph V'} {K : SimpleGraph V''}
-    (φ : join G (⊤ : SimpleGraph (Fin j)) →g K) (δ : D →g K)
-    (hδ : ∀ d i, K.Adj (δ d) (φ (.inr i))) : join (G ⊕g D) (⊤ : SimpleGraph (Fin j)) →g K where
-  toFun := Sum.elim (Sum.elim (fun v ↦ φ (.inl v)) δ) fun i ↦ φ (.inr i)
-  map_rel' := by
-    rintro ((u | u) | i) ((v | v) | i') huv
-    · have h : (G ⊕g D).Adj (.inl u) (.inl v) := join_adj_inl.1 huv
-      have h : G.Adj u v := h
-      exact φ.map_adj (join_adj_inl.2 h)
-    · have h : (G ⊕g D).Adj (.inl u) (.inr v) := join_adj_inl.1 huv
-      simp at h
-    · exact φ.map_adj join_adj_inl_inr
-    · have h : (G ⊕g D).Adj (.inr u) (.inl v) := join_adj_inl.1 huv
-      simp at h
-    · have h : (G ⊕g D).Adj (.inr u) (.inr v) := join_adj_inl.1 huv
-      have h : D.Adj u v := h
-      exact δ.map_adj h
-    · exact hδ u i'
-    · exact φ.map_adj join_adj_inr_inl
-    · exact (hδ v i).symm
-    · have h : i ≠ i' := join_adj_inr.1 huv
-      exact φ.map_adj (join_adj_inr.2 h)
-
-/-- **Where a counterexample has to live.** Let `G` be persistent with `χ(G) = m + 5`, and let `H`
-be a finite graph which is not `N`-colourable, `N = m + 4 + j`. If `φ : G ∨ K_j → K_N ^ H` is a
-homomorphism, then the common neighbourhood of the images of the cone vertices has no shared
-`m`-hub. -/
-theorem Persistent.not_hasSharedHub_of_hom [Finite V] [Finite W] (h : Persistent G)
-    (hG : G.chromaticNumber = (m + 4 + 1 : ℕ)) (hH : ¬ H.Colorable (m + 4 + j))
-    (φ : join G (⊤ : SimpleGraph (Fin j)) →g colorGraph (m + 4 + j) H) :
-    ¬ HasSharedHub ((colorGraph (m + 4 + j) H).induce
-      {y | ∀ i, (colorGraph (m + 4 + j) H).Adj y (φ (.inr i))}) m := by
-  intro hD
-  have h1 := (hasSelector_sum_of_hasSharedHub (j := 0) (chromaticNumber_eq_succ_iff.1 hG).2
-    ((persistent_iff_colorGraph hG).1 h) hD).map (E' := Empty)
-      ⟨fun i ↦ i.elim0, fun i ↦ i.elim0⟩
-  have h2 := h1.join_complete j
-  have := isEmpty_hom_iff.2 h2.not_colorable
-  let θ := joinSumHom φ (Embedding.induce
-    {y | ∀ i, (colorGraph (m + 4 + j) H).Adj y (φ (.inr i))}).toHom fun d i ↦ d.2 i
-  refine hH (h2.colorGraph_colorable.of_hom ⟨fun x y ↦ θ y x, fun {x x'} hx ↦ ?_⟩)
-  exact adj_iff_coproper.2 fun y y' hy ↦ (θ.map_adj hy).2 hx
 
 end HedetniemiCompatible

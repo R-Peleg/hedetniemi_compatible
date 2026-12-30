@@ -7,11 +7,11 @@ are never assumed. Every theorem here is proved, and the partial results are lis
 
 | Statement | Lean | Status |
 | --- | --- | --- |
-| `G` persistent ⇒ `G ∨ K_1` persistent (note, Conjecture 2) | `ConeConjecture` | open |
-| `G`, `H` persistent ⇒ `G ∨ H` persistent | `JoinConjecture` | open, implies the cone conjecture |
+| `G` persistent ⇒ `G ∨ K_1` persistent (note, Conjecture 2) | | **true**, `Persistent.cone` |
+| `G`, `H` persistent ⇒ `G ∨ H` persistent | `JoinConjecture` | open |
 | Persistent graphs have selectors | | **false**, `exists_persistent_not_hasSelector` |
 | `G ∨ K_1` persistent ⇒ `G` persistent | | **false**, `exists_persistent_cone_not_persistent` |
-| Every graph has a persistent iterated cone | | **true**, `persistent_join_top_of_cubic_le` |
+| Every graph has a persistent iterated cone | | **true**, `persistent_join_top_of_sq_le` |
 | `K(m, k)` persistent for fixed `k`, large `m` (note, Conjecture 3) | `KneserConjecture` | open for `k ≥ 3` |
 | `α(G) ≤ 2` ⇒ persistent (note, Conjecture 4) | `IndependenceTwoConjecture` | open |
 | Pinned-incompatible `(n+1)`-critical graphs for all `n ≥ 4` (note, Conjecture 5) | `PinningConjecture` | open, true for large `n` |
@@ -19,38 +19,25 @@ are never assumed. Every theorem here is proved, and the partial results are lis
 | `\|V(G)\| ≤ (1 + ε) χ(G)` ⇒ persistent, for some fixed `ε > 0` | `LinearExcessStatement` | open question |
 | Tree-width at most `χ(G) - 1 + d` ⇒ persistent | `TreewidthStatement d` | open question for `d = 0, 1`; **false** for `d = 2` |
 
-## Cones and joins: [Cone.lean](Cone.lean)
+## Joins: [Join.lean](Join.lean)
 
-The cone conjecture holds for `G` if one of the following is true.
-* `χ(G) ≤ 4`.
-* `ω(G) ≥ χ(G) - 1`.
-* `G` contains a clique of size `χ(G) - 4` completely joined to a connected non-bipartite subgraph
-  (20.3). For `χ(G) = 5` this means that `G` contains an odd wheel. So for `χ = 5` the open case is that
-  of graphs in which all neighbourhoods are bipartite.
-* `G` has a selector (Section 15): robust graphs, expanding graphs, Turzík's condition, `K(m, 2)`.
-* `G` satisfies the hypothesis of the skeleton theorem (14.2).
-
-*Only boundedly many cones are open.* If `G` is persistent, then `G ∨ K_j` is persistent for all
-`j ≥ J(χ(G))` (22.5). If `χ(G) = 5`, then `J = 8` is enough (22.6). So a persistent `5`-chromatic `G` with a
-nonpersistent `G ∨ K_j` has `j ≤ 7` and only bipartite neighbourhoods. Moreover it has no odd cycle in which any
-four vertices have a common neighbour (23.4). This leaves in particular the triangle-free graphs.
-
-*Where a counterexample has to live.* If `χ(G) = 5` and `φ : G ∨ K_1 → K_5^H` with `χ(H) ≥ 6`, then the
-neighbourhood of `φ(z)` in `K_5^H`, for the cone vertex `z`, contains an image of `G` but no odd wheel (23.5). We
-do not know whether such neighbourhoods exist for any `H`. If not, the cone conjecture holds for `χ = 5`.
-
-Selectors cannot prove the conjecture: iterated cones over shift graphs are persistent without having a
-selector (22.7).
+The case `H = K_1` was the cone conjecture. It is true (22.3), and so are the joins with all graphs `H` which contain a
+clique of size `χ(H)` (`Persistent.join_of_isClique`), for example all bipartite graphs.
 
 More generally `G ∨ H` is persistent if `G` has a selector and `H` is `(χ(H) - 1)`-robust (15.4). The
 first open join is that of two `4`-chromatic graphs. If a map uses at most three colours on each side,
 one has to choose on which side to read off the colour, and we do not know a consistent choice.
 
+Selectors cannot prove the conjecture: iterated cones over shift graphs are persistent without having a
+selector (22.7).
+
 ## Answered: repair by cones
 
-We asked whether every finite graph has a persistent iterated cone. It does: `G ∨ K_j` is persistent for
-all `j ≥ 64 |V(G)|^3` (22.3). For `χ(G) = 5` the least such `j_0` satisfies `χ(K_4^G) - 4 ≤ j_0 ≤ χ(K_4^G) + 5`
-(22.6). The exact value is known if `G` contains an odd wheel, and then it is the lower bound (20.2).
+We asked whether every finite graph has a persistent iterated cone. It does: `G ∨ K_j` is persistent iff `j ≥ t`, where
+`χ(K_n^G) - n ≤ t ≤ χ(K_n^G) ≤ n(|V(G)| - 1)` and `n = χ(G) - 1` (22.4). The exact value is known if `χ(G) = 5` and `G` contains an odd wheel, and
+then it is the lower bound (20.2).
+
+*Open:* Is `t ≤ C |V(G)|` with an absolute constant `C`? Is always `t = χ(K_n^G) - n`?
 
 ## Kneser graphs with fixed `k`: [Kneser.lean](Kneser.lean)
 
@@ -79,11 +66,11 @@ case is: does some nonpersistent `5`-critical graph contain `K_4`?
 
 ## The number of vertices and edges: [EdgeCount.lean](EdgeCount.lean)
 
-If `χ(G) = k` and `|V(G)| ≤ k + √(k / (17⌈log₂ k⌉))`, then `G` is persistent (24.5), and for all `k ≥ 9` there are nonpersistent
+If `χ(G) = k` and `|V(G)| ≤ k + √(k / 6)`, then `G` is persistent (24.5), and for all `k ≥ 9` there are nonpersistent
 graphs with at most `k + 2(√k + 2)²` vertices, which is about `3k` (24.10). For edges the bounds are about
-`k²/2 + c k^{3/2} / √(log k)` and `5k²/2`. The right order of the excess over `k` and `k(k-1)/2` is open. We have no strong reason to
+`k²/2 + c k^{3/2}` and `5k²/2`. The right order of the excess over `k` and `k(k-1)/2` is open. We have no strong reason to
 believe `LinearExcessStatement`. It would give the right order for edges too (`LinearExcessStatement.edges`). To get beyond
-the exponent `1/2` one needs a better bound than the one in 24.4 for the number of cones which make a small graph persistent.
+the exponent `1/2` one needs a better bound than the one in 22.4 for the number of cones which make a small graph persistent.
 
 ## Tree-width: [Treewidth.lean](Treewidth.lean)
 

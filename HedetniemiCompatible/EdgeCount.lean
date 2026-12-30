@@ -12,15 +12,15 @@ import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 /-!
 # Conditions on the number of vertices and edges
 
-*Few vertices.* Let `χ(G) = k ≤ 2 ^ L`.
-* `persistent_of_sq_card_sub_le`: if `17 (|V(G)| - k) ^ 2 L ≤ k`, then `G` is persistent. So
-  `|V(G)| ≤ k + √(k / (17 ⌈log₂ k⌉))` is sufficient.
+*Few vertices.* Let `χ(G) = k`.
+* `persistent_of_sq_card_sub_le`: if `6 (|V(G)| - k) ^ 2 ≤ k`, then `G` is persistent. So
+  `|V(G)| ≤ k + √(k / 6)` is sufficient.
 * `persistent_of_card_le_add_two`: if `|V(G)| ≤ k + 2`, then `G` is persistent, for all `k`.
 
-*Few edges.* A graph with `χ(G) = n + 1` has at least `n (n + 1) / 2` edges. Let `n + 1 ≤ 2 ^ L`.
+*Few edges.* A graph with `χ(G) = n + 1` has at least `n (n + 1) / 2` edges.
 * `persistent_of_sq_card_edgeFinset_sub_le`: if
-  `17 (2 |E(G)| - n (n + 1)) ^ 2 L ≤ (n + 1) n ^ 2`, then `G` is persistent. So at most
-  `n (n + 1) / 2 + n √((n + 1) / (68 L))` edges are sufficient.
+  `6 (2 |E(G)| - n (n + 1)) ^ 2 ≤ (n + 1) n ^ 2`, then `G` is persistent. So at most
+  `n (n + 1) / 2 + n √((n + 1) / 24)` edges are sufficient.
 * `persistent_of_card_edgeFinset_lt`: if `2 |E(G)| < n (n + 4)`, then `G` is persistent, for all
   `n`.
 * `exists_not_persistent_card_le`: there is a constant `C` such that for all large `n` some
@@ -29,14 +29,14 @@ import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
   with about `3 χ` vertices and `(5 / 2) χ ^ 2` edges, and all larger numbers occur too.
 
 *Many edges.*
-* `persistent_of_sq_card_compl_le`: if `m` pairs of vertices are not adjacent, `|V(G)| ≤ 2 ^ L` and
-  `10 m ^ 2 L ≤ |V(G)|`, then `G` is persistent.
+* `persistent_of_sq_card_compl_le`: if `m` pairs of vertices are not adjacent and
+  `4 m ^ 2 ≤ |V(G)|`, then `G` is persistent.
 * `persistent_of_card_turanGraph_lt`: if `χ(G) = n + 1` and `G` has more edges than the Turán graph
   with `n` parts, then `G` is persistent, since it contains `K_{n + 1}`.
 
 For the first two parts, `G` is up to few vertices a clique which is completely joined to a small
 set (`GraphCity.CliqueJoin.exists_clique_join`), and cones with many cone vertices are persistent
-(`persistent_of_clique_join_order`). We did not find these statements in the literature, except that
+(`persistent_of_clique_join`). We did not find these statements in the literature, except that
 graphs with few vertices are considered by Fukasaku, Furuya and Higashitani (arXiv:1911.09799). The
 human-readable proofs are in `docs/theorems.md`.
 -/
@@ -50,34 +50,32 @@ universe u
 variable {V : Type u} {G : SimpleGraph V} {k n p : ℕ}
 
 /-- **Few vertices**, with a parameter. -/
-theorem persistent_of_card_le_add [Fintype V] {L : ℕ} (hk : G.chromaticNumber = k)
-    (hp : Fintype.card V ≤ k + p) (hL : k ≤ 2 ^ L) (h : 15 * p ^ 2 * L + 2 * p ≤ k) :
-    Persistent G := by
+theorem persistent_of_card_le_add [Fintype V] (hk : G.chromaticNumber = k)
+    (hp : Fintype.card V ≤ k + p) (h : 6 * p ^ 2 ≤ k) : Persistent G := by
   obtain ⟨Q, W, hQ, hQW, hW, hQk, hχ⟩ := exists_clique_join hk hp
   obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (chromaticNumber_ne_top_iff_exists.2
     ⟨_, (G.induce (W : Set V)).colorable_of_fintype⟩)
   have hmk : m + Q.card = k := by
     rw [← hm] at hχ
     exact_mod_cast hχ
-  refine persistent_of_clique_join_order hQ hQW hm.ge (hmk.trans_le hL) ?_ (by rw [hk]; exact hχ.ge)
-  calc W.card * ((W.card + m) * L) ≤ 3 * p * ((3 * p + 2 * p) * L) :=
-        Nat.mul_le_mul hW (Nat.mul_le_mul_right _ (by omega))
-    _ = 15 * p ^ 2 * L := by ring
-    _ ≤ Q.card := by omega
+  refine persistent_of_clique_join hQ hQW hm.ge ?_ (by rw [hk]; exact hχ.ge)
+  have h1 : (m - 1) * (W.card - 1) ≤ (2 * p - 1) * (3 * p - 1) :=
+    Nat.mul_le_mul (by omega) (by omega)
+  refine h1.trans ?_
+  cases p with
+  | zero => simp
+  | succ p =>
+    have h2 : (2 * (p + 1) - 1) * (3 * (p + 1) - 1) + 3 * p + 2 =
+        6 * (p + 1) ^ 2 - 2 * (p + 1) := by
+      rw [show 2 * (p + 1) - 1 = 2 * p + 1 by omega, show 3 * (p + 1) - 1 = 3 * p + 2 by omega]
+      refine Nat.eq_sub_of_add_eq ?_
+      ring
+    omega
 
-/-- **Few vertices.** If `χ(G) = k ≤ 2 ^ L` and `17 (|V(G)| - k) ^ 2 L ≤ k`, then `G` is persistent.
--/
-theorem persistent_of_sq_card_sub_le [Fintype V] {L : ℕ} (hk : G.chromaticNumber = k)
-    (hL : k ≤ 2 ^ L) (h : 17 * (Fintype.card V - k) ^ 2 * L ≤ k) : Persistent G := by
-  rcases Nat.eq_zero_or_pos L with rfl | hL0
-  · exact persistent_of_chromaticNumber_le_four (by
-      rw [hk]
-      exact_mod_cast hL.trans (by norm_num))
-  refine persistent_of_card_le_add (p := Fintype.card V - k) hk (by omega) hL ?_
-  set p := Fintype.card V - k
-  have h1 : p ≤ p ^ 2 * L := (Nat.le_self_pow (by norm_num) p).trans (Nat.le_mul_of_pos_right _ hL0)
-  have h2 : 17 * p ^ 2 * L = 15 * p ^ 2 * L + 2 * (p ^ 2 * L) := by ring
-  omega
+/-- **Few vertices.** If `χ(G) = k` and `6 (|V(G)| - k) ^ 2 ≤ k`, then `G` is persistent. -/
+theorem persistent_of_sq_card_sub_le [Fintype V] (hk : G.chromaticNumber = k)
+    (h : 6 * (Fintype.card V - k) ^ 2 ≤ k) : Persistent G :=
+  persistent_of_card_le_add (p := Fintype.card V - k) hk (by omega) h
 
 /-- **Two more vertices than colours.** If `|V(G)| ≤ χ(G) + 2`, then `G` is persistent. -/
 theorem persistent_of_card_le_add_two [Fintype V] (hk : G.chromaticNumber = k)
@@ -145,40 +143,30 @@ theorem persistent_of_forall_induce [Fintype V] [DecidableRel G.Adj] {N : ℕ}
   omega
 
 /-- **Few edges**, with a parameter. -/
-theorem persistent_of_card_edgeFinset_lt_add [Fintype V] [DecidableRel G.Adj] {L : ℕ}
+theorem persistent_of_card_edgeFinset_lt_add [Fintype V] [DecidableRel G.Adj]
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hE : 2 * G.edgeFinset.card < n * (n + p + 2))
-    (hL : n + 1 ≤ 2 ^ L) (h : 15 * p ^ 2 * L + 2 * p ≤ n + 1) : Persistent G :=
+    (h : 6 * p ^ 2 ≤ n + 1) : Persistent G :=
   persistent_of_forall_induce (N := n + 1 + p) hG (hE.trans_eq (by ring)) fun U hU hχ ↦
-    persistent_of_card_le_add hχ (by simpa using hU) hL h
+    persistent_of_card_le_add hχ (by simpa using hU) h
 
-/-- **Few edges.** Let `χ(G) = n + 1 ≤ 2 ^ L`. If `2 |E(G)| - n (n + 1)` is at most
-`n √((n + 1) / (17 L))`, then `G` is persistent. -/
-theorem persistent_of_sq_card_edgeFinset_sub_le [Fintype V] [DecidableRel G.Adj] {L : ℕ}
-    (hG : G.chromaticNumber = (n + 1 : ℕ)) (hL : n + 1 ≤ 2 ^ L)
-    (h : 17 * (2 * G.edgeFinset.card - n * (n + 1)) ^ 2 * L ≤ (n + 1) * n ^ 2) :
+/-- **Few edges.** Let `χ(G) = n + 1`. If `2 |E(G)| - n (n + 1)` is at most
+`n √((n + 1) / 6)`, then `G` is persistent. -/
+theorem persistent_of_sq_card_edgeFinset_sub_le [Fintype V] [DecidableRel G.Adj]
+    (hG : G.chromaticNumber = (n + 1 : ℕ))
+    (h : 6 * (2 * G.edgeFinset.card - n * (n + 1)) ^ 2 ≤ (n + 1) * n ^ 2) :
     Persistent G := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact persistent_of_chromaticNumber_le_four (by rw [hG]; exact_mod_cast (by norm_num))
-  have hL0 : 0 < L := by
-    by_contra hL0
-    obtain rfl : L = 0 := by omega
-    omega
   let x := 2 * G.edgeFinset.card - n * (n + 1)
   have h1 : x < n * (x / n + 1) := Nat.lt_mul_div_succ x hn
   have h2 : x / n * n ≤ x := Nat.div_mul_le_self x n
-  refine persistent_of_card_edgeFinset_lt_add (p := x / n) hG ?_ hL ?_
+  refine persistent_of_card_edgeFinset_lt_add (p := x / n) hG ?_ ?_
   · have h3 : n * (n + x / n + 2) = n * (n + 1) + n * (x / n + 1) := by ring
     omega
-  · have h3 : 17 * (x / n) ^ 2 * L ≤ n + 1 := by
-      refine Nat.le_of_mul_le_mul_right ?_ (pow_pos hn 2)
-      calc 17 * (x / n) ^ 2 * L * n ^ 2 = 17 * (x / n * n) ^ 2 * L := by ring
-        _ ≤ 17 * x ^ 2 * L :=
-          Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h2 2))
-        _ ≤ _ := h
-    have h4 : x / n ≤ (x / n) ^ 2 * L :=
-      (Nat.le_self_pow (by norm_num) _).trans (Nat.le_mul_of_pos_right _ hL0)
-    have h5 : 17 * (x / n) ^ 2 * L = 15 * (x / n) ^ 2 * L + 2 * ((x / n) ^ 2 * L) := by ring
-    omega
+  · refine Nat.le_of_mul_le_mul_right ?_ (pow_pos hn 2)
+    calc 6 * (x / n) ^ 2 * n ^ 2 = 6 * (x / n * n) ^ 2 := by ring
+      _ ≤ 6 * x ^ 2 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h2 2)
+      _ ≤ _ := h
 
 /-- **Few edges, for all chromatic numbers.** If `χ(G) = n + 1` and `2 |E(G)| < n (n + 4)`, then `G`
 is persistent. -/
@@ -210,14 +198,10 @@ theorem exists_not_persistent_card_le : ∃ C n₀ : ℕ, ∀ n ≥ n₀, ∃ (V
       _ = C ^ 2 * n ^ 2 := by ring
       _ ≤ _ := Nat.mul_le_mul_right _ (Nat.le_add_right _ _)
 
-/-- **Few missing edges.** If `m` pairs of vertices of `G` are not adjacent, `|V(G)| ≤ 2 ^ L`, and
-`10 m ^ 2 L ≤ |V(G)|`, then `G` is persistent. -/
-theorem persistent_of_sq_card_compl_le [Fintype V] [DecidableEq V] [DecidableRel G.Adj] {L : ℕ}
-    (hL : Fintype.card V ≤ 2 ^ L)
-    (h : 10 * (Gᶜ).edgeFinset.card ^ 2 * L ≤ Fintype.card V) : Persistent G := by
-  rcases Nat.eq_zero_or_pos L with rfl | hL0
-  · exact persistent_of_chromaticNumber_le_four
-      ((G.colorable_of_fintype.mono (hL.trans (by norm_num))).chromaticNumber_le)
+/-- **Few missing edges.** If `m` pairs of vertices of `G` are not adjacent and
+`4 m ^ 2 ≤ |V(G)|`, then `G` is persistent. -/
+theorem persistent_of_sq_card_compl_le [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
+    (h : 4 * (Gᶜ).edgeFinset.card ^ 2 ≤ Fintype.card V) : Persistent G := by
   let W := Finset.univ.filter fun v ↦ 0 < (Gᶜ).degree v
   have hW : W.card ≤ 2 * (Gᶜ).edgeFinset.card := by
     rw [← (Gᶜ).sum_degrees_eq_twice_card_edges, Finset.card_eq_sum_ones]
@@ -234,17 +218,21 @@ theorem persistent_of_sq_card_compl_le [Fintype V] [DecidableEq V] [DecidableRel
   have hWχ : (G.induce (W : Set V)).chromaticNumber ≤ W.card := by
     have := (G.induce (W : Set V)).colorable_of_fintype.chromaticNumber_le
     simpa using this
-  refine persistent_of_clique_join_order (Q := Wᶜ) (W := W) (L := L)
+  refine persistent_of_clique_join (Q := Wᶜ) (W := W)
     (fun a _ b hb hab ↦ hQ b hb a hab)
-    (fun w hw q hq ↦ hQ q hq w fun he ↦ Finset.mem_compl.1 hq (he ▸ hw)) hWχ (by omega) ?_ ?_
-  · set m := (Gᶜ).edgeFinset.card
-    have h1 : W.card * ((W.card + W.card) * L) ≤ 2 * m * ((2 * m + 2 * m) * L) :=
-      Nat.mul_le_mul hW (Nat.mul_le_mul_right _ (Nat.add_le_add hW hW))
-    have h2 : 2 * m * ((2 * m + 2 * m) * L) = 8 * (m ^ 2 * L) := by ring
-    have h3 : m ≤ m ^ 2 * L :=
-      (Nat.le_self_pow (by norm_num) m).trans (Nat.le_mul_of_pos_right _ hL0)
-    have h4 : 10 * m ^ 2 * L = 10 * (m ^ 2 * L) := by ring
-    omega
+    (fun w hw q hq ↦ hQ q hq w fun he ↦ Finset.mem_compl.1 hq (he ▸ hw)) hWχ ?_ ?_
+  · generalize (Gᶜ).edgeFinset.card = m at h hW
+    have h1 : (W.card - 1) * (W.card - 1) ≤ (2 * m - 1) * (2 * m - 1) :=
+      Nat.mul_le_mul (by omega) (by omega)
+    refine h1.trans ?_
+    cases m with
+    | zero => simp
+    | succ m =>
+      have h2 : (2 * (m + 1) - 1) * (2 * (m + 1) - 1) + 2 * (m + 1) + (2 * m + 1) =
+          4 * (m + 1) ^ 2 := by
+        rw [show 2 * (m + 1) - 1 = 2 * m + 1 by omega]
+        ring
+      omega
   · obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (chromaticNumber_ne_top_iff_exists.2
       ⟨_, (G.induce (W : Set V)).colorable_of_fintype⟩)
     rw [← hm]

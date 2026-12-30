@@ -5,7 +5,7 @@ Authors: Reuven Peleg
 -/
 import HedetniemiCompatible.Classification
 import HedetniemiCompatible.Cone
-import HedetniemiCompatible.Conjectures.Cone
+import HedetniemiCompatible.Conjectures.Join
 import HedetniemiCompatible.Conjectures.EdgeCount
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser
@@ -219,12 +219,6 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.exists_pinned_iff_exists_clique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_pinned_iff_exists_clique
 
-/-- info: 'HedetniemiCompatible.Conjectures.JoinConjecture.coneConjecture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.JoinConjecture.coneConjecture
-
-/-- info: 'HedetniemiCompatible.Conjectures.persistent_cone_of_chromaticNumber_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Conjectures.persistent_cone_of_chromaticNumber_le_four
-
 /-- info: 'HedetniemiCompatible.Conjectures.KneserConjecture.exists_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.KneserConjecture.exists_join_top
 
@@ -276,14 +270,8 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.Persistent.colorGraph_colorable_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Persistent.colorGraph_colorable_add
 
-/-- info: 'HedetniemiCompatible.Persistent.join_top_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Persistent.join_top_of_hasHub
-
 /-- info: 'HedetniemiCompatible.Persistent.join_robust_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Persistent.join_robust_of_hasHub
-
-/-- info: 'HedetniemiCompatible.Persistent.cone_of_hasHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Persistent.cone_of_hasHub
 
 /-- info: 'HedetniemiCompatible.exists_join_top_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_join_top_not_hasSelector
@@ -309,71 +297,50 @@ open HedetniemiCompatible
 /-- info: 'GraphCity.Shift.not_colorable_shiftGraph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Shift.not_colorable_shiftGraph
 
-/-- info: 'HedetniemiCompatible.persistent_join_top_of_cubic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_cubic_le
+/-- info: 'HedetniemiCompatible.colorGraph_cone_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms colorGraph_cone_colorable
+
+/-- info: 'HedetniemiCompatible.Persistent.cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.cone
+
+/-- info: 'HedetniemiCompatible.colorGraph_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms colorGraph_join_top_colorable
+
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_colorable
+
+/-- info: 'HedetniemiCompatible.exists_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_threshold
+
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_isIndepSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_isIndepSet
+
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_mul_le
+
+/-- info: 'HedetniemiCompatible.persistent_join_top_of_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_sq_le
+
+/-- info: 'HedetniemiCompatible.exists_not_persistent_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms exists_not_persistent_join_top
+
+/-- info: 'HedetniemiCompatible.Persistent.join_of_isClique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Persistent.join_of_isClique
 
 /-- info: 'HedetniemiCompatible.persistent_of_clique_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms persistent_of_clique_join
 
-/-- info: 'HedetniemiCompatible.exists_forall_persistent_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms exists_forall_persistent_join_top
-
-/-- info: 'HedetniemiCompatible.persistent_join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_five
-
-/-- info: 'HedetniemiCompatible.persistent_join_top_of_five_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_five_card
-
 /-- info: 'HedetniemiCompatible.persistent_kneser_three_join_top_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms persistent_kneser_three_join_top_of_le
-
-/-- info: 'HedetniemiCompatible.Persistent.join_top_of_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Persistent.join_top_of_five
-
-/-- info: 'HedetniemiCompatible.Persistent.of_not_persistent_join_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Persistent.of_not_persistent_join_top
 
 /-- info: 'HedetniemiCompatible.exists_persistent_not_hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms exists_persistent_not_hasSelector
 
-/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable
-
-/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_separating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_separating
-
-/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_hash' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_hash
-
-/-- info: 'GraphCity.ConeCode.colorGraph_four_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_four_join_top_colorable
-
-/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_cubic_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_cubic_le
-
-/-- info: 'GraphCity.ConeCode.exists_colorGraph_join_top_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.exists_colorGraph_join_top_colorable
-
-/-- info: 'GraphCity.Hash.exists_separating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.Hash.exists_separating
-
-/-- info: 'GraphCity.Hash.exists_hash' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.Hash.exists_hash
-
 /-- info: 'HedetniemiCompatible.persistent_join_top_iff_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms persistent_join_top_iff_of_hasSharedHub
 
-/-- info: 'HedetniemiCompatible.Persistent.join_top_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Persistent.join_top_of_hasSharedHub
-
 /-- info: 'HedetniemiCompatible.Persistent.join_robust_of_hasSharedHub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Persistent.join_robust_of_hasSharedHub
-
-/-- info: 'HedetniemiCompatible.Persistent.not_hasSharedHub_of_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Persistent.not_hasSharedHub_of_hom
-
-/-- info: 'GraphCity.ConeCode.colorGraph_four_join_top_colorable_of_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_four_join_top_colorable_of_colorable
 
 /-- info: 'GraphCity.Selector.HasSharedHub.hasSelector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Selector.HasSharedHub.hasSelector
@@ -429,12 +396,6 @@ open HedetniemiCompatible
 /-- info: 'HedetniemiCompatible.Conjectures.LinearExcessStatement.edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Conjectures.LinearExcessStatement.edges
 
-/-- info: 'GraphCity.RandomOrder.exists_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.RandomOrder.exists_cover
-
-/-- info: 'GraphCity.ConeCode.colorGraph_join_top_colorable_of_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms GraphCity.ConeCode.colorGraph_join_top_colorable_of_order
-
 /-- info: 'GraphCity.Kneser.not_colorable_stableKneser' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.Kneser.not_colorable_stableKneser
 
@@ -446,12 +407,6 @@ open HedetniemiCompatible
 
 /-- info: 'GraphCity.WideFactor.product_factor_colorable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms GraphCity.WideFactor.product_factor_colorable
-
-/-- info: 'HedetniemiCompatible.persistent_join_top_of_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms persistent_join_top_of_order
-
-/-- info: 'HedetniemiCompatible.persistent_of_clique_join_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms persistent_of_clique_join_order
 
 /-- info: 'HedetniemiCompatible.not_persistent_join_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms not_persistent_join_factor

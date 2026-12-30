@@ -2,7 +2,7 @@ import HedetniemiCompatible.Audit
 import HedetniemiCompatible.Characterization
 import HedetniemiCompatible.Classification
 import HedetniemiCompatible.Cone
-import HedetniemiCompatible.Conjectures.Cone
+import HedetniemiCompatible.Conjectures.Join
 import HedetniemiCompatible.Conjectures.EdgeCount
 import HedetniemiCompatible.Conjectures.IndependenceTwo
 import HedetniemiCompatible.Conjectures.Kneser

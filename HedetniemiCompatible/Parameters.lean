@@ -18,9 +18,9 @@ import Mathlib.Combinatorics.SimpleGraph.FiveWheelLike
 *Sufficient conditions.* Let `χ(G) = n + 1`.
 * `persistent_of_lt_minDegree`: minimum degree more than `(3 n - 4) / (3 n - 1) |V(G)|`.
 * `persistent_of_forall_card_edges_le`: all large sets `U` of vertices span at most
-  `(a |U| + b) / 2` edges, where `b < (n - a) (n + p + 2)` and `15 p ^ 2 L + 2 p ≤ n + 1 ≤ 2 ^ L`.
+  `(a |U| + b) / 2` edges, where `b < (n - a) (n + p + 2)` and `6 p ^ 2 ≤ n + 1`.
 * `persistent_of_heawood`: `G` is embedded in a surface with Heawood number `h`, and
-  `60 (q + 1) ^ 2 L + 4 (q + 1) ≤ χ(G) ≤ 2 ^ L`, where `q = h - χ(G)`. So on a given surface all
+  `24 (q + 1) ^ 2 ≤ χ(G)`, where `q = h - χ(G)`. So on a given surface all
   graphs whose chromatic number is close to the maximum are persistent. We only use the bound of
   Euler's formula for the number of edges of the subgraphs.
 
@@ -60,9 +60,9 @@ theorem persistent_of_lt_minDegree [Fintype V] [DecidableRel G.Adj]
 /-- **Sparse subgraphs.** If each set `U` of more than `n` vertices spans at most `(a |U| + b) / 2`
 edges, then a subgraph with chromatic number `n + 1` has few vertices. -/
 theorem persistent_of_forall_card_edges_le [Finite V] [DecidableRel G.Adj]
-    {a b p L : ℕ} (hG : G.chromaticNumber = (n + 1 : ℕ))
+    {a b p : ℕ} (hG : G.chromaticNumber = (n + 1 : ℕ))
     (h : ∀ U : Finset V, n < U.card → ∑ u ∈ U, (U.filter (G.Adj u)).card ≤ a * U.card + b)
-    (hb : b < (n - a) * (n + p + 2)) (hL : n + 1 ≤ 2 ^ L) (hp : 15 * p ^ 2 * L + 2 * p ≤ n + 1) :
+    (hb : b < (n - a) * (n + p + 2)) (hp : 6 * p ^ 2 ≤ n + 1) :
     Persistent G := by
   classical
   have := Fintype.ofFinite V
@@ -82,28 +82,22 @@ theorem persistent_of_forall_card_edges_le [Finite V] [DecidableRel G.Adj]
   have hχ : (G.induce (U : Set V)).chromaticNumber = (n + 1 : ℕ) :=
     chromaticNumber_eq_succ_iff.2
       ⟨(chromaticNumber_eq_succ_iff.1 hG).1.of_hom (Embedding.induce _).toHom, hU⟩
-  exact (persistent_of_card_le_add (p := p) hχ (by simpa using (by omega : U.card ≤ n + 1 + p)) hL
+  exact (persistent_of_card_le_add (p := p) hχ (by simpa using (by omega : U.card ≤ n + 1 + p))
     hp).of_hom (Embedding.induce _).toHom (by rw [hG, hχ])
 
 /-- **Graphs on surfaces.** Let `g` be the Euler genus of a surface. By Euler's formula a graph with
 `N ≥ 3` vertices on it has at most `3 N + 3 g - 6` edges. The Heawood number `h` of the surface
-satisfies `6 g < (h - 2) (h - 3)`. If `χ(G) = h - q` and `60 (q + 1) ^ 2 L + 4 (q + 1) ≤ χ(G)`,
-where `χ(G) ≤ 2 ^ L`, then `G` is persistent. -/
-theorem persistent_of_heawood [Finite V] [DecidableRel G.Adj] {g h q L : ℕ}
+satisfies `6 g < (h - 2) (h - 3)`. If `χ(G) = h - q` and `24 (q + 1) ^ 2 ≤ χ(G)`, then `G` is
+persistent. -/
+theorem persistent_of_heawood [Finite V] [DecidableRel G.Adj] {g h q : ℕ}
     (hG : G.chromaticNumber = (n + 1 : ℕ)) (hh : h = n + 1 + q)
     (hE : ∀ U : Finset V, n < U.card →
       ∑ u ∈ U, (U.filter (G.Adj u)).card + 12 ≤ 6 * U.card + 6 * g)
-    (hg : 6 * g < (h - 2) * (h - 3)) (hL : n + 1 ≤ 2 ^ L)
-    (hq : 60 * (q + 1) ^ 2 * L + 4 * (q + 1) ≤ n + 1) : Persistent G := by
-  have hL0 : 0 < L := by
-    by_contra h0
-    obtain rfl : L = 0 := by omega
-    omega
-  have h1 : 60 * (q + 1) ^ 2 ≤ 60 * (q + 1) ^ 2 * L := Nat.le_mul_of_pos_right _ hL0
+    (hg : 6 * g < (h - 2) * (h - 3)) (hq : 24 * (q + 1) ^ 2 ≤ n + 1) : Persistent G := by
   have h0 : 1 ≤ (q + 1) ^ 2 := Nat.one_le_pow _ _ (by omega)
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 6 := ⟨n - 6, by omega⟩
-  refine persistent_of_forall_card_edges_le (a := 6) (b := 6 * g - 12) (p := 2 * q + 2) (L := L) hG
-    (fun U hU ↦ by have := hE U hU; omega) ?_ hL ?_
+  refine persistent_of_forall_card_edges_le (a := 6) (b := 6 * g - 12) (p := 2 * q + 2) hG
+    (fun U hU ↦ by have := hE U hU; omega) ?_ ?_
   · have h2 : (h - 2) * (h - 3) = (m + q + 5) * (m + q + 4) := by
       rw [hh]
       congr 1 <;> omega
@@ -115,7 +109,7 @@ theorem persistent_of_heawood [Finite V] [DecidableRel G.Adj] {g h q L : ℕ}
       have : 0 < m := by nlinarith
       positivity
     omega
-  · calc 15 * (2 * q + 2) ^ 2 * L + 2 * (2 * q + 2) = 60 * (q + 1) ^ 2 * L + 4 * (q + 1) := by ring
+  · calc 6 * (2 * q + 2) ^ 2 = 24 * (q + 1) ^ 2 := by ring
       _ ≤ _ := hq
 
 /-- **Vertex-transitive nonpersistent graphs** with `χ(G) α(G) = |V(G)|`. The last statement says

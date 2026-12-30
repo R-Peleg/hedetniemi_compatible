@@ -13,8 +13,8 @@ import HedetniemiCompatible.Expansion
 A *selector* for `G` at level `n` colours the maps from `V(G)` to all palettes at once. It gives
 each map one of its values, or one of a fixed set `E` of extra colours, and co-proper maps with at
 most `n` values in total get different colours (`GraphCity.Selector.HasSelector`). A selector
-without extra colours, at level `χ(G) - 1`, implies that `G` is persistent. Unlike for
-persistence, we can show that it passes to cones.
+without extra colours, at level `χ(G) - 1`, implies that `G` is persistent, and it passes to joins
+with robust graphs. For cones persistence alone is enough: see `EventualCones.lean`.
 
 * `persistent_of_hasSelector`, `persistent_join_top_of_hasSelector`: a graph with a selector is
   persistent, and so are its iterated cones. With extra colours, all iterated cones with at least
@@ -24,8 +24,6 @@ persistence, we can show that it passes to cones.
   graphs, and graphs with Turzík's condition have selectors.
 * `Persistent.hasSelector`: if `G` contains a clique of size `χ(G) - 1`, then `G` is persistent iff
   it has a selector.
-* `Persistent.join_top`: so if `G` is persistent and `ω(G) ≥ χ(G) - 1`, all iterated cones over `G`
-  are persistent.
 * `persistent_join_of_four`: `R ∨ S` is persistent if `χ(R) = 4` and `S` is `(χ(S) - 1)`-robust, for
   example `S = C_5` or `S = C_5 ∨ C_7` (`persistent_join_four_three`).
 
@@ -254,13 +252,6 @@ theorem Persistent.hasSelector [Finite V] (h : Persistent G) (hG : G.chromaticNu
     {Q : Finset V} (hQ : G.IsNClique n Q) : HasSelector G n E :=
   hasSelector_of_isNClique hQ (chromaticNumber_eq_succ_iff.1 hG).2
     ((persistent_iff_colorGraph hG).1 h)
-
-/-- **Cones over graphs with a large clique.** If `G` is persistent and contains a clique of size
-`χ(G) - 1`, then all iterated cones over `G` are persistent. -/
-theorem Persistent.join_top [Finite V] (h : Persistent G) (hG : G.chromaticNumber = (n + 1 : ℕ))
-    {Q : Finset V} (hQ : G.IsNClique n Q) (j : ℕ) :
-    Persistent (join G (⊤ : SimpleGraph (Fin j))) :=
-  persistent_join_top_of_hasSelector (E := Empty) hG (h.hasSelector hG hQ) (by simp)
 
 /-- If `G` has a selector and `H` is `(χ(H) - 1)`-robust, then `G ∨ H` is persistent. -/
 theorem persistent_join_of_hasSelector [IsEmpty E] [Nonempty W]
