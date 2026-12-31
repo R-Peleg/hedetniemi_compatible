@@ -30,10 +30,7 @@ abbrev cone (G : SimpleGraph V) : SimpleGraph (V ⊕ PUnit.{u + 1}) := join G �
 
 theorem chromaticNumber_cone [Finite V] (hG : G.chromaticNumber = (n + 1 : ℕ)) :
     (cone G).chromaticNumber = (n + 1 + 1 : ℕ) := by
-  rw [chromaticNumber_join, hG]
-  have : (⊥ : SimpleGraph PUnit.{u + 1}).chromaticNumber = 1 := chromaticNumber_bot
-  rw [this]
-  push_cast
+  rw [chromaticNumber_join, hG, chromaticNumber_bot]
   rfl
 
 /-- The hypothesis of the expansion theorem is preserved by cones. -/
