@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage{tikz}
+\definecolor{col1}{RGB}{154,210,242}
+\definecolor{col2}{RGB}{243,200,110}
+\definecolor{col3}{RGB}{128,206,185}
+\definecolor{col4}{RGB}{247,240,150}
+\definecolor{col5}{RGB}{229,175,205}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{known}[theorem]{Known result}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\newcommand{\join}{\vee}
+\newcommand{\repo}{https://github.com/R-Peleg/hedetniemi_compatible}
+
+% Notes to co-authors. To hide them: \renewcommand{\draftnote}[1]{}
+\newcommand{\draftnote}[1]{\par\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Draft note.} #1}}\par\smallskip}
+
+\title{Joins with large cliques are Hedetniemi's conjecture persistent}
+\author{Reuven Peleg}
+\date{Draft, 30 December 2026}
+\subjclass[2020]{05C15, 05C76}
+\keywords{Hedetniemi's conjecture, categorical product, chromatic number, exponential graph, persistent graph, join}
+
+\begin{document}
+
+\begin{abstract}
+In 1966 Hedetniemi conjectured that all graphs $G$ and $H$ satisfy $\chi(G\times H)=\min\{\chi(G),\chi(H)\}$. Although this is now known to be false,
+many graphs $G$ satisfy the equality with every partner $H$, and it is not understood which graphs do. Following Sauer and Zhu, we call them
+persistent. We show that a persistent graph remains persistent when we add a vertex which is adjacent to all others.
+Moreover, every graph becomes persistent when it is joined to a large enough
+clique: if $G$ has $w$ vertices and $\chi(G)=n+1\ge2$, then there is a number $t(G)\le n(w-1)$ such that $G\join K_j$ is persistent if and
+only if $j\ge t(G)$. For each fixed $\chi(G)\ge5$ this bound has the right order of magnitude in $w$. The proofs are short
+and give explicit colorings. The main results are formalized in Lean; see \url{\repo}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple; in particular, they have no loops. The \emph{categorical product} $G\times H$ has the vertex set
+$V(G)\times V(H)$, and $(u,x)$ is adjacent to $(v,y)$ if and only if $uv\in E(G)$ and $xy\in E(H)$. A coloring
+of either factor gives a coloring of the product which ignores the other coordinate, and hence
+\begin{equation}\label{eq:easy}
+\chi(G\times H)\le\min\{\chi(G),\chi(H)\}.
+\end{equation}
+In 1966 Hedetniemi~\cite{Hedetniemi1966} conjectured that equality always holds, that is, that no coloring can do better.
+
+It is easy to see that equality holds if the minimum is at most~$3$, since the product of two odd cycles contains an odd cycle. The next case is much harder: El-Zahar and Sauer~\cite{ElZaharSauer1985} proved in 1985 that
+equality holds if the minimum is~$4$. For larger values the conjecture remained open until 2019, when Shitov~\cite{Shitov2019} disproved it. His result was soon improved in several ways. In particular, He and Wigderson~\cite{HeWigderson2021} showed that the two sides
+of~\eqref{eq:easy} can differ by a constant factor, and Tardif~\cite{Tardif2023} found two graphs with chromatic number $5$ whose product has chromatic number $4$. Hence the conjecture holds if the minimum is at most~$4$, and it fails for every larger value.
+
+This does not tell us, however, for which graphs equality holds, and this problem is still open; see Zhu's survey~\cite[Section~6]{Zhu2025}. In this paper we study the graphs which satisfy the conjecture with every partner.
+
+\begin{definition}\label{def:persistent}
+A graph $G$ is called \emph{persistent} if $\chi(G\times H)=\min\{\chi(G),\chi(H)\}$ for every graph $H$.
+\end{definition}
+
+For example, complete graphs are persistent, and so are all graphs with $\chi(G)\le4$, by the
+theorem of El-Zahar and Sauer. On the other hand, for every $n\ge4$ some graph with
+chromatic number $n+1$ is not persistent (Tardif~\cite{Tardif2023}; for $n\ge5$ Wrochna~\cite{Wrochna2020}). The following graphs are also known to be persistent.
+\begin{itemize}
+\item Graphs with $\chi(G)=n+1$ in which every vertex lies in a clique of size $n$ (Burr, Erd\H{o}s and
+  Lov\'asz~\cite{BurrErdosLovasz1976}; see~\cite[Theorem~3.2]{DuffusSandsWoodrow1985}).
+\item Graphs in which any two disjoint edges are joined by an edge (Turz\'ik~\cite{Turzik1983};
+  see~\cite[Theorem~4]{Zhu1998}).
+\item Graphs with $\chi(G)=n+1$ which are built from copies of $K_{n+1}$ by Haj\'os sums, adding vertices and edges, and
+  contractions of nonadjacent vertices, provided that in each Haj\'os sum one of the two graphs is built with at most one
+  contraction (Sauer and Zhu~\cite[Theorem~12]{SauerZhu1992}). The case that all contractions come last is due to Duffus,
+  Sands and Woodrow~\cite[Section~4]{DuffusSandsWoodrow1985}.
+\item Graphs with $\chi(G)=n+2$ which contain the twice iterated Mycielskian of $K_n$, for $n\ge2$
+  (Shukla~\cite{Shukla2018}).
+\end{itemize}
+
+The term ``persistent'' is due to Sauer and Zhu~\cite{SauerZhu1992}. They fix an integer $n$ and call a graph $G$
+with $\chi(G)>n$ persistent if $\chi(G\times H)=n+1$ for all $H$ with $\chi(H)=n+1$. For
+$n=\chi(G)-1$ this is equivalent to Definition~\ref{def:persistent}, by
+Proposition~\ref{prop:equivalent} below. In this case Duffus, Sands and
+Woodrow~\cite[Section~4]{DuffusSandsWoodrow1985} had called $G$ \emph{nice}.
+
+\subsection*{Our results}
+The \emph{join} $G\join K_j$ is obtained from $G$ by adding $j$ new vertices which are adjacent to each
+other and to all vertices of $G$. We have $\chi(G\join K_j)=\chi(G)+j$, since in a proper coloring the $j$ new vertices have
+$j$ different colors, and none of these colors appears on $G$. It is therefore natural to ask how persistence behaves under this operation. Our first result is about one new vertex.
+
+\begin{theorem}\label{thm:cone}
+If $G$ is persistent, then $G\join K_1$ is persistent.
+\end{theorem}
+
+Hence if $G\join K_i$ is persistent, then $G\join K_j$ is persistent for all $j\ge i$. Our second result says that this happens
+for some $i$ even if $G$ itself is not persistent, and it gives bounds for the smallest such $i$. The \emph{exponential graph} $K_n^G$, whose vertices are all maps from $V(G)$ to a set of $n$ colors, is defined in Section~\ref{sec:exponential}, and
+$\alpha(G)$ is the largest size of an independent set in $G$.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a graph with $w$ vertices and $\chi(G)=n+1\ge2$, and let $q=\chi(K_n^G)$. There is an integer $t(G)\ge0$ such that $G\join K_j$ is
+persistent if and only if $j\ge t(G)$. It satisfies
+\[
+q-n\le t(G)\le q\le n(w-\alpha(G))\le n(w-1).
+\]
+\end{theorem}
+
+In particular $G\join K_j$ is persistent for all $j\ge(w-1)^2$, because $n\le w-1$. The theorem also applies inside larger graphs.
+
+\begin{corollary}\label{cor:local}
+Let $G$ be a graph, let $W\subseteq V(G)$ be nonempty, and let $Q$ be a clique in $G$ such that every vertex of
+$Q$ is adjacent to every vertex of $W$. If $\chi(G)=\chi(G[W])+|Q|$ and $|Q|\ge(\chi(G[W])-1)(|W|-1)$, then $G$ is
+persistent.
+\end{corollary}
+
+If $\chi(G)\le4$, then $G$ is persistent, and so $t(G)=0$. For all larger chromatic numbers, however, $t(G)$ is unbounded, and
+the bound in Theorem~\ref{thm:main} is best possible up to a factor which depends only on $\chi(G)$.
+
+\begin{proposition}\label{prop:lower}
+Let $n\ge4$. For every $k$ with $2^k>n$ there is a graph $G$ with $\chi(G)=n+1$ and at most $3n^3\,2^k$ vertices such that
+$t(G)\ge2^k-n$.
+\end{proposition}
+
+This follows from the proof of the theorem of Tardif~\cite{Tardif2023} mentioned above; see Section~\ref{sec:lower}. We did not find Theorems~\ref{thm:cone} and~\ref{thm:main} in the surveys of Zhu~\cite{Zhu1998,Zhu2025} and Sauer~\cite{Sauer2001}, and to the
+best of our knowledge they are new.
+
+\subsection*{The idea of the proof}
+By a result of El-Zahar and Sauer, a graph $G$ with $\chi(G)=n+1$ is persistent if and only if $K_n^G$ is $n$-colorable. So we have to color maps $F$ on $V(G)$, which are usually not proper colorings of $G$.
+For Theorem~\ref{thm:cone} we start with a map $F$ on $G\join K_1$ which may use one more color. We delete the new vertex $a$ and replace the additional color by $F(a)$. Since $a$ is adjacent to all other vertices, this preserves
+the edges of the exponential graph (Lemma~\ref{lem:key}). For Theorem~\ref{thm:main} we delete the vertices of the clique sequentially in the same way, which turns a map $F$ on $G\join K_j$ into a map on $V(G)$. If the clique is large enough, then the colors
+in a proper coloring of $K_n^G$ can be the clique vertices. So the map on $V(G)$ gets a clique vertex as its color, and we color $F$ by the value of $F$ at this vertex.
+
+\subsection*{The rest of the paper}
+Section~\ref{sec:exponential} recalls how persistence is expressed by colorings of exponential graphs. In
+Section~\ref{sec:cone} we delete one universal vertex and prove Theorem~\ref{thm:cone}, and in Section~\ref{sec:proof} we repeat this step for the
+vertices of a clique, which leads to Theorem~\ref{thm:main} and Corollary~\ref{cor:local}. In Section~\ref{sec:lower} we prove Proposition~\ref{prop:lower} and
+ask three questions. The last section describes the formalization in Lean. Statements marked ``Known result'' are quoted from the literature.
+
+\section{Persistence and exponential graphs}\label{sec:exponential}
+
+We write $[n]=\{1,\dots,n\}$. Let $G$ be a graph with $\chi(G)>n$. Following He and Wigderson~\cite{HeWigderson2021}, we call two maps $f,g$ on $V(G)$ \emph{co-proper} if $f(u)\ne g(v)$ for all $u,v$ with
+$uv\in E(G)$. The \emph{exponential graph} $K_n^G$ has all maps $V(G)\to[n]$ as vertices, and two maps are adjacent if and only if they are co-proper. It has no loops, since a map adjacent to itself would be a proper $n$-coloring of $G$.
+We use the notation of Sauer and Zhu~\cite{SauerZhu1992}, who call $K_n^G$ the \emph{$n$-coloring graph} of $G$, and of the
+survey~\cite{Zhu1998}, while Shitov~\cite{Shitov2019} and He and Wigderson~\cite{HeWigderson2021} write $\mathcal E_n(G)$ for the same graph.
+
+\begin{known}[El-Zahar and Sauer~\cite{ElZaharSauer1985}]\label{known:exponential}
+Let $\chi(G)>n$. Then $G\times H$ is $n$-colorable if and only if there is a homomorphism $H\to K_n^G$.
+\end{known}
+
+Indeed, if $c$ is an $n$-coloring of $G\times H$, then $x\mapsto c(\cdot,x)$ is a homomorphism $H\to K_n^G$, and conversely a homomorphism $x\mapsto f_x$ gives the $n$-coloring $(u,x)\mapsto f_x(u)$. So among all graphs $H$ for which $G\times H$ is $n$-colorable, $K_n^G$ is
+the largest one with respect to homomorphisms, and it decides whether $G$ is persistent.
+
+The equivalence of (ii) and (iii) below is also due to El-Zahar and Sauer~\cite{ElZaharSauer1985}; see~\cite[Theorem~2]{SauerZhu1992}. We
+include the short proof.
+
+\begin{proposition}\label{prop:equivalent}
+Let $\chi(G)=n+1$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $G$ is persistent.
+\item[(ii)] $\chi(G\times H)=n+1$ for every graph $H$ with $\chi(H)=n+1$.
+\item[(iii)] $K_n^G$ is $n$-colorable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\Rightarrow$ (ii) follows directly from the definition of persistence.
+
+(ii) $\Rightarrow$ (iii). Let $H$ be a subgraph of $K_n^G$. By Known result~\ref{known:exponential}, $G\times H$ is $n$-colorable, and so
+$\chi(H)\ne n+1$ by (ii). Hence no subgraph of $K_n^G$ has chromatic number $n+1$. Since deleting a vertex lowers the chromatic number by at most
+one, it follows that $\chi(K_n^G)\le n$.
+
+(iii) $\Rightarrow$ (i). Let $H$ be a graph and $m=\chi(G\times H)$. In view of~\eqref{eq:easy} we have to show that $m\ge\min\{n+1,\chi(H)\}$. This is clear if $m\ge n+1$, so
+let $m\le n$. Let $H'=H\join K_{n-m}$. We color $G\times H'$ with $m$ colors on $G\times H$ and one new color for each of the $n-m$
+independent sets $V(G)\times\{x\}$, where $x$ is a new vertex. So $G\times H'$ is $n$-colorable, and by Known result~\ref{known:exponential}
+and (iii) there are homomorphisms $H'\to K_n^G\to K_n$. Hence $\chi(H)+n-m=\chi(H')\le n$, that is, $\chi(H)\le m$.
+\end{proof}
+
+\begin{example}
+The complete graph $K_{n+1}$ is persistent. Indeed, we color its exponential graph: every map $f\colon V(K_{n+1})\to[n]$ takes some value at least twice, and we color $f$ by one of
+its repeated values. Suppose that $f$ and $g$ get the same color $b$. Then $f(u)=f(v)=b$ for two vertices $u\ne v$, and $g(x)=b$ for some vertex $x$. As $x$ is
+different from $u$ or from $v$, it is adjacent to one of them, and so $f$ and $g$ are not co-proper. Hence this is a proper coloring of $K_n^{K_{n+1}}$, and Proposition~\ref{prop:equivalent} applies. We use a similar argument in Section~\ref{sec:proof}.
+\end{example}
+
+The next lemma is known as well: adding vertices and edges and contracting nonadjacent vertices preserve
+persistence~\cite[Section~4]{DuffusSandsWoodrow1985}, \cite[Section~2]{SauerZhu1992}.
+
+\begin{lemma}\label{lem:monotone}
+Let $F\to G$ be a homomorphism and $\chi(F)=\chi(G)$. If $F$ is persistent, so is $G$.
+\end{lemma}
+
+\begin{proof}
+The homomorphism $F\to G$ gives a homomorphism $F\times H\to G\times H$, and therefore
+$\min\{\chi(G),\chi(H)\}=\chi(F\times H)\le\chi(G\times H)\le\min\{\chi(G),\chi(H)\}$.
+\end{proof}
+
+\section{Deleting one universal vertex}\label{sec:cone}
+
+Let $X$ be a graph and $m\ge0$, and let $a$ be the new vertex of $X\join K_1$. For a map $F\colon V(X)\cup\{a\}\to[m+1]$ we define a map $F^-$ on $V(X)$ by
+\[
+F^-(u)=\begin{cases}F(u)&\text{if }F(u)\ne m+1,\\ F(a)&\text{if }F(u)=m+1.\end{cases}
+\]
+So we delete $a$, and replace the color $m+1$ by the color of $a$.
+
+\begin{lemma}\label{lem:key}
+If $F$ and $F'$ are co-proper on $X\join K_1$, then $F^-$ and $F'^-$ are co-proper on $X$.
+\end{lemma}
+
+\begin{proof}
+Let $uv\in E(X)$. As $F(u)\ne F'(v)$, at most one of these two values is $m+1$. If none is, then $F^-(u)=F(u)\ne F'(v)=F'^-(v)$. If $F(u)=m+1$, then
+$F^-(u)=F(a)$ and $F'^-(v)=F'(v)$, and these are different since $av$ is an edge of $X\join K_1$. The case $F'(v)=m+1$ is symmetric.
+\end{proof}
+
+If $F(a)=m+1$, then $F^-$ may still take the value $m+1$. However, one additional color is enough for all maps for which this happens.
+
+\begin{proposition}\label{prop:cone}
+If $\chi(X)>m$, then $\chi(K_{m+1}^{X\join K_1})\le\chi(K_m^X)+1$.
+\end{proposition}
+
+\begin{proof}
+Assume that we have a $c$-coloring of $K_m^X$. We color $K_{m+1}^{X\join K_1}$ with $c+1$ colors as follows.
+
+Let $\mathcal I$ be the set of all maps $F\colon V(X)\cup\{a\}\to[m+1]$ which take the value $m+1$ at $a$ and also at some vertex of $X$. This is an independent set in
+$K_{m+1}^{X\join K_1}$: if $F,F'\in\mathcal I$ and $F'(u)=m+1$ with $u\in V(X)$, then $F(a)=F'(u)$, and $au$ is an edge, so $F$ and $F'$ are not co-proper. Hence we can give all maps in $\mathcal I$ the same new color.
+
+If $F\notin\mathcal I$, then $F^-$ does not take the value $m+1$, so it is a vertex of $K_m^X$, and we give $F$ the color of $F^-$. By Lemma~\ref{lem:key} the map $F\mapsto F^-$ is a homomorphism from the rest of
+$K_{m+1}^{X\join K_1}$ to $K_m^X$, and therefore this coloring is proper.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}]
+If $G$ has no vertices, then $G\join K_1=K_1$ is persistent. Otherwise let $\chi(G)=n+1$. By Proposition~\ref{prop:equivalent} we have $\chi(K_n^G)\le n$, and hence
+$\chi(K_{n+1}^{G\join K_1})\le n+1$ by Proposition~\ref{prop:cone}. As $\chi(G\join K_1)=n+2$, Proposition~\ref{prop:equivalent} says that $G\join K_1$ is persistent.
+\end{proof}
+
+The converse of Theorem~\ref{thm:cone} is false. This follows from Theorem~\ref{thm:main}, which we prove in the next section: if $G$ is not persistent, then $i=t(G)-1\ge0$, and $G\join K_i$ is not persistent, although $(G\join K_i)\join K_1=G\join K_{i+1}$ is.
+
+\section{Joins with cliques}\label{sec:proof}
+
+If we apply Proposition~\ref{prop:cone} $j$ times, we only get $\chi(K_{n+j}^{G\join K_j})\le\chi(K_n^G)+j$, and this is not enough if $\chi(K_n^G)>n$. To do better, we avoid the additional colors, and choose the color of a map among its values on the clique.
+
+Fix a graph $G$ with vertex set $V$ and $\chi(G)=n+1$, and let $[s]$ be the vertex set of $K_s$. We call a map $F\colon V\cup[s]\to[n+s]$ \emph{clean} if for each clique vertex $i\in[s]$ no other vertex has the color $F(i)$.
+
+Let $s\ge1$. We apply the construction of Section~\ref{sec:cone} to $X=G\join K_{s-1}$, $a=s$ and $m=n+s-1$. Thus we delete the clique vertex $s$, and replace the color $n+s$ by the color of $s$. If $F$ is clean, then the exceptional case of Proposition~\ref{prop:cone} does not occur, and $F^-$ is clean again.
+
+\begin{lemma}\label{lem:clean}
+If $F\colon V\cup[s]\to[n+s]$ is clean, then $F^-$ is a clean map $V\cup[s-1]\to[n+s-1]$.
+\end{lemma}
+
+\begin{proof}
+As $F$ is clean, the color $F(s)$ does not occur on $V\cup[s-1]$. If $F(s)=n+s$, then $F^-$ is the restriction of $F$ to $V\cup[s-1]$. Otherwise $F^-$ is this restriction with the color
+$n+s$ renamed to $F(s)$. In both cases $F^-$ does not take the value $n+s$, and two vertices in $V\cup[s-1]$ have the same color under $F^-$ if and only if they have the same
+color under $F$. Hence $F^-$ is clean.
+\end{proof}
+
+By this lemma we can repeat the step. Let $F\colon V\cup[j]\to[n+j]$ be clean. We delete the clique vertices $j,j-1,\dots,1$ in this order, where in each step we use the present color of the vertex which is deleted. In the end we get a map
+$R(F)\colon V\to[n]$, that is, a vertex of $K_n^G$. By Lemma~\ref{lem:key}, applied $j$ times,
+\begin{equation}\label{eq:retraction}
+\parbox{0.8\linewidth}{if $F$ and $F'$ are clean and co-proper on $G\join K_j$, then $R(F)$ and $R(F')$ are co-proper on $G$.}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[c/.style={circle,draw,inner sep=0pt,minimum size=4.6mm,font=\footnotesize}]
+\begin{scope}[shift={(0.0,0)}]
+\node[c,fill=col3] (p0) at (90:0.8) {3};
+\node[c,fill=col4] (p1) at (162:0.8) {4};
+\node[c,fill=col3] (p2) at (234:0.8) {3};
+\node[c,fill=col4] (p3) at (306:0.8) {4};
+\node[c,fill=col4] (p4) at (378:0.8) {4};
+\draw (p0)--(p1)--(p2)--(p3)--(p4)--(p0);
+\node[c,fill=col2,label=left:{\scriptsize$1$}] (k1) at (-0.55,2.05) {2};
+\node[c,fill=col5,label=right:{\scriptsize$2$}] (k2) at (0.55,2.05) {5};
+\node[c,fill=col1,label=right:{\scriptsize$3$}] (k3) at (0,2.95) {1};
+\draw (k1)--(k2)--(k3)--(k1);
+\draw (-0.05,1.9)--(-0.05,1.13) (0.05,1.9)--(0.05,1.13);
+\node at (0,-1.3) {\small$F$};
+\end{scope}
+\begin{scope}[shift={(3.3,0)}]
+\node[c,fill=col3] (p0) at (90:0.8) {3};
+\node[c,fill=col4] (p1) at (162:0.8) {4};
+\node[c,fill=col3] (p2) at (234:0.8) {3};
+\node[c,fill=col4] (p3) at (306:0.8) {4};
+\node[c,fill=col4] (p4) at (378:0.8) {4};
+\draw (p0)--(p1)--(p2)--(p3)--(p4)--(p0);
+\node[c,fill=col2,label=left:{\scriptsize$1$}] (k1) at (-0.55,2.05) {2};
+\node[c,fill=col1,very thick,label=right:{\scriptsize$2$}] (k2) at (0.55,2.05) {1};
+\draw (k1)--(k2);
+\draw (-0.05,1.9)--(-0.05,1.13) (0.05,1.9)--(0.05,1.13);
+\end{scope}
+\begin{scope}[shift={(6.6,0)}]
+\node[c,fill=col3] (p0) at (90:0.8) {3};
+\node[c,fill=col1,very thick] (p1) at (162:0.8) {1};
+\node[c,fill=col3] (p2) at (234:0.8) {3};
+\node[c,fill=col1,very thick] (p3) at (306:0.8) {1};
+\node[c,fill=col1,very thick] (p4) at (378:0.8) {1};
+\draw (p0)--(p1)--(p2)--(p3)--(p4)--(p0);
+\node[c,fill=col2,label=right:{\scriptsize$1$}] (k1) at (0,2.05) {2};
+\draw (-0.05,1.72)--(-0.05,1.13) (0.05,1.72)--(0.05,1.13);
+\end{scope}
+\begin{scope}[shift={(9.9,0)}]
+\node[c,fill=col2,very thick] (p0) at (90:0.8) {2};
+\node[c,fill=col1] (p1) at (162:0.8) {1};
+\node[c,fill=col2,very thick] (p2) at (234:0.8) {2};
+\node[c,fill=col1] (p3) at (306:0.8) {1};
+\node[c,fill=col1] (p4) at (378:0.8) {1};
+\draw (p0)--(p1)--(p2)--(p3)--(p4)--(p0);
+\node at (0,-1.3) {\small$R(F)$};
+\end{scope}
+\draw[->] (1.18,0)--node[above]{\tiny delete $3$}node[below]{\scriptsize$5\mapsto1$}(2.12,0);
+\draw[->] (4.48,0)--node[above]{\tiny delete $2$}node[below]{\scriptsize$4\mapsto1$}(5.42,0);
+\draw[->] (7.78,0)--node[above]{\tiny delete $1$}node[below]{\scriptsize$3\mapsto2$}(8.72,0);
+\end{tikzpicture}
+\caption{The map $R(F)$ for a clean map $F$ on $C_5\join K_3$, where $n=2$. The numbers in the circles are colors, the numbers next to the clique vertices are their names, and the double lines stand for all edges between the two parts. When the clique vertex $s$ is deleted, its present color replaces the color $n+s$; the vertices which change their color have a thick outline. If $c(R(F))=2$, then $F$ gets the color $F(2)=5$ in the proof of Proposition~\ref{prop:upper}.}
+\label{fig:strip}
+\end{figure}
+
+If the clique is large enough, we can use its vertices as the colors in a proper coloring of $K_n^G$. Then $R(F)$ selects a clique vertex, and we give $F$ the color which it has there. Figure~\ref{fig:strip} shows an example.
+
+\begin{proposition}\label{prop:upper}
+If $j\ge\chi(K_n^G)$, then $G\join K_j$ is persistent.
+\end{proposition}
+
+\begin{proof}
+As $j\ge\chi(K_n^G)$, there is a proper coloring $c$ of $K_n^G$ with colors in $[j]$, so the colors of $c$ are vertices of the clique $K_j$. Let $N=n+j$. We define a coloring $\Phi$ of
+$K_N^{G\join K_j}$ with colors in $[N]$. Let $F\colon V\cup[j]\to[N]$ be a vertex of this graph.
+
+\emph{Case 1:} $F$ is not clean. Then there are $i\in[j]$ and $y\ne i$ with $F(i)=F(y)$. Choose such an $i$ and let $\Phi(F)=F(i)$.
+
+\emph{Case 2:} $F$ is clean. Let $\Phi(F)=F(i)$, where $i=c(R(F))$.
+
+We show that $\Phi$ is proper. Let $F$ and $F'$ be adjacent, that is, co-proper. Note that in both cases $\Phi(F)$ is a value of $F$, and likewise $\Phi(F')$ is a value of $F'$.
+
+Suppose first that $F$ is not clean, and let $\Phi(F)=F(i)=F(y)$ as in Case 1. Then every vertex of $G\join K_j$ is a neighbor of $i$, except $i$ itself, which is a neighbor of $y$, and both $i$ and $y$ have the color $\Phi(F)$ under $F$. Since $F$ and $F'$ are co-proper, it follows that
+$F'(x)\ne\Phi(F)$ for all $x$. That is, $\Phi(F)$ is not a value of $F'$, and hence $\Phi(F')\ne\Phi(F)$. The same argument applies if $F'$ is not clean.
+
+Suppose now that both are clean. By \eqref{eq:retraction} the maps $R(F)$ and $R(F')$ are adjacent in $K_n^G$, so $i=c(R(F))$ and $i'=c(R(F'))$ are different. Then $ii'$ is an edge of $K_j$, and since $F$ and $F'$ are co-proper, we get
+$\Phi(F)=F(i)\ne F'(i')=\Phi(F')$.
+
+So $K_N^{G\join K_j}$ is $N$-colorable. As $\chi(G\join K_j)=N+1$, Proposition~\ref{prop:equivalent} says that $G\join K_j$ is persistent.
+\end{proof}
+
+The other two bounds in Theorem~\ref{thm:main} are easier.
+
+\begin{lemma}\label{lem:necessary}
+Let $G\times H$ be $n$-colorable. If $G\join K_j$ is persistent, then $\chi(H)\le n+j$. In particular $\chi(K_n^G)\le n+j$.
+\end{lemma}
+
+\begin{proof}
+Color $(G\join K_j)\times H$ with the $n$ colors on $G\times H$ and one new color for each of the $j$ independent sets $\{i\}\times V(H)$, $i\in[j]$. So this
+product is $(n+j)$-colorable. As $\chi(G\join K_j)=n+j+1$ and $G\join K_j$ is persistent, it follows that $\chi(H)\le n+j$. For the last statement, we can take $H=K_n^G$ by Known result~\ref{known:exponential}.
+\end{proof}
+
+\begin{lemma}\label{lem:explicit}
+Let $G$ have $w$ vertices. Then $\chi(K_n^G)\le n(w-\alpha(G))$.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be an independent set with $\alpha(G)$ vertices, and let $f\colon V\to[n]$. As $f$ is not a proper coloring, there is an edge $uv$ with $f(u)=f(v)$, and since $u$ and $v$ are not both in $I$, we may assume that $u\notin I$. Give $f$ the color
+$(u,f(u))$. If $f$ and $g$ have the same color $(u,b)$, then $g(u)=b=f(u)=f(v)$ for a neighbor $v$ of $u$, so $f$ and $g$ are not co-proper. The number of colors is $(w-\alpha(G))n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:upper} there is $j$ such that $G\join K_j$ is persistent. Let $t(G)$ be the least such $j$. By Theorem~\ref{thm:cone}, $G\join K_j$ is then persistent for all $j\ge t(G)$. Moreover, we have
+$t(G)\le q$ by Proposition~\ref{prop:upper}, $q\le n+t(G)$ by Lemma~\ref{lem:necessary}, and $q\le n(w-\alpha(G))$ by Lemma~\ref{lem:explicit}. Finally $\alpha(G)\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:local}]
+The graph $G[W]\join K_{|Q|}$ is a subgraph of $G$ with the same chromatic number. It is persistent: this follows from Theorem~\ref{thm:main} if $G[W]$ has an edge, and from Theorem~\ref{thm:cone} otherwise, since
+a graph without edges is persistent. Hence $G$ is persistent by Lemma~\ref{lem:monotone}.
+\end{proof}
+
+\begin{remark}
+The coloring in the proof of Proposition~\ref{prop:upper} is explicit if $c$ is. For $j\ge n(w-1)$ we can take the coloring of Lemma~\ref{lem:explicit}, and then the color of a given map on $G\join K_j$ can be computed
+directly, without knowing the other maps.
+\end{remark}
+
+\section{How many clique vertices are necessary?}\label{sec:lower}
+
+In this section we prove Proposition~\ref{prop:lower}, which shows that the number of clique vertices in Theorem~\ref{thm:main} cannot be bounded in terms of $\chi(G)$ alone. By Theorem~\ref{thm:main} we need graphs $G$ for which $K_n^G$ has a large chromatic number.
+We find them inside $K_n^H$, where $H$ is a graph from Tardif's counterexamples to Hedetniemi's conjecture. These are based on the following graphs.
+
+\begin{known}[Simonyi and Tardos~\cite{SimonyiTardos2006}; see {\cite[Sections~2 and~3]{Zhu2025}}]\label{known:wide}
+For all $M\ge2$ and all odd $\ell$ there is a graph $H$ with $\chi(H)=M$ and a coloring $c\colon V(H)\to[M]$ such that no walk of length $\ell$ in $H$ joins two vertices $x,y$ with $c(x)=c(y)$. Here $x=y$ is allowed.
+\end{known}
+
+\begin{lemma}[Tardif~\cite{Tardif2023}]\label{lem:tardif}
+Let $n\ge4$ and $M=2^k>n$, and let $H$ and $c$ be as in Known result~\ref{known:wide} with $\ell=4k+1$. Then $K_n^H$ contains a subgraph with at most $3n^3M$ vertices which is not $n$-colorable.
+\end{lemma}
+
+Tardif proved that $K_n^H$ is not $n$-colorable. We follow the presentation in~\cite[Theorem~3.8]{Zhu2025}, and in addition we count the maps which the proof uses. The idea is that an $n$-coloring would allow us to halve the
+set $[M]$ of the colors of $H$ again and again until only one color is left, which contradicts the property of $c$.
+
+\begin{proof}
+For $S\subseteq[M]$ and $i\ge0$ we say that a vertex $v$ \emph{reaches $S$ in $i$ steps} if a walk of length $i$ leads from $v$ to a vertex $x$ with $c(x)\in S$. If $v$ reaches $S$ in $i$ steps, then
+all neighbors of $v$ reach $S$ in $i+1$ steps. We use two kinds of maps $V(H)\to[n]$. For $a\ne b$ let
+\[
+\sigma^{i,S}_{a,b}(v)=\begin{cases}a&\text{if $v$ reaches $S$ in $i$ steps,}\\ b&\text{otherwise.}\end{cases}
+\]
+For disjoint sets $R,T\subseteq[M]$ and different $d,e,a$ let
+\[
+\tau^{i,R,T}_{d,e,a}(v)=\begin{cases}d&\text{if $v$ reaches $R$ in $i$ steps,}\\ e&\text{if $v$ reaches $T$, but not $R$, in $i$ steps,}\\ a&\text{otherwise.}\end{cases}
+\]
+Let $a,b,d,e$ be different colors. The following pairs of maps are co-proper, so they are adjacent in $K_n^H$.
+\begin{enumerate}
+\item[(A1)] $\sigma^{i,S}_{a,b}$ and $\sigma^{i+1,S}_{d,a}$.
+\item[(A2)] $\sigma^{i,S}_{a,b}$ and $\tau^{i+1,R,T}_{d,e,a}$, if $S=R\cup T$.
+\item[(A3)] $\tau^{i,R,T}_{d,e,a}$ and $\sigma^{i+1,R}_{b,d}$; also $\tau^{i,R,T}_{d,e,a}$ and $\sigma^{i+1,T}_{b,e}$.
+\item[(A4)] $\sigma^{2k,S}_{b,d}$ and $\sigma^{2k,S}_{b,e}$, if $|S|=1$.
+\end{enumerate}
+In (A1)--(A3) the two maps have only one common value. If the first map takes this value at $u$, then $u$ reaches a certain set in $i$ steps. Hence each neighbor of $u$ reaches this set in $i+1$ steps, and the second map has another value there.
+In (A4) the common value is $b$. If the maps have the value $b$ at $u$ and at $v$, where $uv$ is an edge, then $u$ and $v$ reach the one-element set $S$ in $2k$ steps. This gives a walk of length $2k+1+2k=\ell$ between two vertices with the same color under $c$, a contradiction.
+
+For $1\le r\le k$ divide $[M]$ into $2^r$ intervals with $2^{k-r}$ elements, and call them the sets of level $r$. For $r<k$ each set $S$ of level $r$ is the union of two sets $R,T$ of level $r+1$, its \emph{halves}.
+Let $L$ be the subgraph of $K_n^H$ induced by the following maps, for all choices of different colors:
+\begin{itemize}
+\item the $n$ constant maps;
+\item $\sigma^{2r-2,S}_{a,b}$, for each set $S$ of level $r$, $1\le r\le k$;
+\item $\tau^{2r-1,R,T}_{d,e,a}$, for each set $S$ of level $r$, $1\le r<k$, with halves $R,T$;
+\item $\sigma^{2k-1,S}_{a,b}$ and $\sigma^{2k,S}_{a,b}$, for each set $S$ of level $k$.
+\end{itemize}
+There are fewer than $2M$ sets in all levels together, and fewer than $M$ in the levels $r<k$. So $L$ has at most $n+(2M+2M)n^2+Mn^3\le3n^3M$ vertices, as $n\ge4$.
+
+Suppose that $\Psi$ is a proper coloring of $L$ with $n$ colors. The constant maps are pairwise adjacent, so we may assume that the constant map with the value $a$ has the color $a$. If a map $f$ in $L$ does not take the value $a$, then
+it is adjacent to this constant map, and so it has another color. Hence $\Psi(f)$ is always a value of $f$. We show by induction on $r$ that
+\begin{equation}\label{eq:tardif}
+\text{for some set $S$ of level $r$ and some $a\ne b$ we have }\Psi(\sigma^{2r-2,S}_{a,b})=a.
+\end{equation}
+
+Let $r=1$, and let $S,S'$ be the two sets of level $1$. For $a\ne b$ we have $\sigma^{0,S}_{a,b}=\sigma^{0,S'}_{b,a}$. The color of this map is $a$ or $b$, and accordingly \eqref{eq:tardif} holds for $S$ or for $S'$.
+
+Let \eqref{eq:tardif} hold for $r<k$, and let $R,T$ be the halves of $S$. As $n\ge4$, there are colors $d,e$ such that $a,b,d,e$ are different. By (A2) the color of $\tau^{2r-1,R,T}_{d,e,a}$ is not $a$, so it is $d$ or $e$. If it
+is $d$, then by (A3) the color of $\sigma^{2r,R}_{b,d}$ is not $d$, so it is $b$. If it is $e$, then in the same way the color of $\sigma^{2r,T}_{b,e}$ is $b$. In both cases \eqref{eq:tardif} holds for $r+1$, with one of the two halves in place of $S$.
+
+Finally let $S$, $a$, $b$ be as in \eqref{eq:tardif} for $r=k$, so that $|S|=1$, and choose $d,e$ as before. For $x\in\{d,e\}$ the color of $\sigma^{2k-1,S}_{x,a}$ is not $a$ by (A1), so it is $x$. Again by (A1), the color of $\sigma^{2k,S}_{b,x}$ is not $x$, so it is
+$b$. Hence $\sigma^{2k,S}_{b,d}$ and $\sigma^{2k,S}_{b,e}$ have the same color. But they are adjacent by (A4), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+Let $M=2^k$, and let $H$ be as in Lemma~\ref{lem:tardif}. By this lemma there is a subgraph $G$ of $K_n^H$ with at most $3n^3M$ vertices and $\chi(G)=n+1$, since deleting a vertex lowers the chromatic number by at most
+one. The inclusion $G\to K_n^H$ is a homomorphism, so $H\times G$ is $n$-colorable by Known result~\ref{known:exponential}. By Lemma~\ref{lem:necessary}, applied with $j=t(G)$, we get $M=\chi(H)\le n+t(G)$.
+\end{proof}
+
+So for fixed $n\ge4$ there are graphs with $\chi(G)=n+1$ and arbitrarily many vertices $w$ such that $t(G)\ge c_nw$, with a constant $c_n>0$, while $t(G)\le n(w-1)$ for all graphs. We do not know whether the factor $n$ in the upper bound is needed.
+
+\begin{question}\label{q:linear}
+Is there an absolute constant $C$ such that $t(G)\le C\,|V(G)|$ for all graphs $G$?
+\end{question}
+
+By Theorem~\ref{thm:main} and since $n<|V(G)|$, this is equivalent to a bound $\chi(K_n^G)\le C'\,|V(G)|$ for all $G$ with $\chi(G)=n+1$, with an absolute constant $C'$. For persistent graphs, moreover, the lower bound in Theorem~\ref{thm:main} is attained: then $t(G)=0$, and $\chi(K_n^G)=n$, because the $n$ constant maps are pairwise adjacent. We ask whether this is a general rule.
+
+\begin{question}
+Is always $t(G)=\chi(K_n^G)-n$, where $n=\chi(G)-1$?
+\end{question}
+
+By Theorem~\ref{thm:cone}, the join of a persistent graph with a complete graph is persistent. Since complete graphs are themselves persistent, we also ask the following.
+
+\begin{question}
+If $G$ and $H$ are persistent, is $G\join H$ persistent?
+\end{question}
+
+The answer to the last question is yes if $H$ contains a clique with $\chi(H)$ vertices, by Theorem~\ref{thm:cone} and Lemma~\ref{lem:monotone}.
+
+\section*{Formal verification}
+
+The main results are formalized in Lean~4 with Mathlib. The code is available at \url{\repo}. The following table shows where to find the statements; Definition~\ref{def:persistent} is called \texttt{Persistent}.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll}
+Proposition~\ref{prop:equivalent}, (i) $\Leftrightarrow$ (iii) & \texttt{persistent\_iff\_colorGraph}\\
+Theorem~\ref{thm:cone} & \texttt{Persistent.cone}\\
+Proposition~\ref{prop:cone} & \texttt{colorGraph\_cone\_colorable}\\
+Theorem~\ref{thm:main}, $t(G)$ and $q-n\le t(G)\le q$ & \texttt{exists\_threshold}\\
+Theorem~\ref{thm:main}, $t(G)\le n(w-\alpha(G))$ & \texttt{persistent\_join\_top\_of\_isIndepSet}\\
+Corollary~\ref{cor:local} & \texttt{persistent\_of\_clique\_join}\\
+Lemma~\ref{lem:necessary}, for $H=K_n^G$ & \texttt{Persistent.colorGraph\_colorable\_add}\\
+$t(G)$ is unbounded for each $n\ge4$ & \texttt{exists\_not\_persistent\_join\_top}
+\end{tabular}
+\end{center}
+The bound for the number of vertices in Proposition~\ref{prop:lower} is not formalized. On the other hand, the statements about $\chi(G)\ge5$ include a formal proof of Tardif's theorem and of the existence of the graphs in Known result~\ref{known:wide}. All these statements are contained in commit \texttt{e4ace14}.
+
+\section*{Acknowledgements}
+
+\draftnote{To be completed by the author. The proofs of Theorems~\ref{thm:cone} and~\ref{thm:main} are from the note \emph{Persistence under clique joins} (30 December 2026), written by the language model GPT Astra in response to an
+earlier draft. The other proofs, the formalization and this draft were prepared with the help of the language model Claude (Anthropic). Most journals ask that this is stated.}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

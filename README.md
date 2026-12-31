@@ -89,9 +89,9 @@ Conjectures and partial results: [HedetniemiCompatible/Conjectures/](HedetniemiC
 
 * `HedetniemiCompatible/`: results about persistence. `Audit.lean` checks the axioms.
 * `HedetniemiCompatible/Conjectures/`: open statements with partial results.
-* `paper/`: draft of a paper on joins with cliques.
 * `graph_city/`: submodule of [GraphCity](https://github.com/R-Peleg/graph_city), branch
   `hedetniemi`, holding the generic graph theory.
+* `paper_clique_joins/`: LaTeX sources of a draft paper on joins with cliques.
 
 ## Build
 

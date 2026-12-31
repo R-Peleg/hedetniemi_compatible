@@ -873,7 +873,8 @@ shows that they do.
 ## 22. Joins with cliques
 
 We show that cones over persistent graphs are persistent, and that every graph has persistent joins with cliques. The formal proofs are in
-[`EventualCones.lean`](../HedetniemiCompatible/EventualCones.lean), and [`paper/`](../paper/main.tex) contains the same results with more details.
+[`EventualCones.lean`](../HedetniemiCompatible/EventualCones.lean). There is also a draft paper on these results,
+[`paper_clique_joins/`](../paper_clique_joins/main.tex).
 The proofs of 22.1, 22.3 and 22.4 are from the note *Persistence under clique joins* by GPT Astra (30 December 2026). They replace earlier proofs which gave the bounds
 `64 |V(G)|³` and about `|V(G)|² log |V(G)|` in 22.4, and which left the cone conjecture open.
 
@@ -926,8 +927,28 @@ For `χ(G) = 5` we get `t ≤ 4(|V(G)| - 1)`. For example `K(2k + 3, k) ∨ K_j`
 2. More precisely, for `2^k > n` there is such a `G` with at most `3n³ 2^k` vertices and `J = 2^k - n` (not formalized).
 
 *Proof.* Take `H` from 24.8 with `χ(H) = 2^k` and a colouring with `2^k` colours which is wide at `4k + 1`. By 5.1 `K_n^H` is not `n`-colourable. Let `G` be a subgraph of it with
-`χ(G) = n + 1`. Then `G × H` is `n`-colourable, so `H → K_n^G`, and `χ(K_n^G) ≥ 2^k`. Now 1 follows from 20.2. For 2 we count the maps which are used in the proof of 5.1. The sets of colours can be
-taken from the dyadic intervals of `[2^k]`, and each interval is used only for a bounded number of lengths. The details are in the paper. ∎
+`χ(G) = n + 1`. Then `G × H` is `n`-colourable, so `H → K_n^G`, and `χ(K_n^G) ≥ 2^k`. Now 1 follows from 20.2.
+
+For 2 we count the maps which are used in the proof of 5.1. Let `M = 2^k`, and let `c` be the colouring of `H`. We say that `v` *reaches* `S ⊆ [M]` in `i` steps if a walk of length `i` leads from `v`
+to a vertex with a colour in `S`. Then all neighbours of `v` reach `S` in `i + 1` steps. Let `σ(i, S; a, b)` be the map `V(H) → [n]` with the value `a` at the vertices which reach `S` in `i` steps, and `b`
+elsewhere. Let `τ(i, R, T; d, e, a)` have the value `d` at the vertices which reach `R` in `i` steps, `e` at those which reach `T` but not `R`, and `a` elsewhere. For different `a, b, d, e` the following pairs
+are co-proper.
+* (A1) `σ(i, S; a, b)` and `σ(i + 1, S; d, a)`.
+* (A2) `σ(i, R ∪ T; a, b)` and `τ(i + 1, R, T; d, e, a)`, for disjoint `R`, `T`.
+* (A3) `τ(i, R, T; d, e, a)` and `σ(i + 1, R; b, d)`, and also `τ(i, R, T; d, e, a)` and `σ(i + 1, T; b, e)`.
+* (A4) `σ(2k, S; b, d)` and `σ(2k, S; b, e)`, if `|S| = 1`.
+
+In (A1)–(A3) there is only one common value. Where the first map takes it, a certain set is reached in `i` steps, so the neighbours reach it in `i + 1` steps and have another value under the second map. In (A4) the
+common value is `b`, and if it occurs at both ends of an edge, there is a walk of length `4k + 1` between two vertices of the same colour, a contradiction.
+
+For `1 ≤ r ≤ k` the sets of level `r` are the `2^r` intervals of `[M]` with `2^{k-r}` elements. Each set of level `r < k` is the union of two sets of level `r + 1`, its halves. Let `L` be the subgraph of `K_n^H` on the
+following maps, for all choices of different colours: the constant maps; `σ(2r - 2, S; a, b)` for all `S` of level `r ≤ k`; `τ(2r - 1, R, T; d, e, a)` for the halves `R`, `T` of all `S` of level `r < k`; and `σ(2k - 1, S; a, b)`,
+`σ(2k, S; a, b)` for all `S` of level `k`. There are fewer than `2M` sets, and fewer than `M` of level less than `k`. So `|L| ≤ n + 4M n² + M n³ ≤ 3n³ M`.
+
+Suppose that `Ψ` is an `n`-colouring of `L`. We may assume that each constant map has its value as colour, and then `Ψ(f)` is always a value of `f`. By induction on `r` there are `S` of level `r` and `a ≠ b` with
+`Ψ(σ(2r - 2, S; a, b)) = a`. For `r = 1` use `σ(0, S; a, b) = σ(0, S'; b, a)` for the two sets `S`, `S'` of level 1. If it holds for `r < k`, choose `d`, `e` different from `a`, `b`. By (A2) `τ(2r - 1, R, T; d, e, a)` has the colour `d` or `e`.
+In the first case `Ψ(σ(2r, R; b, d)) = b` by (A3), and in the second case `Ψ(σ(2r, T; b, e)) = b`. Finally let `r = k`, so `|S| = 1`. By (A1) `σ(2k - 1, S; x, a)` has the colour `x` for `x = d, e`, and again by (A1) `σ(2k, S; b, x)` has the
+colour `b`. This contradicts (A4). So `L` is not `n`-colourable, and we can choose `G` in `L`. ∎
 
 So for fixed `χ(G) ≥ 5` the bound in 22.4 has the right order of magnitude in `|V(G)|`. We do not know whether `t ≤ C |V(G)|` with an absolute constant `C`, or equivalently
 `χ(K_n^G) ≤ C' |V(G)|`. We also do not know whether always `t = χ(K_n^G) - n`. This is true for the graphs in 20.2 and 23.2.

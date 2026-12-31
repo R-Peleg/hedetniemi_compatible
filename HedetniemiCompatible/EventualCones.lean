@@ -44,7 +44,7 @@ with `j` colours sends it to a clique vertex `i`, and we give `F` the colour `F 
 The argument is from the note *Persistence under clique joins* by GPT Astra (30 December 2026).
 It replaces two weaker bounds in earlier versions, `64 |V(G)| ^ 3` and about
 `|V(G)| ^ 2 log |V(G)|`. We did not find these statements in the literature. The human-readable
-proofs are in `docs/theorems.md`, Section 22, and in `paper/`.
+proofs are in `docs/theorems.md`, Section 22.
 -/
 
 namespace HedetniemiCompatible
